@@ -1,0 +1,5 @@
+# File mẫu phải giữ nguyên từng byte (mã hóa, BOM, CRLF), git không được chuyển đổi xuống dòng
+core/tests/fixtures/*.csv -text
+core/tests/fixtures/real/** -text
+*.xlsx binary
+*.xls binary

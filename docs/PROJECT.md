@@ -1,0 +1,85 @@
+# ExcelMind — Trợ lý AI cho Excel
+
+## Mục tiêu
+Giúp người dùng làm việc với Excel nhanh hơn nhờ AI, không cần biết công thức hay lệnh.
+- Giai đoạn 1 (môn Dự án khoa học, ĐANG LÀM): AI đọc hiểu chính xác file Excel.
+  Excel -> tiền xử lý thông minh -> Markdown kèm schema -> hỏi đáp AI, dạng VS Code Extension.
+- Giai đoạn 2 (khóa luận, CHƯA LÀM): ra lệnh cho AI sửa Excel, tự động phân tích,
+  xử lý file lớn bằng truy vấn, tích hợp vào ứng dụng quản lý file (VS Code extension)
+  của nhóm khác, chạy cả desktop và web (code-server).
+
+## Đóng góp chính (điểm khác biệt)
+Các tool chuyển Excel sang Markdown có sẵn (ví dụ MarkItDown) chuyển máy móc nên vỡ cấu
+trúc với ô gộp, tiêu đề nhiều tầng, nhiều bảng trong một sheet, biểu mẫu hành chính.
+ExcelMind tiền xử lý để AI hiểu đúng cấu trúc, và CHỨNG MINH BẰNG SỐ LIỆU: so tỉ lệ AI
+trả lời đúng khi dùng CSV thô, MarkItDown và ExcelMind trên cùng bộ câu hỏi.
+Ngoài ra: xử lý cục bộ, hỗ trợ mô hình chạy trên máy (Ollama), theo dõi file liên tục,
+mã nguồn mở, hướng tới người dùng Việt Nam.
+
+## Chức năng giai đoạn 1
+1. Đọc file: .xlsx, .xls, .csv; mọi sheet; giá trị, công thức, định dạng số, ô gộp.
+2. Tiền xử lý: phát hiện vùng bảng và vùng mô tả; xử lý ô gộp; làm phẳng tiêu đề
+   nhiều tầng; chuẩn hóa số/ngày kiểu Việt Nam; suy ra kiểu cột; đánh dấu dòng tổng.
+3. Xuất Markdown kèm schema, tối ưu cho AI.
+4. Theo dõi file: lưu Excel thì tự cập nhật, chỉ xử lý lại sheet thay đổi, có nhật ký.
+5. VS Code Extension: lệnh, menu chuột phải, cài đặt, xem trước song song, khung chat.
+6. Hỏi đáp AI bằng tiếng Việt, câu trả lời dẫn nguồn (Sheet X, dòng Y).
+7. Đánh giá thực nghiệm trên 30-50 file và 100+ câu hỏi có đáp án kiểm tra tay.
+
+KHÔNG làm ở giai đoạn 1: sửa file Excel bằng AI, tự động phân tích, truy vấn pandas/SQL
+cho file lớn, tích hợp ứng dụng của nhóm khác, bản web.
+
+## Kiến trúc
+VS Code Extension (TypeScript, extension/) <-> JSON-RPC 2.0 qua stdio <-> lõi Python (core/).
+Luồng xử lý trong lõi:
+reader -> detect -> transform (headers, merges, clean) -> export (markdown) -> ai (hỏi đáp)
+Mỗi bước là một gói con, nhận đầu ra của bước trước, test được độc lập.
+pipeline.py nối các bước; cli.py và server/ chỉ gọi pipeline, không chứa logic xử lý.
+
+## Mô hình dữ liệu chính
+- Workbook(path, sheets); Sheet(name, hidden, n_rows, n_cols, cells, merged_ranges);
+  Cell(row, col, value, formula, number_format, data_type, value_missing).
+- Region(kind: TABLE | DESCRIPTION, sheet_name, min_row, min_col, max_row, max_col, text).
+- FlatTable(sheet_name, region, columns, rows, header_rows, source_rows).
+- CleanTable: FlatTable + kiểu từng cột, đơn vị, công thức mẫu, dòng tổng, thống kê.
+- Document(source, sheets -> descriptions + tables, warnings).
+Chỉ số dòng/cột bắt đầu từ 1 giống Excel. Luôn giữ số dòng Excel gốc để dẫn nguồn.
+
+## Định dạng Markdown đầu ra
+- Front matter YAML: source, updated, sheets, warnings.
+- Mỗi sheet: tiêu đề "# Sheet: <tên>"; vùng mô tả thành dòng "> Thông tin mô tả: ...".
+- Mỗi bảng: "## Bảng <n> (vùng A5:F42)", bảng "Cấu trúc" (Cột | Kiểu | Ghi chú), dòng
+  "Dữ liệu: (N dòng, dòng X là dòng tổng)", rồi bảng dữ liệu có cột đầu "Dòng".
+- Bảng vượt max_rows (mặc định 200): cấu trúc + 20 dòng đầu + 5 dòng cuối + thống kê,
+  ghi rõ đã rút gọn.
+
+## Công nghệ
+- Python 3.12, quản lý bằng uv. openpyxl, xlrd, pandas, numpy, scipy (ndimage.label để
+  phát hiện vùng bảng), charset-normalizer, python-dateutil, PyYAML, Typer, LiteLLM,
+  python-dotenv. Dev: pytest, ruff. Nhóm eval: markitdown[xlsx], matplotlib, jupyter.
+- TypeScript, Node.js LTS, VS Code Extension API, vscode-jsonrpc, esbuild, @vscode/test-cli.
+  Webview: React + Vite, @vscode-elements/elements, markdown-it. Đóng gói: @vscode/vsce.
+- AI: LiteLLM (Gemini khi phát triển, tùy chọn Ollama).
+
+## Cấu trúc thư mục
+ExcelMind/
+  CLAUDE.md, README.md
+  docs/            PROJECT.md, PROGRESS.md, RPC.md (từ P8), DEMO.md (P12)
+  core/            pyproject.toml
+    src/excel2md/  reader/ detect/ transform/ export/ ai/ server/ pipeline.py cli.py
+    tests/         test_*.py, fixtures/ (file mẫu, fixtures/real/ file thật), golden/
+  eval/            dataset/ (files/, questions.yaml), tools/, cache/, results/, analysis.ipynb
+  extension/       src/, webview/, package.json
+
+## Quy ước code
+- Tên biến, hàm, file bằng tiếng Anh; docstring và comment tiếng Việt ngắn gọn.
+- Thông báo lỗi cho người dùng bằng tiếng Việt, không để lộ traceback.
+- Type hint đầy đủ, dùng dataclass cho mô hình dữ liệu.
+- Lõi xử lý không print ra stdout (stdout dành cho JSON-RPC); dùng logging ra stderr.
+- Mỗi module có test pytest; file Excel mẫu sinh bằng tests/fixtures/generate_fixtures.py.
+- Heuristic (ngưỡng, từ khóa) gom thành hằng số hoặc tham số ở đầu module để dễ chỉnh.
+- API key chỉ ở .env (Python) hoặc SecretStorage (extension), không bao giờ commit.
+
+## Môi trường
+Windows + PowerShell. Đường dẫn repo có dấu cách, luôn đặt trong ngoặc kép.
+Lệnh Python chạy bằng uv run trong core/.

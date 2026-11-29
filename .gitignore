@@ -1,0 +1,36 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# ===== Node / extension =====
+node_modules/
+out/
+*.vsix
+.vscode-test/
+npm-debug.log*
+*.tsbuildinfo
+
+# ===== Bí mật và dữ liệu cục bộ =====
+.env
+.env.*
+!.env.example
+.excel2md/
+eval/cache/
+
+# ===== Hệ điều hành / editor =====
+Thumbs.db
+Desktop.ini
+.DS_Store
+~$*.xlsx
+~$*.xls
