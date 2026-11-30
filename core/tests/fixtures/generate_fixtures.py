@@ -61,12 +61,46 @@ def _new_workbook() -> Workbook:
 _MODIFIED_RE = re.compile(rb"(<dcterms:modified[^>]*>)[^<]*(</dcterms:modified>)")
 
 
+MIN_COL_WIDTH = 8
+MAX_COL_WIDTH = 45
+NUMBER_COL_WIDTH = 16  # đủ cho số có phân cách hàng nghìn và ngày dd/mm/yyyy
+
+
+def _autofit_columns(ws) -> None:
+    """Đặt độ rộng cột theo nội dung để mở bằng Excel không hiện '########'.
+
+    Bỏ qua ô gộp ngang (tiêu đề trải nhiều cột) để không làm cột quá rộng.
+    """
+    merged = {
+        (r, c)
+        for rng in ws.merged_cells.ranges
+        if rng.max_col > rng.min_col
+        for r in range(rng.min_row, rng.max_row + 1)
+        for c in range(rng.min_col, rng.max_col + 1)
+    }
+    widths: dict[str, int] = {}
+    for row in ws.iter_rows():
+        for cell in row:
+            if cell.value is None or (cell.row, cell.column) in merged:
+                continue
+            if isinstance(cell.value, str) and not cell.value.startswith("="):
+                need = len(cell.value) + 2
+            else:
+                need = NUMBER_COL_WIDTH
+            letter = cell.column_letter
+            widths[letter] = max(widths.get(letter, MIN_COL_WIDTH), need)
+    for letter, width in widths.items():
+        ws.column_dimensions[letter].width = min(width, MAX_COL_WIDTH)
+
+
 def _save(wb: Workbook, path: Path) -> None:
     """Lưu workbook với thời gian cố định.
 
     openpyxl luôn ghi giờ hiện tại vào dcterms:modified và vào header zip,
     nên ghi lại file zip với mốc cố định để kết quả giống hệt giữa các lần chạy.
     """
+    for ws in wb.worksheets:
+        _autofit_columns(ws)
     raw = io.BytesIO()
     wb.save(raw)
     stamp = FIXED_TIMESTAMP.strftime("%Y-%m-%dT%H:%M:%SZ").encode()

@@ -37,8 +37,12 @@ Mỗi bước là một gói con, nhận đầu ra của bước trước, test 
 pipeline.py nối các bước; cli.py và server/ chỉ gọi pipeline, không chứa logic xử lý.
 
 ## Mô hình dữ liệu chính
-- Workbook(path, sheets); Sheet(name, hidden, n_rows, n_cols, cells, merged_ranges);
+- Workbook(path, sheets, warnings); Sheet(name, hidden, n_rows, n_cols, cells, merged_ranges);
   Cell(row, col, value, formula, number_format, data_type, value_missing).
+  (reader/models.py) cells là dict (dòng, cột) -> Cell, chỉ chứa ô có dữ liệu thật;
+  n_rows/n_cols là dòng/cột cuối có dữ liệu; merged_ranges là (min_row, min_col, max_row, max_col);
+  data_type thuộc string | number | bool | date | error | unknown (unknown = thiếu giá trị cache).
+  Lỗi đọc file: ReaderError, thông báo tiếng Việt.
 - Region(kind: TABLE | DESCRIPTION, sheet_name, min_row, min_col, max_row, max_col, text).
 - FlatTable(sheet_name, region, columns, rows, header_rows, source_rows).
 - CleanTable: FlatTable + kiểu từng cột, đơn vị, công thức mẫu, dòng tổng, thống kê.
@@ -67,6 +71,8 @@ ExcelMind/
   docs/            PROJECT.md, PROGRESS.md, RPC.md (từ P8), DEMO.md (P12)
   core/            pyproject.toml
     src/excel2md/  reader/ detect/ transform/ export/ ai/ server/ pipeline.py cli.py
+      reader/      __init__.py (read_workbook), models.py, errors.py, xlsx_reader.py,
+                   xls_reader.py, csv_reader.py, __main__.py (lệnh debug)
     tests/         test_*.py, fixtures/ (file mẫu, fixtures/real/ file thật), golden/
   eval/            dataset/ (files/, questions.yaml), tools/, cache/, results/, analysis.ipynb
   extension/       src/, webview/, package.json
