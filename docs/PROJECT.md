@@ -44,6 +44,8 @@ pipeline.py nối các bước; cli.py và server/ chỉ gọi pipeline, không 
   data_type thuộc string | number | bool | date | error | unknown (unknown = thiếu giá trị cache).
   Lỗi đọc file: ReaderError, thông báo tiếng Việt.
 - Region(kind: TABLE | DESCRIPTION, sheet_name, min_row, min_col, max_row, max_col, text).
+  (detect/models.py) kind là RegionKind (StrEnum); text chỉ có với DESCRIPTION (ô cùng dòng
+  nối " | ", khác dòng xuống dòng); ref trả địa chỉ A1 ("C5:F10", một ô thì "A22").
 - FlatTable(sheet_name, region, columns, rows, header_rows, source_rows).
 - CleanTable: FlatTable + kiểu từng cột, đơn vị, công thức mẫu, dòng tổng, thống kê.
 - Document(source, sheets -> descriptions + tables, warnings).
@@ -73,6 +75,9 @@ ExcelMind/
     src/excel2md/  reader/ detect/ transform/ export/ ai/ server/ pipeline.py cli.py
       reader/      __init__.py (read_workbook), models.py, errors.py, xlsx_reader.py,
                    xls_reader.py, csv_reader.py, __main__.py (lệnh debug)
+      detect/      __init__.py (detect_regions, detect_workbook), models.py (Region,
+                   RegionKind), grid.py (ma trận ô có dữ liệu), regions.py (ndimage.label,
+                   gộp bbox), classify.py (heuristic TABLE/DESCRIPTION), __main__.py (lệnh debug)
     tests/         test_*.py, fixtures/ (file mẫu, fixtures/real/ file thật), golden/
   eval/            dataset/ (files/, questions.yaml), tools/, cache/, results/, analysis.ipynb
   extension/       src/, webview/, package.json

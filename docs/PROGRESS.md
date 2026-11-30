@@ -1,11 +1,11 @@
 # Tiến độ ExcelMind
 
-Cập nhật lần cuối: 2026-11-29
+Cập nhật lần cuối: 2026-11-30
 
 ## Các phân đoạn
 - [x] P0 Khởi tạo dự án
 - [x] P1 Đọc file Excel
-- [ ] P2 Phát hiện vùng bảng
+- [x] P2 Phát hiện vùng bảng
 - [ ] P3 Ô gộp và tiêu đề nhiều tầng
 - [ ] P4 Làm sạch và chuẩn hóa
 - [ ] P5 Xuất Markdown và CLI
@@ -38,6 +38,12 @@ Cập nhật lần cuối: 2026-11-29
 | 2026-11-29 | P1 | Chọn reader theo đuôi (.xlsx, .xlsm, .xls, .csv) nhưng kiểm tra chữ ký đầu file để báo lỗi rõ: xlsx có mật khẩu (file OLE chứa stream `EncryptionInfo`/`EncryptedPackage`), .xls đặt đuôi .xlsx và ngược lại, file hỏng, file rỗng, file khóa tạm `~$` của Excel, file bị khóa/không có quyền. Mọi lỗi là `ReaderError` tiếng Việt, traceback chỉ ghi vào log debug. | Đúng quy ước "không để lộ traceback"; không cần thêm thư viện (msoffcrypto/olefile). |
 | 2026-11-29 | P1 | .xls: số nguyên (xlrd luôn trả float) đổi về int; định dạng số lấy qua `xf_list`/`format_map`; `formula` luôn None và thêm cảnh báo "không đọc được công thức". | Giống kết quả openpyxl để các bước sau không phân biệt nguồn. |
 | 2026-11-29 | P1 | Lệnh debug `uv run python -m excel2md.reader <file> [--cells N] [-v]` in ra stdout; log chỉ hiện với `-v`. | Đây là công cụ debug, không thuộc lõi nên được phép in stdout. |
+| 2026-11-30 | P2 | Ma trận bool `n_rows x n_cols`; vùng gộp chỉ được tô kín khi ô trên-trái có dữ liệu, vùng gộp rỗng bị bỏ qua. | Ô gộp tiêu đề không bị cắt rời; vùng gộp chỉ để định dạng không sinh vùng ảo. |
+| 2026-11-30 | P2 | `min_blank_rows=k`: trước khi `ndimage.label` (8 hướng), kéo dài mỗi ô xuống k-1 dòng để lấp khoảng trống ngắn; bbox tính trên ô gốc. Chỉ áp dụng cho dòng; cột trống luôn tách vùng (1 cột trống là đủ). | `ndimage.label` chỉ nhận structure 3x3 nên không nới khoảng cách trực tiếp được. |
+| 2026-11-30 | P2 | Gộp bbox chồng lấn bằng vòng lặp đến khi ổn định (O(n²) mỗi vòng). | Số vùng mỗi sheet nhỏ; xử lý được chuỗi A chồng B, (A+B) chồng C. |
+| 2026-11-30 | P2 | Phân loại (`classify.py`, luật theo thứ tự): (1) ô thật chỉ trên 1 dòng hoặc 1 cột và toàn chữ → DESCRIPTION; (2) mọi ô là trên-trái của ô gộp ngang ≥3 cột → DESCRIPTION; (3) có từ khóa hành chính và ≤6 dòng → DESCRIPTION; (4) ≥2 dòng, ≥2 cột và ≥50% cột (có ≥2 giá trị dưới dòng đầu) có kiểu nhất quán ≥60% → TABLE; (5) toàn chữ, mật độ <0.5 → DESCRIPTION; còn lại TABLE. | Ưu tiên không bỏ sót bảng: mơ hồ thì coi là bảng. Giới hạn số dòng cho luật từ khóa để bảng có ô "Người lập" không bị nhận nhầm. |
+| 2026-11-30 | P2 | API: `detect_regions(sheet, min_blank_rows=1) -> list[Region]` sắp theo (min_row, min_col); `detect_workbook(wb) -> dict[tên sheet, list[Region]]` giữ thứ tự sheet. Sheet ẩn vẫn được phát hiện vùng. | Bước sau (P3, P5) tự quyết định bỏ sheet ẩn hay không. |
+| 2026-11-30 | P2 | Lệnh debug `uv run python -m excel2md.detect <file> [--min-blank-rows N] [-v]` in loại vùng + địa chỉ A1 + 80 ký tự đầu của chữ mô tả. | Kiểm tra nhanh trên file thật. |
 
 ## Lỗi và hạn chế còn tồn
 - `src/excel2md/__init__.py` vẫn là `main()` mẫu của uv (in "Hello from excel2md!"), được gọi qua entry point `excel2md = "excel2md:main"`. Đến P5 cần thay bằng `cli.py` (Typer) và sửa `[project.scripts]` bằng lệnh hoặc báo trước khi sửa tay.
@@ -50,6 +56,10 @@ Cập nhật lần cuối: 2026-11-29
 - CSV: chưa đoán dấu `|` và chưa xử lý file chứa nhiều bảng hay dòng tiêu đề lệch số cột (dòng lệch vẫn được đọc nguyên, đoán dấu phân cách theo mode).
 - Mở vn_cp1258.csv trực tiếp bằng Excel (máy ANSI 1252, phân cách mặc định `,`) sẽ bị lỗi font và dồn vào 1 cột. Đây là đúng tình huống thực tế cần mô phỏng, KHÔNG phải lỗi của file mẫu.
 - Node vừa cài nên terminal/VS Code đang mở chưa nhận PATH mới: cần mở lại VS Code trước khi dùng `node`/`npm`.
+- P2: tiêu đề bảng nằm SÁT trên bảng (không có dòng trống) sẽ bị gộp chung vào vùng TABLE; P3 cần tách dòng tiêu đề gộp rộng ở đầu bảng ra. Ngược lại, khối chữ ký bị tách thành nhiều vùng nhỏ (admin_form: D16:F18, A17:A18, A22, D22) vì cách nhau cột/dòng trống; chưa gom thành một khối "chữ ký".
+- P2: hai bảng đặt sát nhau (không có dòng/cột trống) hoặc nối nhau qua một ô chéo sẽ bị gộp thành một vùng. Ghi chú/ô lẻ đặt sát góc bảng cũng làm phình bbox.
+- P2: heuristic mới chỉ kiểm trên file mẫu tự sinh; ngưỡng (`WIDE_MERGE_MIN_COLS=3`, `KEYWORD_MAX_ROWS=6`, `COLUMN_TYPE_CONSISTENCY=0.6`, `SPARSE_TEXT_DENSITY=0.5`) cần chỉnh lại khi có file thật. Ô công thức thiếu cache có `data_type="unknown"` nên làm giảm điểm "nhất quán" của cột (admin_form cột F vẫn qua vì các cột khác đủ). Một dòng/cột toàn số đứng riêng được coi là TABLE.
+- P2: ma trận dựng từ A1 đến ô cuối nên sheet có ô lẻ ở rất xa (ví dụ XFD1048576) sẽ tốn bộ nhớ lớn (bool 1 byte/ô); chưa cắt theo min_row/min_col hay dùng ma trận thưa.
 
 ## File thật bị xử lý sai (để phân tích lỗi trong báo cáo)
 | File | Phân đoạn | Hiện tượng | Nguyên nhân | Đã sửa? |
@@ -61,6 +71,9 @@ Cập nhật lần cuối: 2026-11-29
   - Dựng lưới bool từ `sheet.cells` (kích thước `n_rows x n_cols`), nhớ tô cả vùng trong `merged_ranges` là "có dữ liệu" để ô gộp không bị cắt rời (A4:F4 trong admin_form.xlsx chỉ có giá trị ở A4).
   - Bắt đầu vùng không phải lúc nào cũng là A1: dùng `min_row`/`min_col` (offset.xlsx là C5:F10).
   - Ô `value_missing=True` vẫn là ô có dữ liệu (có công thức) dù `value=None`: khi kiểm tra "ô trống" phải xét cả `formula`.
+- Dùng detect: `from excel2md.detect import detect_regions, detect_workbook, Region, RegionKind`; `region.ref` cho địa chỉ A1. Chỉnh heuristic ở hằng số đầu `detect/classify.py`, hàm `classify_region()`.
+- P3 (ô gộp, tiêu đề nhiều tầng): chỉ xử lý vùng `kind == TABLE`; vùng TABLE có thể chứa ô gộp chỉ thò một phần vào bbox (vì bbox lấy theo ô gộp có dữ liệu) và có thể chứa dòng tiêu đề gộp rộng ở đầu (xem hạn chế P2). merged_header.xlsx là A1:F7 (tiêu đề 2 tầng ở dòng 1-2), merged_rows.xlsx là A1:D10 (gộp dọc cột A), totals.xlsx dòng tổng A6:B6 nằm trong vùng bảng.
+- P5: vùng DESCRIPTION đã có `text` sẵn để in "> Thông tin mô tả: ...".
 - P4 (làm sạch): giá trị CSV toàn là chuỗi ("1.000.000", "12,5%"); xlsx có số thật kèm `number_format`. Ngày đọc ra `datetime`.
 - P5: đưa `Workbook.warnings` vào front matter; cân nhắc tự tính công thức đơn giản (SUM, phép + * giữa ô) khi `value_missing`.
 - Cần một file .xls thật (lưu từ Excel/LibreOffice) bỏ vào fixtures/real/ để bỏ skip test xls. Có thể cân nhắc thêm xlwt vào nhóm dev để generate_fixtures.py sinh .xls (phải báo trước vì sửa code P0).
@@ -68,6 +81,7 @@ Cập nhật lần cuối: 2026-11-29
 - Ghi nhớ đặc điểm từng file mẫu: offset.xlsx bắt đầu từ C5; multi_table.xlsx có bảng 1 ở A1:C5, dòng 6 trống, bảng 2 ở A7:C10; admin_form.xlsx có bảng ở A7:F13, chữ ký từ dòng 16; totals.xlsx có dòng tổng ở dòng 6 (A6:B6 gộp).
 
 ## Nhật ký (mới nhất ở trên)
+- 2026-11-30 — Xong P2: module detect (ma trận numpy + ndimage.label 8 hướng, gộp bbox, heuristic TABLE/DESCRIPTION, lệnh debug `python -m excel2md.detect`), 40 test mới; tổng 119 qua, 1 skip, ruff sạch.
 - 2026-11-29 — Xong P1: module reader (xlsx/xls/csv, ReaderError tiếng Việt, lệnh debug `python -m excel2md.reader`), 57 test mới (+1 skip); tổng 79 qua, 1 skip (chưa có .xls), ruff sạch.
 - 2026-11-29 — Xong P0: cài môi trường, khởi tạo core/ (uv, excel2md), khung thư mục, 11 file mẫu và test (22 test qua, ruff sạch).
 - 2026-11-29 — Tạo file tiến độ.
