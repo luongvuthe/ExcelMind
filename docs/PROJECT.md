@@ -46,7 +46,11 @@ pipeline.py nối các bước; cli.py và server/ chỉ gọi pipeline, không 
 - Region(kind: TABLE | DESCRIPTION, sheet_name, min_row, min_col, max_row, max_col, text).
   (detect/models.py) kind là RegionKind (StrEnum); text chỉ có với DESCRIPTION (ô cùng dòng
   nối " | ", khác dòng xuống dòng); ref trả địa chỉ A1 ("C5:F10", một ô thì "A22").
-- FlatTable(sheet_name, region, columns, rows, header_rows, source_rows).
+- FlatTable(sheet_name, region, columns, rows, header_rows, source_rows, title, title_rows,
+  data_merges). (transform/models.py) columns là tên cột phẳng không trùng; rows là giá trị
+  thô (None = ô trống/công thức thiếu cache); cột j ứng với cột Excel region.min_col + j
+  (source_cols); source_rows là số dòng Excel của từng dòng; title là tên bảng nằm sát trên
+  bảng (đã tách khỏi tiêu đề cột); data_merges là ô gộp ngang trong phần dữ liệu.
 - CleanTable: FlatTable + kiểu từng cột, đơn vị, công thức mẫu, dòng tổng, thống kê.
 - Document(source, sheets -> descriptions + tables, warnings).
 Chỉ số dòng/cột bắt đầu từ 1 giống Excel. Luôn giữ số dòng Excel gốc để dẫn nguồn.
@@ -78,6 +82,9 @@ ExcelMind/
       detect/      __init__.py (detect_regions, detect_workbook), models.py (Region,
                    RegionKind), grid.py (ma trận ô có dữ liệu), regions.py (ndimage.label,
                    gộp bbox), classify.py (heuristic TABLE/DESCRIPTION), __main__.py (lệnh debug)
+      transform/   __init__.py (flatten_region, flatten_sheet), models.py (FlatTable),
+                   merges.py (MergeMap, điền dữ liệu ô gộp), headers.py (tên bảng, số tầng
+                   và làm phẳng tiêu đề), flatten.py (nối các bước), __main__.py (lệnh debug)
     tests/         test_*.py, fixtures/ (file mẫu, fixtures/real/ file thật), golden/
   eval/            dataset/ (files/, questions.yaml), tools/, cache/, results/, analysis.ipynb
   extension/       src/, webview/, package.json

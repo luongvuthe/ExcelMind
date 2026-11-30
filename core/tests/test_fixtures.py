@@ -15,6 +15,7 @@ EXPECTED_XLSX = [
     "offset.xlsx",
     "merged_header.xlsx",
     "merged_rows.xlsx",
+    "three_level_header.xlsx",
     "multi_table.xlsx",
     "admin_form.xlsx",
     "totals.xlsx",

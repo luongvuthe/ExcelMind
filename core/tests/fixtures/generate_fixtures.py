@@ -198,6 +198,50 @@ def make_merged_header(path: Path) -> None:
     _save(wb, path)
 
 
+def make_three_level_header(path: Path) -> None:
+    """Tên bảng gộp ngang nằm sát trên bảng + tiêu đề 3 tầng.
+
+    Học kỳ > Lý thuyết/Thực hành > Giữa kỳ/Cuối kỳ; STT, Họ và tên, Xếp loại gộp dọc 3 tầng.
+    """
+    wb = _new_workbook()
+    ws = wb.active
+    ws.title = "Điểm chi tiết"
+    center = Alignment(horizontal="center", vertical="center", wrap_text=True)
+    ws["A1"] = "BẢNG ĐIỂM CHI TIẾT NĂM HỌC 2025-2026"
+    ws.merge_cells("A1:K1")
+    ws["A1"].font = Font(bold=True)
+    ws["A1"].alignment = center
+    for col, label in (("A", "STT"), ("B", "Họ và tên"), ("K", "Xếp loại")):
+        ws[f"{col}2"] = label
+        ws.merge_cells(f"{col}2:{col}4")
+    ws["C2"] = "Học kỳ 1"
+    ws.merge_cells("C2:F2")
+    ws["G2"] = "Học kỳ 2"
+    ws.merge_cells("G2:J2")
+    for start in (3, 7):  # cột C và G
+        for k, part in enumerate(("Lý thuyết", "Thực hành")):
+            c1 = start + 2 * k
+            ws.cell(row=3, column=c1, value=part)
+            ws.merge_cells(start_row=3, start_column=c1, end_row=3, end_column=c1 + 1)
+            ws.cell(row=4, column=c1, value="Giữa kỳ")
+            ws.cell(row=4, column=c1 + 1, value="Cuối kỳ")
+    for row in ws.iter_rows(min_row=2, max_row=4, min_col=1, max_col=11):
+        for c in row:
+            c.font = Font(bold=True)
+            c.alignment = center
+    scores = [
+        (7.0, 8.0, 8.5, 9.0, 7.5, 8.5, 9.0, 8.0, "Giỏi"),
+        (6.5, 7.0, 7.5, 7.0, 8.0, 7.5, 7.0, 7.5, "Khá"),
+        (9.0, 8.5, 9.5, 9.0, 9.5, 9.0, 9.0, 9.5, "Xuất sắc"),
+        (5.0, 6.0, 6.5, 6.0, 6.5, 7.0, 6.0, 6.5, "Trung bình"),
+        (8.0, 7.5, 8.0, 8.5, 8.0, 8.5, 8.5, 8.0, "Giỏi"),
+        (7.5, 7.0, 6.5, 7.5, 7.0, 7.5, 8.0, 7.0, "Khá"),
+    ]
+    for i, ((name, *_), s) in enumerate(zip(STUDENTS, scores, strict=False), start=1):
+        ws.append([i, name, *s])
+    _save(wb, path)
+
+
 def make_merged_rows(path: Path) -> None:
     """Cột Khoa gộp dọc qua nhiều dòng."""
     wb = _new_workbook()
@@ -484,6 +528,7 @@ FIXTURES: dict[str, Callable[[Path], None]] = {
     "offset.xlsx": make_offset,
     "merged_header.xlsx": make_merged_header,
     "merged_rows.xlsx": make_merged_rows,
+    "three_level_header.xlsx": make_three_level_header,
     "multi_table.xlsx": make_multi_table,
     "admin_form.xlsx": make_admin_form,
     "totals.xlsx": make_totals,
