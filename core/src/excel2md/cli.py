@@ -1,4 +1,5 @@
 """Giao diện dòng lệnh: excel2md convert <file|thư mục> [--out] [--max-rows] ...
+và excel2md ask <file> "<câu hỏi>" [--model] [--no-stream].
 
 Chỉ gọi pipeline và export, không chứa logic xử lý. Thông báo cho người dùng bằng tiếng Việt.
 """
@@ -12,6 +13,8 @@ from typing import Annotated
 
 import typer
 
+from excel2md.ai import AIError, Answer, load_config
+from excel2md.ai import ask as ask_ai
 from excel2md.export import DEFAULT_MAX_ROWS, ConvertOptions, render_markdown
 from excel2md.pipeline import convert as convert_file
 from excel2md.reader import EXCEL_LOCK_PREFIX, SUPPORTED_EXTENSIONS, ReaderError
@@ -153,6 +156,73 @@ def convert(
         typer.echo(f"Xong: {len(pairs) - failed}/{len(pairs)} file thành công.")
     if failed:
         raise typer.Exit(1)
+
+
+def _print_answer_stats(answer: Answer) -> None:
+    ctx = answer.context
+    info = (
+        f"[{answer.model}] token vào: {answer.input_tokens}, token ra: "
+        f"{answer.output_tokens}, thời gian: {answer.elapsed:.1f} giây"
+    )
+    if ctx.truncated:
+        info += (
+            f"; ngữ cảnh đã rút gọn ({ctx.tokens} token, gửi đủ dữ liệu "
+            f"{len(ctx.full_tables)} bảng, một phần {len(ctx.partial_tables)} bảng, "
+            f"bỏ dữ liệu {len(ctx.omitted_tables)} bảng)"
+        )
+    typer.echo(info, err=True)
+
+
+@app.command()
+def ask(
+    path: Annotated[Path, typer.Argument(help="File .xlsx/.xlsm/.xls/.csv.")],
+    question: Annotated[str, typer.Argument(help="Câu hỏi về dữ liệu trong file.")],
+    model: Annotated[
+        str | None,
+        typer.Option(
+            "--model",
+            "-m",
+            help="Model theo cú pháp LiteLLM (mặc định lấy từ biến EXCEL2MD_MODEL).",
+        ),
+    ] = None,
+    no_stream: Annotated[
+        bool, typer.Option("--no-stream", help="Chờ trả lời xong mới in.")
+    ] = False,
+    max_rows: Annotated[
+        int,
+        typer.Option(
+            "--max-rows", min=1, help="Bảng dài hơn số dòng này thì gửi rút gọn."
+        ),
+    ] = DEFAULT_MAX_ROWS,
+) -> None:
+    """Hỏi AI về dữ liệu trong một file Excel/CSV."""
+    if not path.is_file():
+        _error(f"Không tìm thấy file '{path}'.")
+        raise typer.Exit(1)
+    try:
+        config = load_config(model)
+        doc = convert_file(path, ConvertOptions(max_rows=max_rows))
+        result = ask_ai(
+            doc,
+            question,
+            config.model,
+            stream=not no_stream,
+            token_budget=config.token_budget,
+            max_rows=max_rows,
+        )
+        if isinstance(result, Answer):
+            answer = result
+            typer.echo(answer.text)
+        else:
+            for chunk in result:
+                typer.echo(chunk, nl=False)
+            typer.echo()
+            assert result.answer is not None
+            answer = result.answer
+    except (ReaderError, AIError) as e:
+        _error(str(e))
+        raise typer.Exit(1) from None
+    _print_answer_stats(answer)
 
 
 def run() -> None:

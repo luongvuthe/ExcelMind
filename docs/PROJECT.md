@@ -66,6 +66,11 @@ pipeline.py nối các bước; cli.py và server/ chỉ gọi pipeline, không 
   formulas là (dòng, cột) -> "=..." chỉ có khi include_formulas; warnings gom cảnh báo của
   reader và pipeline (sheet ẩn bị bỏ qua, sheet trống, sheet lỗi). ConvertOptions(max_rows=200,
   include_formulas, include_hidden, min_blank_rows) là tùy chọn của pipeline.convert().
+- AIConfig(model, token_budget=30000) (ai/config.py), lỗi AIError tiếng Việt.
+  Context(text, tokens, truncated, keywords, full_tables, partial_tables, omitted_tables)
+  (ai/context.py) là Markdown gửi AI kèm danh sách bảng gửi đủ/một phần/không gửi dữ liệu.
+  Answer(text, model, input_tokens, output_tokens, elapsed, context) (ai/qa.py);
+  ask(..., stream=True) trả AnswerStream (lặp nhận từng đoạn chữ, xong thì có .answer).
 Chỉ số dòng/cột bắt đầu từ 1 giống Excel. Luôn giữ số dòng Excel gốc để dẫn nguồn.
 
 ## Định dạng Markdown đầu ra
@@ -84,6 +89,19 @@ Chỉ số dòng/cột bắt đầu từ 1 giống Excel. Luôn giữ số dòng
 - Dòng lệnh: excel2md convert <file|thư mục> [--out] [--max-rows] [--include-formulas]
   [--include-hidden]; mặc định ghi <tên>.md cạnh file gốc.
 
+## Hỏi đáp AI (ai/)
+- Cấu hình: biến môi trường hoặc file .env (tìm từ thư mục hiện tại đi lên, không ghi đè
+  biến đã có): EXCEL2MD_MODEL (cú pháp LiteLLM: gemini/<model>, ollama/<model>),
+  EXCEL2MD_TOKEN_BUDGET (mặc định 30000), API key theo tên biến của LiteLLM (GEMINI_API_KEY…).
+  Mẫu ở core/.env.example (chép thành core/.env).
+- Ngữ cảnh: Markdown của render_markdown; vượt ngân sách thì giữ front matter, mô tả và
+  phần Cấu trúc của mọi bảng, chỉ thêm dữ liệu cho bảng khớp từ khóa câu hỏi (bảng khớp tên
+  cột được ưu tiên); bảng khớp mà quá lớn thì chỉ gửi dòng khớp + dòng tổng; mọi phần bị
+  lược đều có ghi chú trong ngữ cảnh.
+- Dòng lệnh: excel2md ask <file> "<câu hỏi>" [--model] [--no-stream] [--max-rows]; câu trả
+  lời ra stdout, số token và thời gian ra stderr.
+- litellm chỉ được import khi gọi model/đếm token (import mất ~10 giây).
+
 ## Công nghệ
 - Python 3.12, quản lý bằng uv. openpyxl, xlrd, pandas, numpy, scipy (ndimage.label để
   phát hiện vùng bảng), charset-normalizer, python-dateutil, PyYAML, Typer, LiteLLM,
@@ -96,7 +114,7 @@ Chỉ số dòng/cột bắt đầu từ 1 giống Excel. Luôn giữ số dòng
 ExcelMind/
   CLAUDE.md, README.md
   docs/            PROJECT.md, PROGRESS.md, RPC.md (từ P8), DEMO.md (P12)
-  core/            pyproject.toml
+  core/            pyproject.toml, .env.example (mẫu cấu hình AI; .env thật không commit)
     src/excel2md/  reader/ detect/ transform/ export/ ai/ server/ pipeline.py cli.py
       reader/      __init__.py (read_workbook), models.py, errors.py, xlsx_reader.py,
                    xls_reader.py, csv_reader.py, __main__.py (lệnh debug)
@@ -111,8 +129,12 @@ ExcelMind/
                    __main__.py (lệnh debug, --clean in bảng đã làm sạch)
       export/      __init__.py (render_markdown, ConvertOptions, Document), models.py
                    (ConvertOptions, Document, SheetDoc), markdown.py (xuất Markdown)
+      ai/          __init__.py (ask, build_context, load_config...), config.py (model, ngân
+                   sách, .env, import_litellm), context.py (từ khóa, chọn bảng theo ngân
+                   sách token), prompts.py (system prompt tiếng Việt), qa.py (ask, Answer,
+                   AnswerStream, đổi lỗi LiteLLM sang AIError)
       pipeline.py  convert(path, options) -> Document; build_document(workbook, options)
-      cli.py       Typer: excel2md convert; entry point excel2md.cli:run
+      cli.py       Typer: excel2md convert, excel2md ask; entry point excel2md.cli:run
     tests/         test_*.py, conftest.py (cờ --update-golden), fixtures/ (file mẫu,
                    fixtures/real/ file thật), golden/ (file .md kỳ vọng của test_export.py)
   eval/            dataset/ (files/, questions.yaml), tools/, cache/, results/, analysis.ipynb
