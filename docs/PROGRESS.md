@@ -1,13 +1,13 @@
 # Tiến độ ExcelMind
 
-Cập nhật lần cuối: 2026-11-30
+Cập nhật lần cuối: 2026-12-01
 
 ## Các phân đoạn
 - [x] P0 Khởi tạo dự án
 - [x] P1 Đọc file Excel
 - [x] P2 Phát hiện vùng bảng
 - [x] P3 Ô gộp và tiêu đề nhiều tầng
-- [ ] P4 Làm sạch và chuẩn hóa
+- [x] P4 Làm sạch và chuẩn hóa
 - [ ] P5 Xuất Markdown và CLI
 - [ ] P6 Hỏi đáp AI qua dòng lệnh
 - [ ] P7a Bộ dữ liệu đánh giá
@@ -50,6 +50,17 @@ Cập nhật lần cuối: 2026-11-30
 | 2026-11-30 | P3 | Phần dữ liệu: ô gộp dọc điền xuống; ô gộp ngang (và gộp khối) giữ giá trị ở cột đầu NẰM TRONG vùng, cột còn lại `None`, ghi vùng gộp gốc vào `data_merges` (gộp khối vẫn điền xuống ở cột đầu). Bỏ dòng không có ô nào của chính nó (dòng trống), `source_rows` giữ số dòng Excel gốc. `rows` là giá trị thô, chưa chuẩn hóa. | P4 lo chuẩn hóa; giữ tọa độ gốc để dẫn nguồn và tra lại `Cell` (number_format) khi cần. |
 | 2026-11-30 | P3 | `MergeMap` chỉ dựng bảng tra cho phần vùng gộp giao với Region (cắt theo bbox), bỏ "gộp" 1 ô. Thêm `transform/flatten.py` (nối các bước) và lệnh debug `uv run python -m excel2md.transform <file> [--rows N] [--min-blank-rows N] [-v]`. | Tránh tốn bộ nhớ với vùng gộp cả cột; cùng kiểu lệnh debug của P1/P2. |
 | 2026-11-30 | P3 | Thêm file mẫu `three_level_header.xlsx` (tên bảng gộp A1:K1 sát trên bảng; tiêu đề 3 tầng Học kỳ > Lý thuyết/Thực hành > Giữa kỳ/Cuối kỳ; STT/Họ và tên/Xếp loại gộp dọc A2:A4…). Sửa code P0 (đã báo trước): `generate_fixtures.py` và danh sách trong `test_fixtures.py`. | Một file kiểm cả tách tên bảng lẫn 3 tầng tiêu đề; các file mẫu cũ sinh lại giống hệt byte. |
+| 2026-12-01 | P4 | API `clean_table(flat, sheet=None) -> CleanTable` (và `clean_tables`). `sheet` dùng để lấy `number_format` (qua `MergeMap.cell_at`, ô gộp lấy ô gốc) và công thức (chỉ của chính ô). Không có sheet thì chỉ suy theo giá trị. `CleanTable` giữ tham chiếu `flat` thay vì kế thừa. | Test được bằng FlatTable giả; P5 vẫn truy cập được tên bảng, region, data_merges. |
+| 2026-12-01 | P4 | Ngày lưu trong `rows` là chuỗi ISO `yyyy-mm-dd` (có giờ khác 0 thì `yyyy-mm-dd HH:MM[:SS]`); chuỗi d/m/y đọc ngày trước, chỉ đảo khi số đầu ≤12 và số thứ hai >12; năm 2 chữ số: <70 → 20xx. | Người dùng chọn chuỗi ISO; P5 in thẳng, AI đọc không nhầm ngày/tháng. |
+| 2026-12-01 | P4 | Dấu thập phân quyết định THEO CẢ CỘT bằng bỏ phiếu: có cả `.` và `,` thì dấu sau cùng là thập phân; ≥2 dấu chấm → VN, ≥2 dấu phẩy → EN; 1 dấu mà sau không đúng 3 chữ số → dấu đó là thập phân; "1.500"/"1,500" mơ hồ không bỏ phiếu. Hòa/không phiếu → VN. Lõi không khớp kiểu của cột thì giữ chuỗi. Chi tiết ở docstring `transform/clean.py`. | Đúng yêu cầu "xét cả cột"; mặc định VN vì người dùng mục tiêu ở Việt Nam. |
+| 2026-12-01 | P4 | Ô trống: `""` và `NULL_MARKERS` ("-", "--", "—", "–", "N/A", "NA", "#N/A", "null", "none", "...", "…") thành None. Bỏ dòng trống hoàn toàn sau làm sạch; chỉ bỏ cột trống khi tên là tên tự sinh `Cột_X` (cột có tên thật như "Ghi chú" được giữ dù trống). Ô công thức thiếu cache không bị coi là trống. | Cột có tên mà trống vẫn mang thông tin cho AI; không mất cột tính toán của file openpyxl sinh. |
+| 2026-12-01 | P4 | Chuỗi số bắt đầu bằng 0 theo sau là chữ số ("0912…", "001") giữ nguyên chuỗi; cột suy ra kiểu text thì mọi ô chữ giữ chuỗi gốc (không đổi "123" thành số). Chuỗi "true"/"false" → bool; "Có"/"Không" vẫn là chữ. | Tránh mất số 0 đầu của mã/số điện thoại; "Có/Không" thường là danh mục. |
+| 2026-12-01 | P4 | Suy kiểu: nhóm chiếm ≥80% ô không trống (không tính dòng tổng) là kiểu cột, không đủ → mixed. Nhóm số: phần trăm > 1/2 → percent; có ký hiệu tiền (giá trị, number_format, hoặc tên cột kiểu "(VNĐ)") → currency; toàn số nguyên → integer (float nguyên đổi về int); còn lại number. Cột không có giá trị (toàn công thức thiếu cache) suy từ number_format. Tiền tệ lưu mã ISO (VND, USD, EUR). | Ngưỡng ở hằng số đầu module; totals.xlsx cột Thực lĩnh vẫn có kiểu integer dù không có cache. |
+| 2026-12-01 | P4 | Cột tính toán: ≥50% ô dữ liệu có công thức; công thức mẫu thay số dòng tương đối bằng dòng hiện tại thành `{r}` (bỏ qua tham chiếu `$`, chuỗi trong ngoặc kép). | Ngắn gọn cho AI: "=C{r}+D{r}". |
+| 2026-12-01 | P4 | Dòng tổng: ô có dữ liệu đầu tiên (bỏ dấu, viết thường) bắt đầu bằng "tong cong", "tong so", "total", "grand total", "subtotal" (theo sau không phải chữ cái), hoặc đúng "tong"/"cong" (cho phép kèm ":", "(…)", "-"); hoặc có công thức SUM/SUBTOTAL với vùng ≥2 dòng nằm hoàn toàn phía trên và chạm phần dữ liệu. | "Cộng tác viên", "Tổng hợp" không bị nhận nhầm; dòng tổng không chữ vẫn nhận nhờ công thức. |
+| 2026-12-01 | P4 | Lỗi Excel (`ERROR_VALUES`: #DIV/0!, #REF!, #VALUE!, #NAME?, #NUM!, #NULL!, #N/A, #SPILL!, #CALC!…) giữ nguyên chuỗi trong `rows`, KHÔNG tính khi suy kiểu cột, đếm vào trường mới `ColumnInfo.errors` (thống kê tính vào `missing`). "#N/A" chuyển từ ô trống sang lỗi; "N/A" gõ tay vẫn là ô trống. | Một vài ô lỗi không làm cột số thành mixed; AI vẫn thấy ô nào bị lỗi. |
+| 2026-12-01 | P4 | Dòng tổng theo công thức mở rộng: SUM/SUBTOTAL với vùng `C2:C5`, ô rời `C2,C3,C4`, kết hợp, vùng cả cột `C:C`; các dòng tham chiếu (≥2 dòng khác nhau) phải nằm hoàn toàn phía trên (tổng cuối bảng) hoặc phía dưới (tổng đầu bảng) và giao phần dữ liệu `[first_data_row, region.max_row]`; bỏ qua tham chiếu sang sheet khác (`!`). `is_total_formula` thêm tham số `last_data_row`. | Dòng tổng bị sót thì AI dễ cộng trùng; theo lời khuyên chỉ sửa 2A/6A trước P5, các hạn chế khác chờ file thật. |
+| 2026-12-01 | P4 | Sửa code P3 (đã báo và được đồng ý): thêm export vào `transform/__init__.py`, thêm `CleanTable`/`ColumnInfo`/`ColumnKind`/`ColumnStats` vào `transform/models.py`, thêm cờ `--clean` cho lệnh debug (đầu ra mặc định không đổi). | Đúng kiến trúc "mô hình ở models.py"; P5 import `from excel2md.transform import clean_table`. |
 
 ## Lỗi và hạn chế còn tồn
 - `src/excel2md/__init__.py` vẫn là `main()` mẫu của uv (in "Hello from excel2md!"), được gọi qua entry point `excel2md = "excel2md:main"`. Đến P5 cần thay bằng `cli.py` (Typer) và sửa `[project.scripts]` bằng lệnh hoặc báo trước khi sửa tay.
@@ -70,6 +81,12 @@ Cập nhật lần cuối: 2026-11-30
 - P3: tiêu đề cột là số (năm 2024, 2025…) hoặc ngày dễ bị coi là dòng dữ liệu ở tầng thứ 2 trở đi. Dòng nhóm (section) có ô gộp ngang ngay dưới tiêu đề (ví dụ "Khoa CNTT" gộp A:D) có thể bị nhận nhầm là một tầng tiêu đề.
 - P3: luật tên bảng có thể tách nhầm khi tiêu đề cột thật chỉ có một ô ở dòng đầu (vùng ≥3 cột). Một ô gộp ngang phủ ≥80% nhưng chưa kín (ví dụ 4/5 cột) cũng bị coi là tên bảng.
 - P3: dòng chỉ nằm trong ô gộp dọc/khối mà không có ô riêng bị bỏ khỏi `rows` (coi là dòng trống). Ô gộp dọc trong dữ liệu không được ghi vào metadata (chỉ ô gộp ngang).
+- P4: ô công thức thiếu cache (file do openpyxl sinh) vẫn là None nên thống kê cột tính toán rỗng (`count=0`) và dòng tổng không có giá trị; chưa tự tính lại công thức.
+- P4: dấu phân cách quyết định theo từng cột, chưa xét cả bảng/file. Cột chỉ có giá trị mơ hồ kiểu "1,500" (một dấu phẩy, 3 chữ số sau) theo mặc định VN sẽ thành 1.5, sai nếu file thật theo kiểu Mỹ. Số chỉ có 1 dấu chấm + 3 chữ số trong file EN không có bằng chứng khác cũng bị đọc thành hàng nghìn.
+- P4: ngày dạng chữ ("29 tháng 11 năm 2026", "Nov 29, 2026") và giờ đứng riêng chưa được nhận là ngày (giờ `datetime.time` thành chuỗi "HH:MM", kiểu text). Ngày kiểu số serial (số 46000 với định dạng General) không được đổi.
+- P4: ký hiệu tiền chỉ nhận VND/USD/EUR; số có chữ đơn vị khác ("10 kg", "5 triệu") giữ nguyên chuỗi. "triệu"/"tỷ" chưa được nhân hệ số.
+- P4: phát hiện dòng tổng chưa phân biệt dòng tổng phụ (subtotal) với tổng chung (mọi dòng tổng đều bị loại khỏi thống kê). SUM lồng nhiều tầng ngoặc bên trong đối số (`SUM(IF(...))`) không được xét.
+- P4: cột lũy kế kiểu `=SUM(C$2:C4)` ở dòng 5 (cộng các dòng phía trên, không gồm dòng hiện tại) sẽ làm MỌI dòng bị nhận là dòng tổng. Hiếm gặp; nếu gặp ở file thật thì thêm luật "nhiều dòng liên tiếp cùng một công thức tổng → không phải dòng tổng".
 - P3: chưa xử lý bảng xoay ngang (tiêu đề nằm ở cột đầu), tiêu đề ở bên trái nhiều tầng, và vùng chứa 2 bảng sát nhau (hạn chế P2) vẫn bị làm phẳng như một bảng.
 
 ## File thật bị xử lý sai (để phân tích lỗi trong báo cáo)
@@ -92,9 +109,14 @@ Cập nhật lần cuối: 2026-11-30
 - P5: đưa `Workbook.warnings` vào front matter; cân nhắc tự tính công thức đơn giản (SUM, phép + * giữa ô) khi `value_missing`.
 - Cần một file .xls thật (lưu từ Excel/LibreOffice) bỏ vào fixtures/real/ để bỏ skip test xls. Có thể cân nhắc thêm xlwt vào nhóm dev để generate_fixtures.py sinh .xls (phải báo trước vì sửa code P0).
 - Thêm file mẫu mới: sửa generate_fixtures.py (thêm vào dict FIXTURES), chạy lại script, cập nhật danh sách trong tests/test_fixtures.py.
+- Dùng clean (P4): `from excel2md.transform import clean_table, CleanTable, ColumnKind`; luôn truyền `sheet` (`clean_table(flat, sheet)`) để có number_format, công thức mẫu và dòng tổng theo SUM. Chỉnh heuristic ở hằng số đầu `transform/clean.py` (`TYPE_MAJORITY`, `FORMULA_MAJORITY`, `NULL_MARKERS`, `CURRENCY_SYMBOLS`, `TOTAL_PREFIXES`, `TOTAL_EXACT`). Xem nhanh: `uv run python -m excel2md.transform <file> --clean`.
+- P5 (Markdown): bảng "Cấu trúc" lấy từ `CleanTable.columns` (Kiểu = `kind.value`, Ghi chú = đơn vị `currency`, công thức mẫu `formula`, số ô trống `empty`, số ô lỗi `errors`); dòng "Dữ liệu: (N dòng, dòng X là dòng tổng)" dùng `len(rows)` và `total_source_rows`; cột "Dòng" dùng `CleanTable.source_rows` (đã bỏ dòng trống, KHÁC `flat.source_rows`). Phần trăm trong `rows` là số thập phân (0.125): khi in nên đổi lại "12,5%". Thống kê cho bảng rút gọn lấy từ `stats`. Định dạng số khi in (dấu phân cách) là việc của P5.
+- P5/P6: khi tự tính công thức thiếu cache, nên làm TRƯỚC `clean_table` (điền vào Cell.value) để thống kê và dòng tổng có số.
 - Ghi nhớ đặc điểm từng file mẫu: three_level_header.xlsx là A1:K10 (tên bảng dòng 1, tiêu đề 3 tầng dòng 2-4, dữ liệu dòng 5-10); offset.xlsx bắt đầu từ C5; multi_table.xlsx có bảng 1 ở A1:C5, dòng 6 trống, bảng 2 ở A7:C10; admin_form.xlsx có bảng ở A7:F13, chữ ký từ dòng 16; totals.xlsx có dòng tổng ở dòng 6 (A6:B6 gộp).
 
 ## Nhật ký (mới nhất ở trên)
+- 2026-12-01 — P4 bổ sung: ô lỗi Excel không làm hỏng kiểu cột (`ColumnInfo.errors`); dòng tổng theo công thức nhận thêm ô rời, `C:C`, tổng đầu bảng, bỏ qua sheet khác; 16 test mới; tổng 246 qua, 1 skip, ruff sạch. Các hạn chế khác chờ file thật (P7a).
+- 2026-12-01 — Xong P4: `transform/clean.py` (làm sạch khoảng trắng/ô trống, số kiểu VN quyết định theo cả cột, %, tiền tệ, ngày ISO, suy kiểu cột, công thức mẫu, dòng tổng theo chữ và SUM/SUBTOTAL, thống kê), CleanTable/ColumnInfo, cờ `--clean` cho lệnh debug, 77 test mới; tổng 230 qua, 1 skip, ruff sạch.
 - 2026-11-30 — Xong P3: module transform (tách tên bảng, đếm tầng tiêu đề, làm phẳng tiêu đề nhiều tầng, điền ô gộp dữ liệu, FlatTable, lệnh debug `python -m excel2md.transform`), file mẫu three_level_header.xlsx, 34 test mới; tổng 153 qua, 1 skip, ruff sạch.
 - 2026-11-30 — Xong P2: module detect (ma trận numpy + ndimage.label 8 hướng, gộp bbox, heuristic TABLE/DESCRIPTION, lệnh debug `python -m excel2md.detect`), 40 test mới; tổng 119 qua, 1 skip, ruff sạch.
 - 2026-11-29 — Xong P1: module reader (xlsx/xls/csv, ReaderError tiếng Việt, lệnh debug `python -m excel2md.reader`), 57 test mới (+1 skip); tổng 79 qua, 1 skip (chưa có .xls), ruff sạch.

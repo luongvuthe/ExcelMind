@@ -29,6 +29,10 @@
 - Khi được yêu cầu kết thúc phân đoạn: cập nhật docs/PROGRESS.md (tick phân đoạn,
   quyết định kỹ thuật, lỗi còn tồn, ghi chú cho phiên sau, một dòng nhật ký).
 - Trả lời người dùng bằng tiếng Việt. Yêu cầu chưa rõ thì hỏi lại, không tự đoán.
+- Gặp vấn đề (lỗi, nhiều cách làm, thiết kế chưa rõ): đưa ra MỘT khuyến nghị cụ thể kèm lý do
+  ngắn và rủi ro nếu có, KHÔNG liệt kê các lựa chọn để người dùng tự chọn. Phương án khác
+  chỉ nhắc trong một câu khi thật sự đáng cân nhắc. Việc khó hoàn tác (xóa file, đổi kiến
+  trúc, đổi định dạng dữ liệu) vẫn phải chờ người dùng đồng ý trước khi làm.
 
 ## Lệnh hay dùng
 - cd core; uv sync; uv run pytest; uv run ruff check .

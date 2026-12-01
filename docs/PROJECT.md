@@ -51,7 +51,15 @@ pipeline.py nối các bước; cli.py và server/ chỉ gọi pipeline, không 
   thô (None = ô trống/công thức thiếu cache); cột j ứng với cột Excel region.min_col + j
   (source_cols); source_rows là số dòng Excel của từng dòng; title là tên bảng nằm sát trên
   bảng (đã tách khỏi tiêu đề cột); data_merges là ô gộp ngang trong phần dữ liệu.
-- CleanTable: FlatTable + kiểu từng cột, đơn vị, công thức mẫu, dòng tổng, thống kê.
+- CleanTable(flat, columns, rows, source_rows, total_indices). (transform/models.py)
+  rows là giá trị đã chuẩn hóa: số int/float (phần trăm đã chia 100), ngày là chuỗi ISO
+  "yyyy-mm-dd", bool, chữ đã cắt khoảng trắng, None = trống; dòng/cột trống đã bị bỏ.
+  columns là ColumnInfo(name, kind, source_col, currency, number_format, formula, empty, errors,
+  stats); errors là số ô lỗi Excel ("#DIV/0!"…, giữ nguyên chuỗi trong rows);
+  kind là ColumnKind (integer | number | percent | currency | date | text | boolean | mixed);
+  formula là công thức mẫu dạng "=C{r}+D{r}" nếu cột tính toán; stats là
+  ColumnStats(count, missing, min, max, mean, sum) cho cột số, không tính dòng tổng.
+  total_indices là chỉ số dòng tổng trong rows (total_source_rows cho số dòng Excel).
 - Document(source, sheets -> descriptions + tables, warnings).
 Chỉ số dòng/cột bắt đầu từ 1 giống Excel. Luôn giữ số dòng Excel gốc để dẫn nguồn.
 
@@ -82,9 +90,12 @@ ExcelMind/
       detect/      __init__.py (detect_regions, detect_workbook), models.py (Region,
                    RegionKind), grid.py (ma trận ô có dữ liệu), regions.py (ndimage.label,
                    gộp bbox), classify.py (heuristic TABLE/DESCRIPTION), __main__.py (lệnh debug)
-      transform/   __init__.py (flatten_region, flatten_sheet), models.py (FlatTable),
+      transform/   __init__.py (flatten_region, flatten_sheet, clean_table, clean_tables),
+                   models.py (FlatTable, CleanTable, ColumnInfo, ColumnKind, ColumnStats),
                    merges.py (MergeMap, điền dữ liệu ô gộp), headers.py (tên bảng, số tầng
-                   và làm phẳng tiêu đề), flatten.py (nối các bước), __main__.py (lệnh debug)
+                   và làm phẳng tiêu đề), flatten.py (nối các bước P3), clean.py (làm sạch,
+                   chuẩn hóa số/ngày, suy kiểu cột, dòng tổng, thống kê),
+                   __main__.py (lệnh debug, --clean in bảng đã làm sạch)
     tests/         test_*.py, fixtures/ (file mẫu, fixtures/real/ file thật), golden/
   eval/            dataset/ (files/, questions.yaml), tools/, cache/, results/, analysis.ipynb
   extension/       src/, webview/, package.json
