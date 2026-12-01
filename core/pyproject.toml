@@ -22,7 +22,7 @@ dependencies = [
 ]
 
 [project.scripts]
-excel2md = "excel2md:main"
+excel2md = "excel2md.cli:run"
 
 [build-system]
 requires = ["uv_build>=0.11.3,<0.12.0"]

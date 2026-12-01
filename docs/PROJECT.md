@@ -57,10 +57,15 @@ pipeline.py nối các bước; cli.py và server/ chỉ gọi pipeline, không 
   columns là ColumnInfo(name, kind, source_col, currency, number_format, formula, empty, errors,
   stats); errors là số ô lỗi Excel ("#DIV/0!"…, giữ nguyên chuỗi trong rows);
   kind là ColumnKind (integer | number | percent | currency | date | text | boolean | mixed);
-  formula là công thức mẫu dạng "=C{r}+D{r}" nếu cột tính toán; stats là
+  formula là công thức mẫu dạng "=C{r}+D{r}" nếu cột tính toán; uncached là số ô công thức
+  thiếu cache (đã tính trong empty); stats là
   ColumnStats(count, missing, min, max, mean, sum) cho cột số, không tính dòng tổng.
   total_indices là chỉ số dòng tổng trong rows (total_source_rows cho số dòng Excel).
-- Document(source, sheets -> descriptions + tables, warnings).
+- Document(source, sheets, warnings, updated); SheetDoc(name, hidden, descriptions, tables,
+  formulas). (export/models.py) descriptions là Region DESCRIPTION, tables là CleanTable;
+  formulas là (dòng, cột) -> "=..." chỉ có khi include_formulas; warnings gom cảnh báo của
+  reader và pipeline (sheet ẩn bị bỏ qua, sheet trống, sheet lỗi). ConvertOptions(max_rows=200,
+  include_formulas, include_hidden, min_blank_rows) là tùy chọn của pipeline.convert().
 Chỉ số dòng/cột bắt đầu từ 1 giống Excel. Luôn giữ số dòng Excel gốc để dẫn nguồn.
 
 ## Định dạng Markdown đầu ra
@@ -68,8 +73,16 @@ Chỉ số dòng/cột bắt đầu từ 1 giống Excel. Luôn giữ số dòng
 - Mỗi sheet: tiêu đề "# Sheet: <tên>"; vùng mô tả thành dòng "> Thông tin mô tả: ...".
 - Mỗi bảng: "## Bảng <n> (vùng A5:F42)", bảng "Cấu trúc" (Cột | Kiểu | Ghi chú), dòng
   "Dữ liệu: (N dòng, dòng X là dòng tổng)", rồi bảng dữ liệu có cột đầu "Dòng".
-- Bảng vượt max_rows (mặc định 200): cấu trúc + 20 dòng đầu + 5 dòng cuối + thống kê,
-  ghi rõ đã rút gọn.
+- Bảng vượt max_rows (mặc định 200): cấu trúc + 20 dòng đầu + 5 dòng cuối (và mọi dòng
+  tổng) + bảng thống kê cột số, ghi rõ đã rút gọn; chỗ bị lược là một dòng "…".
+- Chi tiết: tên bảng (nếu có) ghi sau số bảng "## Bảng 1: <tên> (vùng A1:K10)"; mô tả và bảng
+  xếp theo vị trí trên sheet; giá trị in dạng máy đọc (không phân cách hàng nghìn, thập phân
+  ".", phần trăm "12.5%", ngày ISO, TRUE/FALSE, ô lỗi giữ nguyên); "|" -> "\|", xuống dòng
+  -> "<br>"; --include-formulas in "giá trị (=công thức)" hoặc chỉ công thức nếu thiếu cache.
+- Cột "Dòng" của dòng tổng ghi "6 (tổng)"; Ghi chú tách "k ô trống" và "k ô công thức chưa có
+  kết quả tính sẵn".
+- Dòng lệnh: excel2md convert <file|thư mục> [--out] [--max-rows] [--include-formulas]
+  [--include-hidden]; mặc định ghi <tên>.md cạnh file gốc.
 
 ## Công nghệ
 - Python 3.12, quản lý bằng uv. openpyxl, xlrd, pandas, numpy, scipy (ndimage.label để
@@ -96,7 +109,12 @@ ExcelMind/
                    và làm phẳng tiêu đề), flatten.py (nối các bước P3), clean.py (làm sạch,
                    chuẩn hóa số/ngày, suy kiểu cột, dòng tổng, thống kê),
                    __main__.py (lệnh debug, --clean in bảng đã làm sạch)
-    tests/         test_*.py, fixtures/ (file mẫu, fixtures/real/ file thật), golden/
+      export/      __init__.py (render_markdown, ConvertOptions, Document), models.py
+                   (ConvertOptions, Document, SheetDoc), markdown.py (xuất Markdown)
+      pipeline.py  convert(path, options) -> Document; build_document(workbook, options)
+      cli.py       Typer: excel2md convert; entry point excel2md.cli:run
+    tests/         test_*.py, conftest.py (cờ --update-golden), fixtures/ (file mẫu,
+                   fixtures/real/ file thật), golden/ (file .md kỳ vọng của test_export.py)
   eval/            dataset/ (files/, questions.yaml), tools/, cache/, results/, analysis.ipynb
   extension/       src/, webview/, package.json
 

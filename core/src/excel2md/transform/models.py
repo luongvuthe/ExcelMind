@@ -99,6 +99,8 @@ class ColumnInfo:
     formula: str | None = None
     # Số ô trống (không tính dòng tổng)
     empty: int = 0
+    # Trong số ô trống: số ô có công thức nhưng thiếu giá trị cache (file chưa lưu bằng Excel)
+    uncached: int = 0
     # Số ô chứa lỗi Excel ("#DIV/0!", "#REF!"...), giữ nguyên chuỗi trong rows
     errors: int = 0
     stats: ColumnStats | None = None

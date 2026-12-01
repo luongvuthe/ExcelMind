@@ -165,6 +165,12 @@ def test_totals_computed_column(totals: CleanTable) -> None:
     assert column(totals, "Lương cơ bản").formula is None
 
 
+def test_uncached_counted_separately(totals: CleanTable) -> None:
+    # 4 ô "trống" của Thực lĩnh đều là công thức thiếu cache (dòng tổng không tính)
+    assert column(totals, "Thực lĩnh").uncached == 4
+    assert column(totals, "Lương cơ bản").uncached == 0
+
+
 def test_total_row_by_sum_formula_only() -> None:
     """Dòng tổng không có chữ "Tổng" vẫn nhận ra nhờ công thức SUM phủ các dòng trên."""
     cells = {

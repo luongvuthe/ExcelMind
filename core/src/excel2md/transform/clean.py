@@ -681,7 +681,7 @@ def clean_table(flat: FlatTable, sheet: Sheet | None = None) -> CleanTable:
 
         tags: list[str] = []
         currencies: list[str] = []
-        empty = errors = 0
+        empty = errors = uncached = 0
         for i, s in enumerate(col):
             cell_fmt = s.cell.number_format if s.cell is not None else None
             value, tag, cur = _normalize(s.raw, style, cell_fmt)
@@ -690,6 +690,8 @@ def clean_table(flat: FlatTable, sheet: Sheet | None = None) -> CleanTable:
                 continue
             if tag is None:
                 empty += 1
+                if s.raw is None and s.formula is not None:
+                    uncached += 1
                 continue
             if tag == _ERROR:
                 errors += 1  # không tính khi suy kiểu cột
@@ -728,6 +730,7 @@ def clean_table(flat: FlatTable, sheet: Sheet | None = None) -> CleanTable:
                 number_format=fmt,
                 formula=template,
                 empty=empty,
+                uncached=uncached,
                 errors=errors,
                 stats=stats,
             )
