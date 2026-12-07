@@ -1,0 +1,519 @@
+{
+ "file": "26_bang_luong.xlsx",
+ "domain": "payroll",
+ "layout": [
+  "multi_table",
+  "totals"
+ ],
+ "seed": 20261226,
+ "split": "test",
+ "spec": {
+  "header_levels": 1,
+  "orientation": "vertical",
+  "money_suffix": false,
+  "encoding": "utf-8-sig",
+  "formulas": true,
+  "total_formulas": true
+ },
+ "columns": [
+  {
+   "key": "ma",
+   "flat": "Mã NV",
+   "natural": "mã nhân viên",
+   "kind": "code",
+   "role": "id",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "ten",
+   "flat": "Họ và tên",
+   "natural": "họ tên",
+   "kind": "text",
+   "role": "key",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "pb",
+   "flat": "Phòng ban",
+   "natural": "phòng ban",
+   "kind": "text",
+   "role": "group",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "cv",
+   "flat": "Chức vụ",
+   "natural": "chức vụ",
+   "kind": "text",
+   "role": "category",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "nvl",
+   "flat": "Ngày vào làm",
+   "natural": "ngày vào làm",
+   "kind": "date",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "nc",
+   "flat": "Ngày công",
+   "natural": "số ngày công",
+   "kind": "int",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "lcb",
+   "flat": "Lương cơ bản",
+   "natural": "lương cơ bản",
+   "kind": "money",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "pc",
+   "flat": "Phụ cấp",
+   "natural": "phụ cấp",
+   "kind": "money",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "th",
+   "flat": "Thưởng",
+   "natural": "tiền thưởng",
+   "kind": "money",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "bh",
+   "flat": "BHXH (10,5%)",
+   "natural": "tiền đóng BHXH",
+   "kind": "money",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "tl",
+   "flat": "Thực lĩnh",
+   "natural": "lương thực lĩnh",
+   "kind": "money",
+   "role": "value",
+   "formula": "{lcb}+{pc}+{th}-{bh}",
+   "decimals": 0
+  }
+ ],
+ "key": "ten",
+ "group": "pb",
+ "data": {
+  "0": {
+   "ma": "NV0001",
+   "ten": "Vũ Gia Hiền",
+   "pb": "Kinh doanh",
+   "cv": "Trưởng phòng",
+   "nvl": "2012-01-03",
+   "nc": 23,
+   "lcb": 18900000,
+   "pc": 1600000,
+   "th": 600000,
+   "bh": 1984500,
+   "tl": 19115500
+  },
+  "1": {
+   "ma": "NV0002",
+   "ten": "Trần Quang Chi",
+   "pb": "Kinh doanh",
+   "cv": "Phó phòng",
+   "nvl": "2016-07-07",
+   "nc": 21,
+   "lcb": 16700000,
+   "pc": 1600000,
+   "th": 1700000,
+   "bh": 1753500,
+   "tl": 18246500
+  },
+  "2": {
+   "ma": "NV0003",
+   "ten": "Lê Ngọc Đạt",
+   "pb": "Kinh doanh",
+   "cv": "Chuyên viên",
+   "nvl": "2022-11-10",
+   "nc": 25,
+   "lcb": 12500000,
+   "pc": 1200000,
+   "th": 1900000,
+   "bh": 1312500,
+   "tl": 14287500
+  },
+  "3": {
+   "ma": "NV0004",
+   "ten": "Lê Văn Hậu",
+   "pb": "Kinh doanh",
+   "cv": "Chuyên viên",
+   "nvl": "2020-07-16",
+   "nc": 26,
+   "lcb": 13600000,
+   "pc": 1600000,
+   "th": 700000,
+   "bh": 1428000,
+   "tl": 14472000
+  },
+  "4": {
+   "ma": "NV0005",
+   "ten": "Nguyễn Văn Bình",
+   "pb": "Kinh doanh",
+   "cv": "Nhân viên",
+   "nvl": "2021-07-18",
+   "nc": 22,
+   "lcb": 7900000,
+   "pc": 1700000,
+   "th": 3300000,
+   "bh": 829500,
+   "tl": 12070500
+  },
+  "5": {
+   "ma": "NV0006",
+   "ten": "Huỳnh Công Hải",
+   "pb": "Kinh doanh",
+   "cv": "Nhân viên",
+   "nvl": "2016-12-30",
+   "nc": 21,
+   "lcb": 9100000,
+   "pc": 1700000,
+   "th": 1000000,
+   "bh": 955500,
+   "tl": 10844500
+  },
+  "6": {
+   "ma": "NV0007",
+   "ten": "Nguyễn Thanh Trung",
+   "pb": "Kinh doanh",
+   "cv": "Nhân viên",
+   "nvl": "2022-10-28",
+   "nc": 24,
+   "lcb": 8800000,
+   "pc": 1800000,
+   "th": 1600000,
+   "bh": 924000,
+   "tl": 11276000
+  },
+  "7": {
+   "ma": "NV0008",
+   "ten": "Nguyễn Thu Bình",
+   "pb": "Kinh doanh",
+   "cv": "Chuyên viên",
+   "nvl": "2022-01-13",
+   "nc": 24,
+   "lcb": 13000000,
+   "pc": 2600000,
+   "th": 4800000,
+   "bh": 1365000,
+   "tl": 19035000
+  },
+  "8": {
+   "ma": "NV0009",
+   "ten": "Lê Xuân Hạnh",
+   "pb": "Công nghệ thông tin",
+   "cv": "Trưởng phòng",
+   "nvl": "2024-01-14",
+   "nc": 26,
+   "lcb": 21700000,
+   "pc": 2100000,
+   "th": 3600000,
+   "bh": 2278500,
+   "tl": 25121500
+  },
+  "9": {
+   "ma": "NV0010",
+   "ten": "Trần Mạnh Long",
+   "pb": "Công nghệ thông tin",
+   "cv": "Phó phòng",
+   "nvl": "2025-03-04",
+   "nc": 23,
+   "lcb": 17300000,
+   "pc": 1100000,
+   "th": 1600000,
+   "bh": 1816500,
+   "tl": 18183500
+  },
+  "10": {
+   "ma": "NV0011",
+   "ten": "Vũ Ngọc Duy",
+   "pb": "Công nghệ thông tin",
+   "cv": "Nhân viên",
+   "nvl": "2014-10-07",
+   "nc": 25,
+   "lcb": 9300000,
+   "pc": 2600000,
+   "th": 3100000,
+   "bh": 976500,
+   "tl": 14023500
+  },
+  "11": {
+   "ma": "NV0012",
+   "ten": "Dương Ngọc My",
+   "pb": "Công nghệ thông tin",
+   "cv": "Nhân viên",
+   "nvl": "2017-02-19",
+   "nc": 24,
+   "lcb": 6300000,
+   "pc": 1600000,
+   "th": 500000,
+   "bh": 661500,
+   "tl": 7738500
+  },
+  "12": {
+   "ma": "NV0013",
+   "ten": "Nguyễn Văn Hạnh",
+   "pb": "Công nghệ thông tin",
+   "cv": "Nhân viên",
+   "nvl": "2020-10-13",
+   "nc": 21,
+   "lcb": 6500000,
+   "pc": 1500000,
+   "th": 3900000,
+   "bh": 682500,
+   "tl": 11217500
+  },
+  "13": {
+   "ma": "NV0014",
+   "ten": "Nguyễn Hoài Vinh",
+   "pb": "Công nghệ thông tin",
+   "cv": "Nhân viên",
+   "nvl": "2013-06-16",
+   "nc": 24,
+   "lcb": 8300000,
+   "pc": 2000000,
+   "th": 1700000,
+   "bh": 871500,
+   "tl": 11128500
+  },
+  "14": {
+   "ma": "NV0015",
+   "ten": "Nguyễn Minh Đạt",
+   "pb": "Công nghệ thông tin",
+   "cv": "Nhân viên",
+   "nvl": "2013-11-10",
+   "nc": 26,
+   "lcb": 6600000,
+   "pc": 2000000,
+   "th": 3400000,
+   "bh": 693000,
+   "tl": 11307000
+  }
+ },
+ "aux": {
+  "sheet": "Phòng ban",
+  "columns": [
+   {
+    "key": "pb",
+    "flat": "Phòng ban",
+    "kind": "text",
+    "decimals": 0
+   },
+   {
+    "key": "pgd",
+    "flat": "Phó giám đốc phụ trách",
+    "kind": "text",
+    "decimals": 0
+   },
+   {
+    "key": "vt",
+    "flat": "Vị trí",
+    "kind": "text",
+    "decimals": 0
+   },
+   {
+    "key": "db",
+    "flat": "Định biên (người)",
+    "kind": "int",
+    "decimals": 0
+   }
+  ],
+  "data": {
+   "0": {
+    "pb": "Kinh doanh",
+    "pgd": "Nguyễn Thị Phúc",
+    "vt": "Tầng 7",
+    "db": 13
+   },
+   "1": {
+    "pb": "Công nghệ thông tin",
+    "pgd": "Nguyễn Phương Mai",
+    "vt": "Tầng 7",
+    "db": 12
+   }
+  }
+ },
+ "placement": {
+  "blocks": [
+   {
+    "table": "main",
+    "sheet": "Bảng lương",
+    "cols": {
+     "ma": 1,
+     "ten": 2,
+     "cv": 3,
+     "nvl": 4,
+     "nc": 5,
+     "lcb": 6,
+     "pc": 7,
+     "th": 8,
+     "bh": 9,
+     "tl": 10
+    },
+    "rows": {
+     "0": 3,
+     "1": 4,
+     "2": 5,
+     "3": 6,
+     "4": 7,
+     "5": 8,
+     "6": 9,
+     "7": 10
+    },
+    "totals": [
+     {
+      "row": 11,
+      "label": "Cộng",
+      "values": {
+       "lcb": 100500000,
+       "pc": 13800000,
+       "th": 15600000,
+       "bh": 10552500,
+       "tl": 119347500
+      }
+     }
+    ],
+    "title_row": 1,
+    "header_rows": [
+     2,
+     2
+    ],
+    "ref": [
+     1,
+     1,
+     11,
+     10
+    ],
+    "group": "Kinh doanh"
+   },
+   {
+    "table": "main",
+    "sheet": "Bảng lương",
+    "cols": {
+     "ma": 1,
+     "ten": 2,
+     "cv": 3,
+     "nvl": 4,
+     "nc": 5,
+     "lcb": 6,
+     "pc": 7,
+     "th": 8,
+     "bh": 9,
+     "tl": 10
+    },
+    "rows": {
+     "8": 16,
+     "9": 17,
+     "10": 18,
+     "11": 19,
+     "12": 20,
+     "13": 21,
+     "14": 22
+    },
+    "totals": [
+     {
+      "row": 23,
+      "label": "Cộng",
+      "values": {
+       "lcb": 76000000,
+       "pc": 12900000,
+       "th": 17800000,
+       "bh": 7980000,
+       "tl": 98720000
+      }
+     }
+    ],
+    "title_row": 14,
+    "header_rows": [
+     15,
+     15
+    ],
+    "ref": [
+     14,
+     1,
+     23,
+     10
+    ],
+    "group": "Công nghệ thông tin"
+   }
+  ],
+  "aux_block": null,
+  "sheets": [
+   "Bảng lương"
+  ],
+  "hidden_sheet": null
+ },
+ "evidence": {
+  "26_bang_luong-q1": {
+   "cols": [
+    "pc"
+   ],
+   "rows": "all"
+  },
+  "26_bang_luong-q2": {
+   "cols": [
+    "ten",
+    "pc"
+   ],
+   "rows": "all"
+  },
+  "26_bang_luong-q3": {
+   "cols": [
+    "ten",
+    "th"
+   ],
+   "rows": [
+    8
+   ]
+  },
+  "26_bang_luong-q4": {
+   "cols": [
+    "ten",
+    "tl"
+   ],
+   "rows": {
+    "group": "Kinh doanh"
+   }
+  },
+  "26_bang_luong-q5": {
+   "cols": [
+    "ten",
+    "cv"
+   ],
+   "rows": "all"
+  },
+  "26_bang_luong-q6": {
+   "cols": [
+    "bh"
+   ],
+   "rows": {
+    "group": "Kinh doanh"
+   }
+  }
+ }
+}

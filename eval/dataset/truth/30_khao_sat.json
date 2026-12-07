@@ -1,0 +1,611 @@
+{
+ "file": "30_khao_sat.xlsx",
+ "domain": "survey",
+ "layout": [
+  "multi_table",
+  "vn_formats"
+ ],
+ "seed": 20261230,
+ "split": "test",
+ "spec": {
+  "header_levels": 1,
+  "orientation": "horizontal",
+  "money_suffix": true,
+  "encoding": "utf-8-sig",
+  "formulas": false,
+  "total_formulas": true
+ },
+ "columns": [
+  {
+   "key": "px",
+   "flat": "Phường",
+   "natural": "phường",
+   "kind": "text",
+   "role": "key",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "qh",
+   "flat": "Quận",
+   "natural": "quận",
+   "kind": "text",
+   "role": "group",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "nks",
+   "flat": "Ngày khảo sát",
+   "natural": "ngày khảo sát",
+   "kind": "date",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "ph",
+   "flat": "Số phiếu phát ra",
+   "natural": "số phiếu phát ra",
+   "kind": "int",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "tv",
+   "flat": "Số phiếu thu về",
+   "natural": "số phiếu thu về",
+   "kind": "int",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "rhl",
+   "flat": "Rất hài lòng",
+   "natural": "số phiếu rất hài lòng",
+   "kind": "int",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "hl",
+   "flat": "Hài lòng",
+   "natural": "số phiếu hài lòng",
+   "kind": "int",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "bt",
+   "flat": "Bình thường",
+   "natural": "số phiếu đánh giá bình thường",
+   "kind": "int",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "khl",
+   "flat": "Không hài lòng",
+   "natural": "số phiếu không hài lòng",
+   "kind": "int",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "tl",
+   "flat": "Tỉ lệ hài lòng",
+   "natural": "tỉ lệ hài lòng",
+   "kind": "percent",
+   "role": "value",
+   "formula": "({rhl}+{hl})/{tv}",
+   "decimals": 1
+  }
+ ],
+ "key": "px",
+ "group": "qh",
+ "data": {
+  "0": {
+   "px": "Phường Dịch Vọng",
+   "qh": "Cầu Giấy",
+   "nks": "2025-10-24",
+   "ph": 190,
+   "tv": 167,
+   "rhl": 73,
+   "hl": 69,
+   "bt": 23,
+   "khl": 2,
+   "tl": 0.85
+  },
+  "1": {
+   "px": "Phường Dịch Vọng Hậu",
+   "qh": "Cầu Giấy",
+   "nks": "2025-10-05",
+   "ph": 340,
+   "tv": 277,
+   "rhl": 100,
+   "hl": 117,
+   "bt": 51,
+   "khl": 9,
+   "tl": 0.783
+  },
+  "2": {
+   "px": "Phường Mai Dịch",
+   "qh": "Cầu Giấy",
+   "nks": "2025-09-06",
+   "ph": 330,
+   "tv": 302,
+   "rhl": 51,
+   "hl": 104,
+   "bt": 104,
+   "khl": 43,
+   "tl": 0.513
+  },
+  "3": {
+   "px": "Phường Nghĩa Đô",
+   "qh": "Cầu Giấy",
+   "nks": "2025-10-04",
+   "ph": 260,
+   "tv": 225,
+   "rhl": 108,
+   "hl": 106,
+   "bt": 3,
+   "khl": 8,
+   "tl": 0.951
+  },
+  "4": {
+   "px": "Phường Nghĩa Tân",
+   "qh": "Cầu Giấy",
+   "nks": "2025-10-18",
+   "ph": 540,
+   "tv": 455,
+   "rhl": 153,
+   "hl": 200,
+   "bt": 94,
+   "khl": 8,
+   "tl": 0.776
+  },
+  "5": {
+   "px": "Phường Quan Hoa",
+   "qh": "Cầu Giấy",
+   "nks": "2025-10-01",
+   "ph": 510,
+   "tv": 459,
+   "rhl": 159,
+   "hl": 125,
+   "bt": 110,
+   "khl": 65,
+   "tl": 0.619
+  },
+  "6": {
+   "px": "Phường Trung Hòa",
+   "qh": "Cầu Giấy",
+   "nks": "2025-09-10",
+   "ph": 330,
+   "tv": 293,
+   "rhl": 90,
+   "hl": 129,
+   "bt": 58,
+   "khl": 16,
+   "tl": 0.747
+  },
+  "7": {
+   "px": "Phường Yên Hòa",
+   "qh": "Cầu Giấy",
+   "nks": "2025-10-10",
+   "ph": 410,
+   "tv": 380,
+   "rhl": 155,
+   "hl": 163,
+   "bt": 27,
+   "khl": 35,
+   "tl": 0.837
+  },
+  "8": {
+   "px": "Phường Khương Đình",
+   "qh": "Thanh Xuân",
+   "nks": "2025-10-01",
+   "ph": 530,
+   "tv": 480,
+   "rhl": 228,
+   "hl": 121,
+   "bt": 102,
+   "khl": 29,
+   "tl": 0.727
+  },
+  "9": {
+   "px": "Phường Khương Trung",
+   "qh": "Thanh Xuân",
+   "nks": "2025-10-22",
+   "ph": 350,
+   "tv": 327,
+   "rhl": 165,
+   "hl": 131,
+   "bt": 24,
+   "khl": 7,
+   "tl": 0.905
+  },
+  "10": {
+   "px": "Phường Nhân Chính",
+   "qh": "Thanh Xuân",
+   "nks": "2025-10-07",
+   "ph": 600,
+   "tv": 488,
+   "rhl": 158,
+   "hl": 202,
+   "bt": 123,
+   "khl": 5,
+   "tl": 0.738
+  },
+  "11": {
+   "px": "Phường Phương Liệt",
+   "qh": "Thanh Xuân",
+   "nks": "2025-09-08",
+   "ph": 260,
+   "tv": 206,
+   "rhl": 107,
+   "hl": 45,
+   "bt": 19,
+   "khl": 35,
+   "tl": 0.738
+  },
+  "12": {
+   "px": "Phường Thanh Xuân Bắc",
+   "qh": "Thanh Xuân",
+   "nks": "2025-09-19",
+   "ph": 290,
+   "tv": 275,
+   "rhl": 54,
+   "hl": 84,
+   "bt": 60,
+   "khl": 77,
+   "tl": 0.502
+  },
+  "13": {
+   "px": "Phường Thanh Xuân Trung",
+   "qh": "Thanh Xuân",
+   "nks": "2025-10-31",
+   "ph": 440,
+   "tv": 380,
+   "rhl": 127,
+   "hl": 203,
+   "bt": 25,
+   "khl": 25,
+   "tl": 0.868
+  },
+  "14": {
+   "px": "Phường Thượng Đình",
+   "qh": "Thanh Xuân",
+   "nks": "2025-09-22",
+   "ph": 480,
+   "tv": 375,
+   "rhl": 213,
+   "hl": 81,
+   "bt": 54,
+   "khl": 27,
+   "tl": 0.784
+  },
+  "15": {
+   "px": "Phường Hạ Đình",
+   "qh": "Thanh Xuân",
+   "nks": "2025-10-31",
+   "ph": 270,
+   "tv": 212,
+   "rhl": 88,
+   "hl": 102,
+   "bt": 14,
+   "khl": 8,
+   "tl": 0.896
+  },
+  "16": {
+   "px": "Phường Hàng Bạc",
+   "qh": "Hoàn Kiếm",
+   "nks": "2025-09-30",
+   "ph": 510,
+   "tv": 493,
+   "rhl": 129,
+   "hl": 180,
+   "bt": 182,
+   "khl": 2,
+   "tl": 0.627
+  },
+  "17": {
+   "px": "Phường Hàng Bông",
+   "qh": "Hoàn Kiếm",
+   "nks": "2025-09-03",
+   "ph": 590,
+   "tv": 444,
+   "rhl": 135,
+   "hl": 207,
+   "bt": 70,
+   "khl": 32,
+   "tl": 0.77
+  },
+  "18": {
+   "px": "Phường Hàng Đào",
+   "qh": "Hoàn Kiếm",
+   "nks": "2025-09-25",
+   "ph": 430,
+   "tv": 326,
+   "rhl": 60,
+   "hl": 168,
+   "bt": 59,
+   "khl": 39,
+   "tl": 0.699
+  },
+  "19": {
+   "px": "Phường Hàng Trống",
+   "qh": "Hoàn Kiếm",
+   "nks": "2025-10-25",
+   "ph": 580,
+   "tv": 533,
+   "rhl": 226,
+   "hl": 191,
+   "bt": 88,
+   "khl": 28,
+   "tl": 0.782
+  },
+  "20": {
+   "px": "Phường Lý Thái Tổ",
+   "qh": "Hoàn Kiếm",
+   "nks": "2025-10-22",
+   "ph": 160,
+   "tv": 129,
+   "rhl": 49,
+   "hl": 52,
+   "bt": 17,
+   "khl": 11,
+   "tl": 0.783
+  },
+  "21": {
+   "px": "Phường Phan Chu Trinh",
+   "qh": "Hoàn Kiếm",
+   "nks": "2025-10-29",
+   "ph": 560,
+   "tv": 447,
+   "rhl": 110,
+   "hl": 168,
+   "bt": 152,
+   "khl": 17,
+   "tl": 0.622
+  },
+  "22": {
+   "px": "Phường Tràng Tiền",
+   "qh": "Hoàn Kiếm",
+   "nks": "2025-09-17",
+   "ph": 420,
+   "tv": 393,
+   "rhl": 224,
+   "hl": 84,
+   "bt": 80,
+   "khl": 5,
+   "tl": 0.784
+  },
+  "23": {
+   "px": "Phường Cửa Nam",
+   "qh": "Hoàn Kiếm",
+   "nks": "2025-10-24",
+   "ph": 550,
+   "tv": 533,
+   "rhl": 123,
+   "hl": 108,
+   "bt": 173,
+   "khl": 129,
+   "tl": 0.433
+  }
+ },
+ "aux": {
+  "sheet": "Cán bộ phụ trách",
+  "columns": [
+   {
+    "key": "qh",
+    "flat": "Quận",
+    "kind": "text",
+    "decimals": 0
+   },
+   {
+    "key": "cb",
+    "flat": "Cán bộ phụ trách",
+    "kind": "text",
+    "decimals": 0
+   },
+   {
+    "key": "ct",
+    "flat": "Chỉ tiêu số phiếu",
+    "kind": "int",
+    "decimals": 0
+   }
+  ],
+  "data": {
+   "0": {
+    "qh": "Cầu Giấy",
+    "cb": "Nguyễn Thu Hòa",
+    "ct": 3120
+   },
+   "1": {
+    "qh": "Thanh Xuân",
+    "cb": "Lê Mạnh Châu",
+    "ct": 3340
+   },
+   "2": {
+    "qh": "Hoàn Kiếm",
+    "cb": "Đặng Thu Lan",
+    "ct": 3960
+   }
+  }
+ },
+ "placement": {
+  "blocks": [
+   {
+    "table": "main",
+    "sheet": "Khảo sát",
+    "cols": {
+     "px": 1,
+     "nks": 2,
+     "ph": 3,
+     "tv": 4,
+     "rhl": 5,
+     "hl": 6,
+     "bt": 7,
+     "khl": 8,
+     "tl": 9
+    },
+    "rows": {
+     "0": 3,
+     "1": 4,
+     "2": 5,
+     "3": 6,
+     "4": 7,
+     "5": 8,
+     "6": 9,
+     "7": 10
+    },
+    "totals": [],
+    "title_row": 1,
+    "header_rows": [
+     2,
+     2
+    ],
+    "ref": [
+     1,
+     1,
+     10,
+     9
+    ],
+    "group": "Cầu Giấy"
+   },
+   {
+    "table": "main",
+    "sheet": "Khảo sát",
+    "cols": {
+     "px": 11,
+     "nks": 12,
+     "ph": 13,
+     "tv": 14,
+     "rhl": 15,
+     "hl": 16,
+     "bt": 17,
+     "khl": 18,
+     "tl": 19
+    },
+    "rows": {
+     "8": 3,
+     "9": 4,
+     "10": 5,
+     "11": 6,
+     "12": 7,
+     "13": 8,
+     "14": 9,
+     "15": 10
+    },
+    "totals": [],
+    "title_row": 1,
+    "header_rows": [
+     2,
+     2
+    ],
+    "ref": [
+     1,
+     11,
+     10,
+     19
+    ],
+    "group": "Thanh Xuân"
+   },
+   {
+    "table": "main",
+    "sheet": "Khảo sát",
+    "cols": {
+     "px": 21,
+     "nks": 22,
+     "ph": 23,
+     "tv": 24,
+     "rhl": 25,
+     "hl": 26,
+     "bt": 27,
+     "khl": 28,
+     "tl": 29
+    },
+    "rows": {
+     "16": 3,
+     "17": 4,
+     "18": 5,
+     "19": 6,
+     "20": 7,
+     "21": 8,
+     "22": 9,
+     "23": 10
+    },
+    "totals": [],
+    "title_row": 1,
+    "header_rows": [
+     2,
+     2
+    ],
+    "ref": [
+     1,
+     21,
+     10,
+     29
+    ],
+    "group": "Hoàn Kiếm"
+   }
+  ],
+  "aux_block": null,
+  "sheets": [
+   "Khảo sát"
+  ],
+  "hidden_sheet": null
+ },
+ "evidence": {
+  "30_khao_sat-q1": {
+   "cols": [
+    "px",
+    "nks"
+   ],
+   "rows": [
+    11
+   ]
+  },
+  "30_khao_sat-q2": {
+   "cols": [
+    "px",
+    "hl"
+   ],
+   "rows": {
+    "group": "Hoàn Kiếm"
+   }
+  },
+  "30_khao_sat-q3": {
+   "cols": [
+    "px",
+    "bt"
+   ],
+   "rows": [
+    21,
+    3
+   ]
+  },
+  "30_khao_sat-q4": {
+   "cols": [
+    "px",
+    "khl"
+   ],
+   "rows": [
+    20
+   ]
+  },
+  "30_khao_sat-q5": {
+   "cols": [
+    "px",
+    "bt"
+   ],
+   "rows": "all"
+  }
+ }
+}

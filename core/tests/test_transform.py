@@ -477,3 +477,82 @@ def test_cli_prints_tables(capsys: pytest.CaptureFixture[str]) -> None:
 
 def test_cli_missing_file() -> None:
     assert main([str(FIXTURES / "khong_ton_tai.xlsx")]) == 1
+
+
+# ---------- dòng nhóm "I. ..." gộp ngang (P7d) ----------
+
+
+def _sectioned_sheet() -> Sheet:
+    values: dict[str, Any] = {"A1": "Đơn vị", "B1": "Kế hoạch", "C1": "Thực hiện"}
+    rows = [
+        ("I. Khối Đào tạo", None, None),
+        ("Khoa A", 10, 8),
+        ("Khoa B", 20, 15),
+        ("II. Khối Quản lý", None, None),
+        ("Phòng C", 5, 5),
+    ]
+    for r, (a, b, c) in enumerate(rows, start=2):
+        values[f"A{r}"] = a
+        if b is not None:
+            values[f"B{r}"], values[f"C{r}"] = b, c
+    return make_sheet(values, merged=[(2, 1, 2, 3), (5, 1, 5, 3)])
+
+
+def test_section_rows_become_group_column() -> None:
+    sheet = _sectioned_sheet()
+    t = flatten_region(sheet, whole(sheet))
+    assert t.header_rows == 1  # dòng nhóm ngay dưới tiêu đề không phải tầng tiêu đề
+    assert t.columns == ["Nhóm", "Đơn vị", "Kế hoạch", "Thực hiện"]
+    assert t.rows == [
+        ["I. Khối Đào tạo", "Khoa A", 10, 8],
+        ["I. Khối Đào tạo", "Khoa B", 20, 15],
+        ["II. Khối Quản lý", "Phòng C", 5, 5],
+    ]
+    assert t.source_rows == [3, 4, 6] and t.section_rows == [2, 5]
+    assert t.source_cols == [0, 1, 2, 3]
+    assert t.data_merges == []
+
+
+def test_single_merged_row_or_name_only_row_is_not_section() -> None:
+    # Một dòng gộp đơn lẻ: không phải cấu trúc nhóm
+    sheet = make_sheet(
+        {
+            "A1": "Tên",
+            "B1": "Số",
+            "A2": "Ghi chú chung",
+            "A3": "x",
+            "B3": 1,
+            "A4": "y",
+            "B4": 2,
+        },
+        merged=[(2, 1, 2, 2)],
+    )
+    t = flatten_region(sheet, whole(sheet))
+    assert t.columns[0] != "Nhóm" and t.section_rows == []
+    # Dòng chỉ có tên (thiếu số liệu, không gộp, không đánh số) vẫn là dòng dữ liệu
+    values = {"A1": "Tên", "B1": "Số", "C1": "Điểm", "A2": "An", "A3": "Bình", "B3": 1}
+    values |= {"A4": "Chi", "C3": 2, "B5": 3, "A5": "Dũng", "C5": 4}
+    sheet = make_sheet(values)
+    t = flatten_region(sheet, whole(sheet))
+    assert t.section_rows == [] and len(t.rows) == 4
+
+
+def test_section_group_column_cleaned_and_queryable() -> None:
+    from excel2md.ai import run_query
+    from excel2md.export import Document
+    from excel2md.export.models import SheetDoc
+    from excel2md.transform import clean_table
+
+    sheet = _sectioned_sheet()
+    table = clean_table(flatten_region(sheet, whole(sheet)), sheet)
+    doc = Document(
+        source=Path("t.xlsx"), sheets=[SheetDoc("Test", False, tables=[table])]
+    )
+    r = run_query(
+        doc,
+        {
+            "filters": [{"column": "Nhóm", "op": "contains", "value": "Đào tạo"}],
+            "aggregate": {"op": "sum", "column": "Kế hoạch"},
+        },
+    )
+    assert r["value"] == 30 and r["source_rows"] == [3, 4]

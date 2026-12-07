@@ -1,0 +1,498 @@
+{
+ "file": "07_bang_diem.xlsx",
+ "domain": "grades",
+ "layout": [
+  "offset",
+  "form"
+ ],
+ "seed": 20261207,
+ "split": "test",
+ "spec": {
+  "header_levels": 1,
+  "orientation": "vertical",
+  "money_suffix": false,
+  "encoding": "utf-8-sig",
+  "formulas": true,
+  "total_formulas": true
+ },
+ "columns": [
+  {
+   "key": "ma",
+   "flat": "Mã SV",
+   "natural": "mã sinh viên",
+   "kind": "code",
+   "role": "id",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "ten",
+   "flat": "Họ và tên",
+   "natural": "họ tên",
+   "kind": "text",
+   "role": "key",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "ns",
+   "flat": "Ngày sinh",
+   "natural": "ngày sinh",
+   "kind": "date",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "lop",
+   "flat": "Lớp",
+   "natural": "lớp",
+   "kind": "text",
+   "role": "group",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "hk1_gk",
+   "flat": "Giữa kỳ HK1",
+   "natural": "điểm giữa kỳ học kỳ 1",
+   "kind": "float",
+   "role": "value",
+   "formula": null,
+   "decimals": 1
+  },
+  {
+   "key": "hk1_ck",
+   "flat": "Cuối kỳ HK1",
+   "natural": "điểm cuối kỳ học kỳ 1",
+   "kind": "float",
+   "role": "value",
+   "formula": null,
+   "decimals": 1
+  },
+  {
+   "key": "hk1_tk",
+   "flat": "Tổng kết HK1",
+   "natural": "điểm tổng kết học kỳ 1",
+   "kind": "float",
+   "role": "value",
+   "formula": "{hk1_gk}*0.4+{hk1_ck}*0.6",
+   "decimals": 2
+  },
+  {
+   "key": "hk2_gk",
+   "flat": "Giữa kỳ HK2",
+   "natural": "điểm giữa kỳ học kỳ 2",
+   "kind": "float",
+   "role": "value",
+   "formula": null,
+   "decimals": 1
+  },
+  {
+   "key": "hk2_ck",
+   "flat": "Cuối kỳ HK2",
+   "natural": "điểm cuối kỳ học kỳ 2",
+   "kind": "float",
+   "role": "value",
+   "formula": null,
+   "decimals": 1
+  },
+  {
+   "key": "hk2_tk",
+   "flat": "Tổng kết HK2",
+   "natural": "điểm tổng kết học kỳ 2",
+   "kind": "float",
+   "role": "value",
+   "formula": "{hk2_gk}*0.4+{hk2_ck}*0.6",
+   "decimals": 2
+  },
+  {
+   "key": "xl",
+   "flat": "Xếp loại",
+   "natural": "xếp loại",
+   "kind": "text",
+   "role": "category",
+   "formula": null,
+   "decimals": 0
+  }
+ ],
+ "key": "ten",
+ "group": "lop",
+ "data": {
+  "0": {
+   "ma": "220202001",
+   "ten": "Lê Minh Khoa",
+   "ns": "2004-02-18",
+   "lop": "K66CB",
+   "hk1_gk": 6.9,
+   "hk1_ck": 5.6,
+   "hk1_tk": 6.12,
+   "hk2_gk": 7.7,
+   "hk2_ck": 5.7,
+   "hk2_tk": 6.5,
+   "xl": "Trung bình"
+  },
+  "1": {
+   "ma": "220202002",
+   "ten": "Nguyễn Minh Hà",
+   "ns": "2004-04-05",
+   "lop": "K66CB",
+   "hk1_gk": 6.8,
+   "hk1_ck": 8.2,
+   "hk1_tk": 7.64,
+   "hk2_gk": 7.6,
+   "hk2_ck": 8.5,
+   "hk2_tk": 8.14,
+   "xl": "Khá"
+  },
+  "2": {
+   "ma": "220202003",
+   "ten": "Đặng Hữu Việt",
+   "ns": "2004-02-15",
+   "lop": "K66CB",
+   "hk1_gk": 5.9,
+   "hk1_ck": 5.6,
+   "hk1_tk": 5.72,
+   "hk2_gk": 5.9,
+   "hk2_ck": 3.9,
+   "hk2_tk": 4.7,
+   "xl": "Trung bình"
+  },
+  "3": {
+   "ma": "220202004",
+   "ten": "Lê Phương Hậu",
+   "ns": "2004-08-20",
+   "lop": "K66CB",
+   "hk1_gk": 7.1,
+   "hk1_ck": 8.0,
+   "hk1_tk": 7.64,
+   "hk2_gk": 7.4,
+   "hk2_ck": 10.0,
+   "hk2_tk": 8.96,
+   "xl": "Giỏi"
+  },
+  "4": {
+   "ma": "220202005",
+   "ten": "Nguyễn Ngọc An",
+   "ns": "2004-07-24",
+   "lop": "K66CB",
+   "hk1_gk": 6.7,
+   "hk1_ck": 7.2,
+   "hk1_tk": 7.0,
+   "hk2_gk": 6.8,
+   "hk2_ck": 6.5,
+   "hk2_tk": 6.62,
+   "xl": "Khá"
+  },
+  "5": {
+   "ma": "220203001",
+   "ten": "Nguyễn Thị Nhi",
+   "ns": "2004-11-13",
+   "lop": "K66CC",
+   "hk1_gk": 7.1,
+   "hk1_ck": 7.4,
+   "hk1_tk": 7.28,
+   "hk2_gk": 7.0,
+   "hk2_ck": 7.9,
+   "hk2_tk": 7.54,
+   "xl": "Khá"
+  },
+  "6": {
+   "ma": "220203002",
+   "ten": "Lê Tuấn Phúc",
+   "ns": "2004-01-22",
+   "lop": "K66CC",
+   "hk1_gk": 7.2,
+   "hk1_ck": 5.8,
+   "hk1_tk": 6.36,
+   "hk2_gk": 5.0,
+   "hk2_ck": 3.3,
+   "hk2_tk": 3.98,
+   "xl": "Trung bình"
+  },
+  "7": {
+   "ma": "220203003",
+   "ten": "Huỳnh Thu Nhi",
+   "ns": "2004-06-26",
+   "lop": "K66CC",
+   "hk1_gk": 6.5,
+   "hk1_ck": 6.0,
+   "hk1_tk": 6.2,
+   "hk2_gk": 5.9,
+   "hk2_ck": 5.0,
+   "hk2_tk": 5.36,
+   "xl": "Trung bình"
+  },
+  "8": {
+   "ma": "220203004",
+   "ten": "Hồ Tuấn Quỳnh",
+   "ns": "2004-06-15",
+   "lop": "K66CC",
+   "hk1_gk": 5.0,
+   "hk1_ck": 6.3,
+   "hk1_tk": 5.78,
+   "hk2_gk": 6.5,
+   "hk2_ck": 7.9,
+   "hk2_tk": 7.34,
+   "xl": "Khá"
+  },
+  "9": {
+   "ma": "220204001",
+   "ten": "Hoàng Thị Thắng",
+   "ns": "2004-03-30",
+   "lop": "K66CD",
+   "hk1_gk": 9.0,
+   "hk1_ck": 7.4,
+   "hk1_tk": 8.04,
+   "hk2_gk": 8.2,
+   "hk2_ck": 9.0,
+   "hk2_tk": 8.68,
+   "xl": "Giỏi"
+  },
+  "10": {
+   "ma": "220204002",
+   "ten": "Ngô Quang Yến",
+   "ns": "2004-05-02",
+   "lop": "K66CD",
+   "hk1_gk": 6.8,
+   "hk1_ck": 6.0,
+   "hk1_tk": 6.32,
+   "hk2_gk": 6.4,
+   "hk2_ck": 6.7,
+   "hk2_tk": 6.58,
+   "xl": "Trung bình"
+  },
+  "11": {
+   "ma": "220204003",
+   "ten": "Nguyễn Mạnh Bình",
+   "ns": "2004-05-25",
+   "lop": "K66CD",
+   "hk1_gk": 6.6,
+   "hk1_ck": 7.7,
+   "hk1_tk": 7.26,
+   "hk2_gk": 8.3,
+   "hk2_ck": 7.6,
+   "hk2_tk": 7.88,
+   "xl": "Khá"
+  },
+  "12": {
+   "ma": "220204004",
+   "ten": "Ngô Anh Hoa",
+   "ns": "2004-02-26",
+   "lop": "K66CD",
+   "hk1_gk": 5.8,
+   "hk1_ck": 6.7,
+   "hk1_tk": 6.34,
+   "hk2_gk": 6.2,
+   "hk2_ck": 5.1,
+   "hk2_tk": 5.54,
+   "xl": "Trung bình"
+  },
+  "13": {
+   "ma": "230205001",
+   "ten": "Huỳnh Quang Hạnh",
+   "ns": "2005-01-07",
+   "lop": "K67CA",
+   "hk1_gk": 5.0,
+   "hk1_ck": 5.9,
+   "hk1_tk": 5.54,
+   "hk2_gk": 5.3,
+   "hk2_ck": 6.3,
+   "hk2_tk": 5.9,
+   "xl": "Trung bình"
+  },
+  "14": {
+   "ma": "230205002",
+   "ten": "Lê Đức Phong",
+   "ns": "2005-04-21",
+   "lop": "K67CA",
+   "hk1_gk": 6.4,
+   "hk1_ck": 7.5,
+   "hk1_tk": 7.06,
+   "hk2_gk": 7.3,
+   "hk2_ck": 7.0,
+   "hk2_tk": 7.12,
+   "xl": "Khá"
+  },
+  "15": {
+   "ma": "230205003",
+   "ten": "Nguyễn Quang Quỳnh",
+   "ns": "2005-11-04",
+   "lop": "K67CA",
+   "hk1_gk": 8.6,
+   "hk1_ck": 7.4,
+   "hk1_tk": 7.88,
+   "hk2_gk": 8.9,
+   "hk2_ck": 8.3,
+   "hk2_tk": 8.54,
+   "xl": "Giỏi"
+  },
+  "16": {
+   "ma": "230205004",
+   "ten": "Vũ Anh Nhi",
+   "ns": "2005-04-15",
+   "lop": "K67CA",
+   "hk1_gk": 5.6,
+   "hk1_ck": 6.2,
+   "hk1_tk": 5.96,
+   "hk2_gk": 7.2,
+   "hk2_ck": 8.2,
+   "hk2_tk": 7.8,
+   "xl": "Khá"
+  }
+ },
+ "aux": {
+  "sheet": "Thông tin lớp",
+  "columns": [
+   {
+    "key": "lop",
+    "flat": "Lớp",
+    "kind": "text",
+    "decimals": 0
+   },
+   {
+    "key": "gv",
+    "flat": "Giáo viên chủ nhiệm",
+    "kind": "text",
+    "decimals": 0
+   },
+   {
+    "key": "khoa",
+    "flat": "Khoa",
+    "kind": "text",
+    "decimals": 0
+   },
+   {
+    "key": "phong",
+    "flat": "Phòng học",
+    "kind": "text",
+    "decimals": 0
+   }
+  ],
+  "data": {
+   "0": {
+    "lop": "K66CB",
+    "gv": "Phạm Hoài Tâm",
+    "khoa": "Cơ học kỹ thuật",
+    "phong": "183-E3"
+   },
+   "1": {
+    "lop": "K66CC",
+    "gv": "Lê Phương Minh",
+    "khoa": "Công nghệ thông tin",
+    "phong": "237-E1"
+   },
+   "2": {
+    "lop": "K66CD",
+    "gv": "Nguyễn Công Quỳnh",
+    "khoa": "Cơ học kỹ thuật",
+    "phong": "277-E3"
+   },
+   "3": {
+    "lop": "K67CA",
+    "gv": "Nguyễn Văn Quyên",
+    "khoa": "Điện tử viễn thông",
+    "phong": "162-E1"
+   }
+  }
+ },
+ "placement": {
+  "blocks": [
+   {
+    "table": "main",
+    "sheet": "Sheet1",
+    "cols": {
+     "ma": 2,
+     "ten": 3,
+     "ns": 4,
+     "lop": 5,
+     "hk1_gk": 6,
+     "hk1_ck": 7,
+     "hk1_tk": 8,
+     "hk2_gk": 9,
+     "hk2_ck": 10,
+     "hk2_tk": 11,
+     "xl": 12
+    },
+    "rows": {
+     "0": 11,
+     "1": 12,
+     "2": 13,
+     "3": 14,
+     "4": 15,
+     "5": 16,
+     "6": 17,
+     "7": 18,
+     "8": 19,
+     "9": 20,
+     "10": 21,
+     "11": 22,
+     "12": 23,
+     "13": 24,
+     "14": 25,
+     "15": 26,
+     "16": 27
+    },
+    "totals": [],
+    "header_rows": [
+     10,
+     10
+    ],
+    "ref": [
+     10,
+     2,
+     27,
+     12
+    ]
+   }
+  ],
+  "aux_block": null,
+  "sheets": [
+   "Sheet1"
+  ],
+  "hidden_sheet": null
+ },
+ "evidence": {
+  "07_bang_diem-q1": {
+   "cols": [
+    "ten",
+    "xl"
+   ],
+   "rows": "all"
+  },
+  "07_bang_diem-q2": {
+   "cols": [
+    "hk1_gk"
+   ],
+   "rows": {
+    "group": "K66CC"
+   }
+  },
+  "07_bang_diem-q3": {
+   "cols": [
+    "ten",
+    "hk1_gk"
+   ],
+   "rows": [
+    6,
+    11
+   ]
+  },
+  "07_bang_diem-q4": {
+   "cols": [
+    "ten",
+    "hk2_ck"
+   ],
+   "rows": "all"
+  },
+  "07_bang_diem-q5": {
+   "cols": [
+    "ten",
+    "xl"
+   ],
+   "rows": [
+    14
+   ]
+  }
+ }
+}

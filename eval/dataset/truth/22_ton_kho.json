@@ -1,0 +1,377 @@
+{
+ "file": "22_ton_kho.xlsx",
+ "domain": "inventory",
+ "layout": [
+  "multi_header",
+  "noise"
+ ],
+ "seed": 20261222,
+ "split": "test",
+ "spec": {
+  "header_levels": 2,
+  "orientation": "vertical",
+  "money_suffix": true,
+  "encoding": "utf-8-sig",
+  "formulas": true,
+  "total_formulas": true
+ },
+ "columns": [
+  {
+   "key": "ma",
+   "flat": "Mã VT",
+   "natural": "mã vật tư",
+   "kind": "code",
+   "role": "id",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "ten",
+   "flat": "Tên vật tư",
+   "natural": "tên vật tư",
+   "kind": "text",
+   "role": "key",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "nhom",
+   "flat": "Nhóm vật tư",
+   "natural": "nhóm vật tư",
+   "kind": "text",
+   "role": "group",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "dvt",
+   "flat": "ĐVT",
+   "natural": "đơn vị tính",
+   "kind": "text",
+   "role": "category",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "dg",
+   "flat": "Đơn giá (đồng)",
+   "natural": "đơn giá",
+   "kind": "money",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "td",
+   "flat": "Tồn đầu kỳ",
+   "natural": "số lượng tồn đầu kỳ",
+   "kind": "int",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "nh",
+   "flat": "Nhập trong kỳ",
+   "natural": "số lượng nhập trong kỳ",
+   "kind": "int",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "xu",
+   "flat": "Xuất trong kỳ",
+   "natural": "số lượng xuất trong kỳ",
+   "kind": "int",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "tc",
+   "flat": "Tồn cuối kỳ",
+   "natural": "số lượng tồn cuối kỳ",
+   "kind": "int",
+   "role": "value",
+   "formula": "{td}+{nh}-{xu}",
+   "decimals": 0
+  },
+  {
+   "key": "gt",
+   "flat": "Giá trị tồn cuối (đồng)",
+   "natural": "giá trị tồn cuối kỳ",
+   "kind": "money",
+   "role": "value",
+   "formula": "{tc}*{dg}",
+   "decimals": 0
+  }
+ ],
+ "key": "ten",
+ "group": "nhom",
+ "data": {
+  "0": {
+   "ma": "VT0001",
+   "ten": "Thép thanh Hòa Phát D10",
+   "nhom": "Vật tư xây dựng",
+   "dvt": "cây",
+   "dg": 161500,
+   "td": 170,
+   "nh": 47,
+   "xu": 60,
+   "tc": 157,
+   "gt": 25355500
+  },
+  "1": {
+   "ma": "VT0002",
+   "ten": "Thép thanh Pomina D20",
+   "nhom": "Vật tư xây dựng",
+   "dvt": "cây",
+   "dg": 437000,
+   "td": 4,
+   "nh": 34,
+   "xu": 26,
+   "tc": 12,
+   "gt": 5244000
+  },
+  "2": {
+   "ma": "VT0003",
+   "ten": "Sơn nước Nippon 18 lít",
+   "nhom": "Vật tư xây dựng",
+   "dvt": "thùng",
+   "dg": 1424500,
+   "td": 184,
+   "nh": 246,
+   "xu": 168,
+   "tc": 262,
+   "gt": 373219000
+  },
+  "3": {
+   "ma": "VT0004",
+   "ten": "Ống nhựa Dekko phi 27",
+   "nhom": "Vật tư xây dựng",
+   "dvt": "mét",
+   "dg": 65500,
+   "td": 16,
+   "nh": 74,
+   "xu": 71,
+   "tc": 19,
+   "gt": 1244500
+  },
+  "4": {
+   "ma": "VT0005",
+   "ten": "Ống nhựa Tiền Phong phi 34",
+   "nhom": "Vật tư xây dựng",
+   "dvt": "mét",
+   "dg": 47500,
+   "td": 134,
+   "nh": 17,
+   "xu": 9,
+   "tc": 142,
+   "gt": 6745000
+  },
+  "5": {
+   "ma": "VT0006",
+   "ten": "Axit HCl Đức Giang 10%",
+   "nhom": "Hóa chất",
+   "dvt": "lít",
+   "dg": 40000,
+   "td": 253,
+   "nh": 62,
+   "xu": 52,
+   "tc": 263,
+   "gt": 10520000
+  },
+  "6": {
+   "ma": "VT0007",
+   "ten": "Axit HCl Merck 36%",
+   "nhom": "Hóa chất",
+   "dvt": "lít",
+   "dg": 54000,
+   "td": 142,
+   "nh": 190,
+   "xu": 124,
+   "tc": 208,
+   "gt": 11232000
+  },
+  "7": {
+   "ma": "VT0008",
+   "ten": "Natri hydroxit Vietchem dạng vảy",
+   "nhom": "Hóa chất",
+   "dvt": "kg",
+   "dg": 51500,
+   "td": 68,
+   "nh": 197,
+   "xu": 261,
+   "tc": 4,
+   "gt": 206000
+  },
+  "8": {
+   "ma": "VT0009",
+   "ten": "Mũi khoan Stanley 10mm",
+   "nhom": "Dụng cụ cơ khí",
+   "dvt": "bộ",
+   "dg": 170500,
+   "td": 198,
+   "nh": 122,
+   "xu": 274,
+   "tc": 46,
+   "gt": 7843000
+  },
+  "9": {
+   "ma": "VT0010",
+   "ten": "Cờ lê Stanley 19",
+   "nhom": "Dụng cụ cơ khí",
+   "dvt": "cái",
+   "dg": 87000,
+   "td": 145,
+   "nh": 194,
+   "xu": 326,
+   "tc": 13,
+   "gt": 1131000
+  },
+  "10": {
+   "ma": "VT0011",
+   "ten": "Bulong Thành Đạt M20",
+   "nhom": "Dụng cụ cơ khí",
+   "dvt": "kg",
+   "dg": 38500,
+   "td": 222,
+   "nh": 198,
+   "xu": 208,
+   "tc": 212,
+   "gt": 8162000
+  }
+ },
+ "aux": {
+  "sheet": "Kho",
+  "columns": [
+   {
+    "key": "nhom",
+    "flat": "Nhóm vật tư",
+    "kind": "text",
+    "decimals": 0
+   },
+   {
+    "key": "tk",
+    "flat": "Thủ kho phụ trách",
+    "kind": "text",
+    "decimals": 0
+   },
+   {
+    "key": "kho",
+    "flat": "Vị trí kho",
+    "kind": "text",
+    "decimals": 0
+   },
+   {
+    "key": "hm",
+    "flat": "Hạn mức tồn kho (đồng)",
+    "kind": "money",
+    "decimals": 0
+   }
+  ],
+  "data": {
+   "0": {
+    "nhom": "Vật tư xây dựng",
+    "tk": "Trần Công Kiên",
+    "kho": "Kho A1",
+    "hm": 517000000
+   },
+   "1": {
+    "nhom": "Hóa chất",
+    "tk": "Nguyễn Phương Oanh",
+    "kho": "Kho B2",
+    "hm": 25000000
+   },
+   "2": {
+    "nhom": "Dụng cụ cơ khí",
+    "tk": "Lê Thùy Hà",
+    "kho": "Kho C3",
+    "hm": 16000000
+   }
+  }
+ },
+ "placement": {
+  "blocks": [
+   {
+    "table": "main",
+    "sheet": "Nhập xuất tồn",
+    "cols": {
+     "ma": 1,
+     "ten": 2,
+     "nhom": 4,
+     "dvt": 5,
+     "dg": 6,
+     "td": 7,
+     "nh": 8,
+     "xu": 9,
+     "tc": 10,
+     "gt": 11
+    },
+    "rows": {
+     "0": 3,
+     "1": 4,
+     "2": 5,
+     "3": 6,
+     "4": 7,
+     "5": 9,
+     "6": 10,
+     "7": 12,
+     "8": 14,
+     "9": 15,
+     "10": 16
+    },
+    "totals": [],
+    "header_rows": [
+     1,
+     2
+    ],
+    "ref": [
+     1,
+     1,
+     16,
+     11
+    ]
+   }
+  ],
+  "aux_block": null,
+  "sheets": [
+   "Nhập xuất tồn"
+  ],
+  "hidden_sheet": null
+ },
+ "evidence": {
+  "22_ton_kho-q1": {
+   "cols": [
+    "dg"
+   ],
+   "rows": "all"
+  },
+  "22_ton_kho-q2": {
+   "cols": [
+    "nhom",
+    "gt"
+   ],
+   "rows": "all"
+  },
+  "22_ton_kho-q3": {
+   "cols": [
+    "ten",
+    "gt"
+   ],
+   "rows": {
+    "group": "Vật tư xây dựng"
+   }
+  },
+  "22_ton_kho-q4": {
+   "cols": [
+    "ten",
+    "nhom"
+   ],
+   "rows": {
+    "group": "Hóa chất"
+   }
+  }
+ }
+}

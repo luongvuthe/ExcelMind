@@ -1,5 +1,5 @@
 """Giao diện dòng lệnh: excel2md convert <file|thư mục> [--out] [--max-rows] ...
-và excel2md ask <file> "<câu hỏi>" [--model] [--no-stream].
+excel2md ask <file> "<câu hỏi>" [--model] [--no-stream] và excel2md serve (JSON-RPC).
 
 Chỉ gọi pipeline và export, không chứa logic xử lý. Thông báo cho người dùng bằng tiếng Việt.
 """
@@ -164,6 +164,8 @@ def _print_answer_stats(answer: Answer) -> None:
         f"[{answer.model}] token vào: {answer.input_tokens}, token ra: "
         f"{answer.output_tokens}, thời gian: {answer.elapsed:.1f} giây"
     )
+    if answer.tool_calls:
+        info += f"; gọi công cụ truy vấn {len(answer.tool_calls)} lần"
     if ctx.truncated:
         info += (
             f"; ngữ cảnh đã rút gọn ({ctx.tokens} token, gửi đủ dữ liệu "
@@ -188,10 +190,20 @@ def ask(
     no_stream: Annotated[
         bool, typer.Option("--no-stream", help="Chờ trả lời xong mới in.")
     ] = False,
+    tools: Annotated[
+        bool,
+        typer.Option(
+            "--tools/--no-tools",
+            help="Cho AI gọi công cụ truy vấn bảng (đếm/tổng/lọc tính bằng Python).",
+        ),
+    ] = False,
     max_rows: Annotated[
         int,
         typer.Option(
-            "--max-rows", min=1, help="Bảng dài hơn số dòng này thì gửi rút gọn."
+            "--max-rows",
+            min=1,
+            help="Khi file vượt ngân sách token: bảng dài hơn số dòng này có thể "
+            "được gửi rút gọn (dòng đầu/cuối + thống kê).",
         ),
     ] = DEFAULT_MAX_ROWS,
 ) -> None:
@@ -207,6 +219,7 @@ def ask(
             question,
             config.model,
             stream=not no_stream,
+            tools=tools,
             token_budget=config.token_budget,
             max_rows=max_rows,
         )
@@ -223,6 +236,22 @@ def ask(
         _error(str(e))
         raise typer.Exit(1) from None
     _print_answer_stats(answer)
+
+
+@app.command()
+def serve(
+    preload: Annotated[
+        bool,
+        typer.Option(
+            "--preload/--no-preload",
+            help="Nạp sẵn thư viện AI (litellm) ở luồng nền khi khởi động.",
+        ),
+    ] = True,
+) -> None:
+    """Chạy máy chủ JSON-RPC 2.0 trên stdin/stdout (cho VS Code extension)."""
+    from excel2md.server import serve as serve_rpc
+
+    raise typer.Exit(serve_rpc(preload=preload))
 
 
 def run() -> None:

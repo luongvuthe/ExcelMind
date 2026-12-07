@@ -46,7 +46,7 @@ Nếu đường dẫn có dấu cách, luôn đặt nó trong ngoặc kép.
 Sao chép `core/.env.example` thành `core/.env`, rồi điền tên mô hình và API key:
 
 ```
-EXCEL2MD_MODEL=gemini/gemini-2.5-flash
+EXCEL2MD_MODEL=gemini/gemini-3.5-flash-lite
 GEMINI_API_KEY=...
 ```
 

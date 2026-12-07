@@ -30,6 +30,8 @@ from excel2md.ai.context import (
     NO_ROOM_NOTE,
     OMITTED_NOTE,
     PARTIAL_NOTE,
+    exact_cell_rows,
+    filter_rows,
     matching_rows,
     normalize,
     table_score,
@@ -469,3 +471,117 @@ def test_cli_help_lists_ask() -> None:
     result = runner.invoke(app, ["--help"])
     assert result.exit_code == 0
     assert "ask" in result.output
+
+
+# ------------------------------------------------ bảng lớn hơn max_rows (P7b)
+
+LONG_ROWS = 300
+LONG_SPECIAL_ROW = 151  # giữa bảng: bị lược nếu rút gọn đầu/cuối
+
+
+@pytest.fixture(scope="module")
+def long_doc():
+    rows = [
+        [
+            SPECIAL_NAME if r == LONG_SPECIAL_ROW else f"Nhân viên {r}",
+            ["Kế toán", "Kỹ thuật"][r % 2],
+            10_000_000 + r * 1_000,
+        ]
+        for r in range(2, LONG_ROWS + 2)
+    ]
+    sheet = _sheet("Lương", ["Họ và tên", "Phòng ban", "Lương"], rows)
+    return build_document(Workbook(Path("long.xlsx"), [sheet]))
+
+
+def test_context_long_table_fits_budget_sends_all_rows(long_doc) -> None:
+    # Bảng 300 dòng > max_rows (200) nhưng vừa ngân sách: gửi đủ, không rút gọn
+    ctx = build_context(
+        long_doc, "Lương của ai cao nhất?", count_chars, token_budget=10**6
+    )
+    assert not ctx.truncated
+    assert f"| {LONG_SPECIAL_ROW} | {SPECIAL_NAME} |" in ctx.text
+    assert "| … |" not in ctx.text
+    assert ctx.text == render_markdown(long_doc, max_rows=10**9)
+
+
+def test_context_long_table_over_budget_sends_matching_rows(long_doc) -> None:
+    question = f"Lương của {SPECIAL_NAME}?"
+    full = count_chars(render_markdown(long_doc, max_rows=10**9))
+    ctx = build_context(long_doc, question, count_chars, token_budget=full // 3)
+    assert ctx.truncated and ctx.partial_tables == ["Sheet Lương / Bảng 1"]
+    assert PARTIAL_NOTE in ctx.text
+    assert f"| {LONG_SPECIAL_ROW} | {SPECIAL_NAME} |" in ctx.text
+
+
+def test_context_long_table_falls_back_to_shortened(long_doc) -> None:
+    # Không dòng nào khớp giá trị (chỉ khớp tên cột): gửi bản rút gọn đầu/cuối + thống kê
+    full = count_chars(render_markdown(long_doc, max_rows=10**9))
+    ctx = build_context(
+        long_doc, "Lương trung bình?", count_chars, token_budget=full // 3
+    )
+    assert ctx.truncated and ctx.partial_tables == ["Sheet Lương / Bảng 1"]
+    assert ctx.tokens <= full // 3
+    assert "| … |" in ctx.text and "Nhân viên 2 " in ctx.text
+    assert "Thống kê" in ctx.text
+
+
+def test_ask_allows_temperature_param(fake_litellm: FakeLiteLLM) -> None:
+    doc = convert(FIXTURES / "totals.xlsx")
+    ask(doc, "Tổng lương?", "gemini/x")
+    call = fake_litellm.calls[-1]
+    assert call["temperature"] == 0
+    assert call["allowed_openai_params"] == ["temperature"]
+
+
+def test_matching_rows_ignores_common_words(long_doc) -> None:
+    # "nhân viên" có ở gần mọi dòng: không làm mọi dòng thành "khớp"
+    table = long_doc.sheets[0].tables[0]
+    kws = extract_keywords(f"Lương của nhân viên {SPECIAL_NAME} phòng Kế toán?")
+    rows = matching_rows(table, kws)
+    assert rows[0] == table.source_rows.index(LONG_SPECIAL_ROW)
+    assert len(rows) == 1
+
+
+def test_context_long_table_top_rows_when_matches_too_many(long_doc) -> None:
+    # Dòng khớp quá nhiều so với ngân sách: gửi số dòng điểm cao nhất còn vừa
+    question = "Lương phòng Kế toán?"  # khớp 150 dòng
+    budget = base_tokens(long_doc, question) + 2000
+    ctx = build_context(long_doc, question, count_chars, token_budget=budget)
+    assert ctx.tokens <= budget
+    assert ctx.partial_tables == ["Sheet Lương / Bảng 1"]
+    assert "| Kế toán |" in ctx.text and "| Kỹ thuật |" not in ctx.text
+
+
+def test_filter_rows_by_category(long_doc) -> None:
+    table = long_doc.sheets[0].tables[0]
+    rows = filter_rows(table, "Tổng lương của phòng Kế toán?")
+    assert rows is not None and len(rows) == LONG_ROWS // 2
+    assert all(table.rows[i][1] == "Kế toán" for i in rows)
+    # Hai giá trị cùng cột: OR
+    both = filter_rows(table, "So sánh phòng Kế toán và phòng Kỹ thuật")
+    assert both is not None and len(both) == LONG_ROWS
+    # Không nêu giá trị phân loại nào
+    assert filter_rows(table, f"Lương của {SPECIAL_NAME}?") is None
+
+
+def test_keywords_skip_formatted_numbers() -> None:
+    kws = extract_keywords(
+        "lương nhỏ hơn 7.860.000 đồng, ngày công dưới 23,5, năm 2024"
+    )
+    assert "860" not in kws and "000" not in kws and "2024" in kws
+
+
+def test_matching_rows_keeps_named_rows(long_doc) -> None:
+    # So sánh hai người: cả hai dòng được giữ dù tên gồm âm tiết phổ biến
+    table = long_doc.sheets[0].tables[0]
+    q = f"So sánh lương của Nhân viên 20 với {SPECIAL_NAME}"
+    rows = matching_rows(table, extract_keywords(q), q)
+    names = {table.rows[i][0] for i in rows[:2]}
+    assert names == {"Nhân viên 20", SPECIAL_NAME}
+
+
+def test_exact_cell_rows_ignores_common_values(long_doc) -> None:
+    # "Kế toán" xuất hiện ở 150 dòng: không coi là nêu đích danh
+    table = long_doc.sheets[0].tables[0]
+    rows = exact_cell_rows(table, f"Phòng Kế toán: lương của {SPECIAL_NAME}?")
+    assert [table.rows[i][0] for i in rows] == [SPECIAL_NAME]

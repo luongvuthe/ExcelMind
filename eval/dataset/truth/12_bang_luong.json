@@ -1,0 +1,428 @@
+{
+ "file": "12_bang_luong.xlsx",
+ "domain": "payroll",
+ "layout": [
+  "merged_rows"
+ ],
+ "seed": 20261212,
+ "split": "dev",
+ "spec": {
+  "header_levels": 1,
+  "orientation": "vertical",
+  "money_suffix": true,
+  "encoding": "utf-8-sig",
+  "formulas": true,
+  "total_formulas": true
+ },
+ "columns": [
+  {
+   "key": "ma",
+   "flat": "Mã NV",
+   "natural": "mã nhân viên",
+   "kind": "code",
+   "role": "id",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "ten",
+   "flat": "Họ và tên",
+   "natural": "họ tên",
+   "kind": "text",
+   "role": "key",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "pb",
+   "flat": "Phòng ban",
+   "natural": "phòng ban",
+   "kind": "text",
+   "role": "group",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "cv",
+   "flat": "Chức vụ",
+   "natural": "chức vụ",
+   "kind": "text",
+   "role": "category",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "nvl",
+   "flat": "Ngày vào làm",
+   "natural": "ngày vào làm",
+   "kind": "date",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "nc",
+   "flat": "Ngày công",
+   "natural": "số ngày công",
+   "kind": "int",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "lcb",
+   "flat": "Lương cơ bản",
+   "natural": "lương cơ bản",
+   "kind": "money",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "pc",
+   "flat": "Phụ cấp",
+   "natural": "phụ cấp",
+   "kind": "money",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "th",
+   "flat": "Thưởng",
+   "natural": "tiền thưởng",
+   "kind": "money",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "bh",
+   "flat": "BHXH (10,5%)",
+   "natural": "tiền đóng BHXH",
+   "kind": "money",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "tl",
+   "flat": "Thực lĩnh",
+   "natural": "lương thực lĩnh",
+   "kind": "money",
+   "role": "value",
+   "formula": "{lcb}+{pc}+{th}-{bh}",
+   "decimals": 0
+  }
+ ],
+ "key": "ten",
+ "group": "pb",
+ "data": {
+  "0": {
+   "ma": "NV0001",
+   "ten": "Nguyễn Hữu Trang",
+   "pb": "Kế toán",
+   "cv": "Trưởng phòng",
+   "nvl": "2020-04-20",
+   "nc": 20,
+   "lcb": 21800000,
+   "pc": 2300000,
+   "th": 3600000,
+   "bh": 2289000,
+   "tl": 25411000
+  },
+  "1": {
+   "ma": "NV0002",
+   "ten": "Bùi Hoài Nhi",
+   "pb": "Kế toán",
+   "cv": "Phó phòng",
+   "nvl": "2018-12-22",
+   "nc": 21,
+   "lcb": 16300000,
+   "pc": 1400000,
+   "th": 4900000,
+   "bh": 1711500,
+   "tl": 20888500
+  },
+  "2": {
+   "ma": "NV0003",
+   "ten": "Vũ Xuân Anh",
+   "pb": "Kế toán",
+   "cv": "Nhân viên",
+   "nvl": "2017-09-25",
+   "nc": 23,
+   "lcb": 9900000,
+   "pc": 1000000,
+   "th": 2600000,
+   "bh": 1039500,
+   "tl": 12460500
+  },
+  "3": {
+   "ma": "NV0004",
+   "ten": "Phạm Quang Quỳnh",
+   "pb": "Kế toán",
+   "cv": "Nhân viên",
+   "nvl": "2013-03-01",
+   "nc": 20,
+   "lcb": 8300000,
+   "pc": 2400000,
+   "th": 2800000,
+   "bh": 871500,
+   "tl": 12628500
+  },
+  "4": {
+   "ma": "NV0005",
+   "ten": "Nguyễn Ngọc Trang",
+   "pb": "Hành chính",
+   "cv": "Trưởng phòng",
+   "nvl": "2016-10-29",
+   "nc": 23,
+   "lcb": 22000000,
+   "pc": 800000,
+   "th": 200000,
+   "bh": 2310000,
+   "tl": 20690000
+  },
+  "5": {
+   "ma": "NV0006",
+   "ten": "Nguyễn Anh Thảo",
+   "pb": "Hành chính",
+   "cv": "Phó phòng",
+   "nvl": "2022-11-13",
+   "nc": 20,
+   "lcb": 17000000,
+   "pc": 500000,
+   "th": 600000,
+   "bh": 1785000,
+   "tl": 16315000
+  },
+  "6": {
+   "ma": "NV0007",
+   "ten": "Phạm Ngọc Khoa",
+   "pb": "Hành chính",
+   "cv": "Nhân viên",
+   "nvl": "2023-02-03",
+   "nc": 25,
+   "lcb": 6500000,
+   "pc": 1500000,
+   "th": 3000000,
+   "bh": 682500,
+   "tl": 10317500
+  },
+  "7": {
+   "ma": "NV0008",
+   "ten": "Lê Ngọc Phong",
+   "pb": "Hành chính",
+   "cv": "Nhân viên",
+   "nvl": "2017-10-02",
+   "nc": 22,
+   "lcb": 6500000,
+   "pc": 700000,
+   "th": 2000000,
+   "bh": 682500,
+   "tl": 8517500
+  },
+  "8": {
+   "ma": "NV0009",
+   "ten": "Huỳnh Tuấn Long",
+   "pb": "Hành chính",
+   "cv": "Nhân viên",
+   "nvl": "2015-07-08",
+   "nc": 25,
+   "lcb": 6600000,
+   "pc": 1500000,
+   "th": 3000000,
+   "bh": 693000,
+   "tl": 10407000
+  },
+  "9": {
+   "ma": "NV0010",
+   "ten": "Trần Quang Hòa",
+   "pb": "Chăm sóc khách hàng",
+   "cv": "Trưởng phòng",
+   "nvl": "2018-08-24",
+   "nc": 22,
+   "lcb": 22800000,
+   "pc": 1000000,
+   "th": 700000,
+   "bh": 2394000,
+   "tl": 22106000
+  },
+  "10": {
+   "ma": "NV0011",
+   "ten": "Nguyễn Minh Huy",
+   "pb": "Chăm sóc khách hàng",
+   "cv": "Phó phòng",
+   "nvl": "2021-05-26",
+   "nc": 21,
+   "lcb": 15800000,
+   "pc": 2800000,
+   "th": 2500000,
+   "bh": 1659000,
+   "tl": 19441000
+  },
+  "11": {
+   "ma": "NV0012",
+   "ten": "Nguyễn Thanh Tài",
+   "pb": "Chăm sóc khách hàng",
+   "cv": "Nhân viên",
+   "nvl": "2013-06-22",
+   "nc": 23,
+   "lcb": 8900000,
+   "pc": 2200000,
+   "th": 4000000,
+   "bh": 934500,
+   "tl": 14165500
+  },
+  "12": {
+   "ma": "NV0013",
+   "ten": "Nguyễn Thị Định",
+   "pb": "Chăm sóc khách hàng",
+   "cv": "Chuyên viên",
+   "nvl": "2024-06-08",
+   "nc": 23,
+   "lcb": 12300000,
+   "pc": 600000,
+   "th": 4100000,
+   "bh": 1291500,
+   "tl": 15708500
+  }
+ },
+ "aux": {
+  "sheet": "Phòng ban",
+  "columns": [
+   {
+    "key": "pb",
+    "flat": "Phòng ban",
+    "kind": "text",
+    "decimals": 0
+   },
+   {
+    "key": "pgd",
+    "flat": "Phó giám đốc phụ trách",
+    "kind": "text",
+    "decimals": 0
+   },
+   {
+    "key": "vt",
+    "flat": "Vị trí",
+    "kind": "text",
+    "decimals": 0
+   },
+   {
+    "key": "db",
+    "flat": "Định biên (người)",
+    "kind": "int",
+    "decimals": 0
+   }
+  ],
+  "data": {
+   "0": {
+    "pb": "Kế toán",
+    "pgd": "Phan Thùy Đạt",
+    "vt": "Tầng 7",
+    "db": 8
+   },
+   "1": {
+    "pb": "Hành chính",
+    "pgd": "Nguyễn Văn An",
+    "vt": "Tầng 5",
+    "db": 8
+   },
+   "2": {
+    "pb": "Chăm sóc khách hàng",
+    "pgd": "Huỳnh Thu Hiền",
+    "vt": "Tầng 10",
+    "db": 9
+   }
+  }
+ },
+ "placement": {
+  "blocks": [
+   {
+    "table": "main",
+    "sheet": "Bảng lương",
+    "cols": {
+     "pb": 1,
+     "ma": 2,
+     "ten": 3,
+     "cv": 4,
+     "nvl": 5,
+     "nc": 6,
+     "lcb": 7,
+     "pc": 8,
+     "th": 9,
+     "bh": 10,
+     "tl": 11
+    },
+    "rows": {
+     "0": 2,
+     "1": 3,
+     "2": 4,
+     "3": 5,
+     "4": 6,
+     "5": 7,
+     "6": 8,
+     "7": 9,
+     "8": 10,
+     "9": 11,
+     "10": 12,
+     "11": 13,
+     "12": 14
+    },
+    "totals": [],
+    "header_rows": [
+     1,
+     1
+    ],
+    "ref": [
+     1,
+     1,
+     14,
+     11
+    ]
+   }
+  ],
+  "aux_block": null,
+  "sheets": [
+   "Bảng lương"
+  ],
+  "hidden_sheet": null
+ },
+ "evidence": {
+  "12_bang_luong-q1": {
+   "cols": [
+    "lcb"
+   ],
+   "rows": {
+    "group": "Hành chính"
+   }
+  },
+  "12_bang_luong-q2": {
+   "cols": [
+    "ten",
+    "cv"
+   ],
+   "rows": "all"
+  },
+  "12_bang_luong-q3": {
+   "cols": [
+    "ten",
+    "lcb"
+   ],
+   "rows": [
+    10,
+    7
+   ]
+  },
+  "12_bang_luong-q4": {
+   "cols": [
+    "ten",
+    "cv"
+   ],
+   "rows": {
+    "group": "Hành chính"
+   }
+  }
+ }
+}

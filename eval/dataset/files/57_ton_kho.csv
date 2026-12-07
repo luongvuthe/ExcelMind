@@ -1,0 +1,28 @@
+﻿Mã VT,Tên vật tư,,Nhóm vật tư,ĐVT,Đơn giá (đồng),Tồn đầu kỳ,Nhập trong kỳ,Xuất trong kỳ,Tồn cuối kỳ,Giá trị tồn cuối (đồng)
+VT0001,Dây điện Trần Phú 2.5mm,,Thiết bị điện,mét,21500,259,127,204,182,3913000
+VT0002,Dây điện Daphaco 2.5mm,,Thiết bị điện,mét,27000,113,73,91,95,2565000
+VT0003,Dây điện Cadivi 6mm,,Thiết bị điện,mét,22500,122,51,76,97,2182500
+
+VT0004,Ổ cắm Schneider 6 lỗ,,Thiết bị điện,cái,74500,29,50,24,55,4097500
+VT0005,Bóng đèn LED Philips 12W,,Thiết bị điện,cái,80000,0,122,81,41,3280000
+VT0006,Bóng đèn LED Philips 18W,,Thiết bị điện,cái,51000,95,92,134,53,2703000
+VT0007,Aptomat Schneider 32A,,Thiết bị điện,cái,97000,127,170,55,242,23474000
+VT0008,Quạt trần Vinawind 5 cánh,,Thiết bị điện,cái,1199500,6,235,192,49,58775500
+
+VT0009,Thép cuộn Pomina phi 8,,Vật tư xây dựng,kg,18000,148,146,242,52,936000
+VT0010,Thép cuộn Pomina phi 10,,Vật tư xây dựng,kg,20000,258,147,12,393,7860000
+VT0011,Thép thanh Hòa Phát D14,,Vật tư xây dựng,cây,393000,74,10,52,32,12576000
+VT0012,Gạch ốp Viglacera 80x80,,Vật tư xây dựng,m2,154000,256,226,397,85,13090000
+VT0013,Ống nhựa Dekko phi 34,,Vật tư xây dựng,mét,15000,192,232,97,327,4905000
+VT0014,Nước cất Đức Giang 2 lần,,Hóa chất,lít,11000,27,10,37,0,0
+VT0015,Axit HCl Merck 10%,,Hóa chất,lít,63500,266,155,400,21,1333500
+VT0016,Axit HCl Xilong 36%,,Hóa chất,lít,62500,191,245,78,358,22375000
+VT0017,Axit H2SO4 Xilong 50%,,Hóa chất,lít,57000,129,239,85,283,16131000
+VT0018,Javen Vietchem 5 lít,,Hóa chất,can,102500,17,239,226,30,3075000
+VT0019,Mũi khoan Bosch 6mm,,Dụng cụ cơ khí,bộ,144500,65,68,28,105,15172500
+VT0020,Cờ lê Kingtony 14,,Dụng cụ cơ khí,cái,85500,202,2,119,85,7267500
+VT0021,Cờ lê Stanley 19,,Dụng cụ cơ khí,cái,92500,259,72,310,21,1942500
+
+VT0022,Bulong Đông Á M10,,Dụng cụ cơ khí,kg,68000,81,168,69,180,12240000
+
+Ghi chú: Số liệu được cập nhật đến ngày 28/11/2025.

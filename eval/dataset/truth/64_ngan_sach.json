@@ -1,0 +1,516 @@
+{
+ "file": "64_ngan_sach.xlsx",
+ "domain": "budget",
+ "layout": [
+  "merged_data",
+  "totals"
+ ],
+ "seed": 20261264,
+ "split": "dev",
+ "spec": {
+  "header_levels": 1,
+  "orientation": "vertical",
+  "money_suffix": true,
+  "encoding": "utf-8-sig",
+  "formulas": true,
+  "total_formulas": true
+ },
+ "columns": [
+  {
+   "key": "dv",
+   "flat": "Đơn vị",
+   "natural": "đơn vị",
+   "kind": "text",
+   "role": "key",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "khoi",
+   "flat": "Khối",
+   "natural": "khối",
+   "kind": "text",
+   "role": "group",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "kh_tx",
+   "flat": "KH chi thường xuyên",
+   "natural": "kế hoạch chi thường xuyên",
+   "kind": "int",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "kh_dt",
+   "flat": "KH chi đầu tư",
+   "natural": "kế hoạch chi đầu tư",
+   "kind": "int",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "kh_tong",
+   "flat": "Tổng kế hoạch",
+   "natural": "tổng kinh phí kế hoạch",
+   "kind": "int",
+   "role": "value",
+   "formula": "{kh_tx}+{kh_dt}",
+   "decimals": 0
+  },
+  {
+   "key": "th_tx",
+   "flat": "TH chi thường xuyên",
+   "natural": "thực hiện chi thường xuyên",
+   "kind": "int",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "th_dt",
+   "flat": "TH chi đầu tư",
+   "natural": "thực hiện chi đầu tư",
+   "kind": "int",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "th_tong",
+   "flat": "Tổng thực hiện",
+   "natural": "tổng kinh phí thực hiện",
+   "kind": "int",
+   "role": "value",
+   "formula": "{th_tx}+{th_dt}",
+   "decimals": 0
+  },
+  {
+   "key": "tl",
+   "flat": "Tỉ lệ thực hiện",
+   "natural": "tỉ lệ thực hiện",
+   "kind": "percent",
+   "role": "value",
+   "formula": "{th_tong}/{kh_tong}",
+   "decimals": 1
+  }
+ ],
+ "key": "dv",
+ "group": "khoi",
+ "data": {
+  "0": {
+   "dv": "Khoa Công nghệ thông tin",
+   "khoi": "Khối Đào tạo",
+   "kh_tx": 4100,
+   "kh_dt": 3000,
+   "kh_tong": 7100,
+   "th_tx": 3958,
+   "th_dt": 1211,
+   "th_tong": 5169,
+   "tl": 0.728
+  },
+  "1": {
+   "dv": "Khoa Điện tử viễn thông",
+   "khoi": "Khối Đào tạo",
+   "kh_tx": 7500,
+   "kh_dt": 1200,
+   "kh_tong": 8700,
+   "th_tx": 6909,
+   "th_dt": 625,
+   "th_tong": 7534,
+   "tl": 0.866
+  },
+  "2": {
+   "dv": "Khoa Cơ học kỹ thuật",
+   "khoi": "Khối Đào tạo",
+   "kh_tx": 6300,
+   "kh_dt": 4300,
+   "kh_tong": 10600,
+   "th_tx": 4737,
+   "th_dt": 4015,
+   "th_tong": 8752,
+   "tl": 0.826
+  },
+  "3": {
+   "dv": "Khoa Vật lý kỹ thuật",
+   "khoi": "Khối Đào tạo",
+   "kh_tx": 2500,
+   "kh_dt": 3400,
+   "kh_tong": 5900,
+   "th_tx": 2419,
+   "th_dt": 3327,
+   "th_tong": 5746,
+   "tl": 0.974
+  },
+  "4": {
+   "dv": "Khoa Kinh tế",
+   "khoi": "Khối Đào tạo",
+   "kh_tx": 8800,
+   "kh_dt": 2900,
+   "kh_tong": 11700,
+   "th_tx": 8951,
+   "th_dt": 1985,
+   "th_tong": 10936,
+   "tl": 0.935
+  },
+  "5": {
+   "dv": "Khoa Ngoại ngữ",
+   "khoi": "Khối Đào tạo",
+   "kh_tx": 4300,
+   "kh_dt": 2700,
+   "kh_tong": 7000,
+   "th_tx": 4276,
+   "th_dt": 2369,
+   "th_tong": 6645,
+   "tl": 0.949
+  },
+  "6": {
+   "dv": "Khoa Toán - Tin",
+   "khoi": "Khối Đào tạo",
+   "kh_tx": 8600,
+   "kh_dt": 2700,
+   "kh_tong": 11300,
+   "th_tx": 8082,
+   "th_dt": 1409,
+   "th_tong": 9491,
+   "tl": 0.84
+  },
+  "7": {
+   "dv": "Phòng Đào tạo",
+   "khoi": "Khối Quản lý",
+   "kh_tx": 8100,
+   "kh_dt": 100,
+   "kh_tong": 8200,
+   "th_tx": 7804,
+   "th_dt": 70,
+   "th_tong": 7874,
+   "tl": 0.96
+  },
+  "8": {
+   "dv": "Phòng Tổ chức cán bộ",
+   "khoi": "Khối Quản lý",
+   "kh_tx": 3600,
+   "kh_dt": 400,
+   "kh_tong": 4000,
+   "th_tx": 2809,
+   "th_dt": 162,
+   "th_tong": 2971,
+   "tl": 0.743
+  },
+  "9": {
+   "dv": "Phòng Kế hoạch - Tài chính",
+   "khoi": "Khối Quản lý",
+   "kh_tx": 3500,
+   "kh_dt": 0,
+   "kh_tong": 3500,
+   "th_tx": 3170,
+   "th_dt": 0,
+   "th_tong": 3170,
+   "tl": 0.906
+  },
+  "10": {
+   "dv": "Phòng Hành chính - Quản trị",
+   "khoi": "Khối Quản lý",
+   "kh_tx": 8200,
+   "kh_dt": 300,
+   "kh_tong": 8500,
+   "th_tx": 8129,
+   "th_dt": 168,
+   "th_tong": 8297,
+   "tl": 0.976
+  },
+  "11": {
+   "dv": "Phòng Công tác sinh viên",
+   "khoi": "Khối Quản lý",
+   "kh_tx": 3800,
+   "kh_dt": 3100,
+   "kh_tong": 6900,
+   "th_tx": 3896,
+   "th_dt": 2914,
+   "th_tong": 6810,
+   "tl": 0.987
+  },
+  "12": {
+   "dv": "Phòng Thanh tra",
+   "khoi": "Khối Quản lý",
+   "kh_tx": 5100,
+   "kh_dt": 1500,
+   "kh_tong": 6600,
+   "th_tx": 4629,
+   "th_dt": 895,
+   "th_tong": 5524,
+   "tl": 0.837
+  },
+  "13": {
+   "dv": "Viện Công nghệ thông tin",
+   "khoi": "Khối Nghiên cứu - Dịch vụ",
+   "kh_tx": 1900,
+   "kh_dt": 700,
+   "kh_tong": 2600,
+   "th_tx": 1823,
+   "th_dt": 684,
+   "th_tong": 2507,
+   "tl": 0.964
+  },
+  "14": {
+   "dv": "Viện Trí tuệ nhân tạo",
+   "khoi": "Khối Nghiên cứu - Dịch vụ",
+   "kh_tx": 1800,
+   "kh_dt": 2800,
+   "kh_tong": 4600,
+   "th_tx": 1612,
+   "th_dt": 2633,
+   "th_tong": 4245,
+   "tl": 0.923
+  },
+  "15": {
+   "dv": "Trung tâm Thông tin - Thư viện",
+   "khoi": "Khối Nghiên cứu - Dịch vụ",
+   "kh_tx": 4900,
+   "kh_dt": 200,
+   "kh_tong": 5100,
+   "th_tx": 4815,
+   "th_dt": 184,
+   "th_tong": 4999,
+   "tl": 0.98
+  },
+  "16": {
+   "dv": "Phòng Khoa học công nghệ",
+   "khoi": "Khối Nghiên cứu - Dịch vụ",
+   "kh_tx": 2000,
+   "kh_dt": 2700,
+   "kh_tong": 4700,
+   "th_tx": 1829,
+   "th_dt": 1822,
+   "th_tong": 3651,
+   "tl": 0.777
+  },
+  "17": {
+   "dv": "Trung tâm Ngoại ngữ",
+   "khoi": "Khối Nghiên cứu - Dịch vụ",
+   "kh_tx": 3900,
+   "kh_dt": 4800,
+   "kh_tong": 8700,
+   "th_tx": 3791,
+   "th_dt": 3574,
+   "th_tong": 7365,
+   "tl": 0.847
+  }
+ },
+ "aux": {
+  "sheet": "Lãnh đạo phụ trách",
+  "columns": [
+   {
+    "key": "khoi",
+    "flat": "Khối",
+    "kind": "text",
+    "decimals": 0
+   },
+   {
+    "key": "ph",
+    "flat": "Phó hiệu trưởng phụ trách",
+    "kind": "text",
+    "decimals": 0
+   },
+   {
+    "key": "dtg",
+    "flat": "Dự toán được giao (triệu đồng)",
+    "kind": "int",
+    "decimals": 0
+   }
+  ],
+  "data": {
+   "0": {
+    "khoi": "Khối Đào tạo",
+    "ph": "Phạm Thùy Bình",
+    "dtg": 58200
+   },
+   "1": {
+    "khoi": "Khối Quản lý",
+    "ph": "Nguyễn Công Nga",
+    "dtg": 43900
+   },
+   "2": {
+    "khoi": "Khối Nghiên cứu - Dịch vụ",
+    "ph": "Trần Thùy Hoa",
+    "dtg": 27700
+   }
+  }
+ },
+ "placement": {
+  "blocks": [
+   {
+    "table": "main",
+    "sheet": "Kinh phí",
+    "cols": {
+     "dv": 1,
+     "kh_tx": 2,
+     "kh_dt": 3,
+     "kh_tong": 4,
+     "th_tx": 5,
+     "th_dt": 6,
+     "th_tong": 7,
+     "tl": 8
+    },
+    "rows": {
+     "0": 3,
+     "1": 4,
+     "2": 5,
+     "3": 6,
+     "4": 7,
+     "5": 8,
+     "6": 9,
+     "7": 12,
+     "8": 13,
+     "9": 14,
+     "10": 15,
+     "11": 16,
+     "12": 17,
+     "13": 20,
+     "14": 21,
+     "15": 22,
+     "16": 23,
+     "17": 24
+    },
+    "totals": [
+     {
+      "row": 10,
+      "label": "Cộng Khối Đào tạo",
+      "values": {
+       "kh_tx": 42100,
+       "kh_dt": 20200,
+       "kh_tong": 62300,
+       "th_tx": 39332,
+       "th_dt": 14941,
+       "th_tong": 54273,
+       "tl": 0.871
+      }
+     },
+     {
+      "row": 18,
+      "label": "Cộng Khối Quản lý",
+      "values": {
+       "kh_tx": 32300,
+       "kh_dt": 5400,
+       "kh_tong": 37700,
+       "th_tx": 30437,
+       "th_dt": 4209,
+       "th_tong": 34646,
+       "tl": 0.919
+      }
+     },
+     {
+      "row": 25,
+      "label": "Cộng Khối Nghiên cứu - Dịch vụ",
+      "values": {
+       "kh_tx": 14500,
+       "kh_dt": 11200,
+       "kh_tong": 25700,
+       "th_tx": 13870,
+       "th_dt": 8897,
+       "th_tong": 22767,
+       "tl": 0.886
+      }
+     },
+     {
+      "row": 26,
+      "label": "Tổng cộng",
+      "values": {
+       "kh_tx": 88900,
+       "kh_dt": 36800,
+       "kh_tong": 125700,
+       "th_tx": 83639,
+       "th_dt": 28047,
+       "th_tong": 111686,
+       "tl": 0.889
+      }
+     }
+    ],
+    "header_rows": [
+     1,
+     1
+    ],
+    "sections": [
+     {
+      "row": 2,
+      "label": "I. Khối Đào tạo"
+     },
+     {
+      "row": 11,
+      "label": "II. Khối Quản lý"
+     },
+     {
+      "row": 19,
+      "label": "III. Khối Nghiên cứu - Dịch vụ"
+     }
+    ],
+    "ref": [
+     1,
+     1,
+     26,
+     8
+    ]
+   }
+  ],
+  "aux_block": null,
+  "sheets": [
+   "Kinh phí"
+  ],
+  "hidden_sheet": null
+ },
+ "evidence": {
+  "64_ngan_sach-q1": {
+   "cols": [
+    "dv",
+    "kh_dt"
+   ],
+   "rows": "all"
+  },
+  "64_ngan_sach-q2": {
+   "cols": [
+    "kh_tong"
+   ],
+   "rows": {
+    "group": "Khối Đào tạo"
+   }
+  },
+  "64_ngan_sach-q3": {
+   "cols": [
+    "dv",
+    "th_dt"
+   ],
+   "rows": {
+    "group": "Khối Đào tạo"
+   }
+  },
+  "64_ngan_sach-q4": {
+   "cols": [
+    "dv",
+    "kh_tx"
+   ],
+   "rows": [
+    7,
+    11
+   ]
+  },
+  "64_ngan_sach-q5": {
+   "cols": [
+    "dv",
+    "tl"
+   ],
+   "rows": [
+    2
+   ]
+  },
+  "64_ngan_sach-q6": {
+   "cols": [
+    "dv",
+    "th_tong"
+   ],
+   "rows": "all"
+  }
+ }
+}

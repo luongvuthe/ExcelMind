@@ -1,0 +1,661 @@
+{
+ "file": "03_doanh_thu.xlsx",
+ "domain": "revenue",
+ "layout": [
+  "simple"
+ ],
+ "seed": 20261203,
+ "split": "test",
+ "spec": {
+  "header_levels": 1,
+  "orientation": "vertical",
+  "money_suffix": true,
+  "encoding": "utf-8-sig",
+  "formulas": true,
+  "total_formulas": true
+ },
+ "columns": [
+  {
+   "key": "cn",
+   "flat": "Chi nhánh",
+   "natural": "chi nhánh",
+   "kind": "text",
+   "role": "key",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "kv",
+   "flat": "Khu vực",
+   "natural": "khu vực",
+   "kind": "text",
+   "role": "group",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "lh",
+   "flat": "Loại hình",
+   "natural": "loại hình",
+   "kind": "text",
+   "role": "category",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "nkt",
+   "flat": "Ngày khai trương",
+   "natural": "ngày khai trương",
+   "kind": "date",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "t1",
+   "flat": "Tháng 1 (tr.đ)",
+   "natural": "doanh thu tháng 1",
+   "kind": "int",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "t2",
+   "flat": "Tháng 2 (tr.đ)",
+   "natural": "doanh thu tháng 2",
+   "kind": "int",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "t3",
+   "flat": "Tháng 3 (tr.đ)",
+   "natural": "doanh thu tháng 3",
+   "kind": "int",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "t4",
+   "flat": "Tháng 4 (tr.đ)",
+   "natural": "doanh thu tháng 4",
+   "kind": "int",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "t5",
+   "flat": "Tháng 5 (tr.đ)",
+   "natural": "doanh thu tháng 5",
+   "kind": "int",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "t6",
+   "flat": "Tháng 6 (tr.đ)",
+   "natural": "doanh thu tháng 6",
+   "kind": "int",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "tong",
+   "flat": "Tổng 6 tháng (tr.đ)",
+   "natural": "tổng doanh thu 6 tháng",
+   "kind": "int",
+   "role": "value",
+   "formula": "{t1}+{t2}+{t3}+{t4}+{t5}+{t6}",
+   "decimals": 0
+  }
+ ],
+ "key": "cn",
+ "group": "kv",
+ "data": {
+  "0": {
+   "cn": "Chi nhánh Cầu Giấy",
+   "kv": "Miền Bắc",
+   "lh": "Đại lý",
+   "nkt": "2022-11-03",
+   "t1": 123,
+   "t2": 112,
+   "t3": 130,
+   "t4": 92,
+   "t5": 126,
+   "t6": 92,
+   "tong": 675
+  },
+  "1": {
+   "cn": "Chi nhánh Đống Đa",
+   "kv": "Miền Bắc",
+   "lh": "Siêu thị mini",
+   "nkt": "2018-03-30",
+   "t1": 1675,
+   "t2": 1288,
+   "t3": 1627,
+   "t4": 1609,
+   "t5": 1444,
+   "t6": 1431,
+   "tong": 9074
+  },
+  "2": {
+   "cn": "Chi nhánh Hoàn Kiếm",
+   "kv": "Miền Bắc",
+   "lh": "Cửa hàng",
+   "nkt": "2016-09-14",
+   "t1": 400,
+   "t2": 389,
+   "t3": 373,
+   "t4": 460,
+   "t5": 467,
+   "t6": 473,
+   "tong": 2562
+  },
+  "3": {
+   "cn": "Chi nhánh Long Biên",
+   "kv": "Miền Bắc",
+   "lh": "Siêu thị mini",
+   "nkt": "2023-08-29",
+   "t1": 1021,
+   "t2": 1363,
+   "t3": 1395,
+   "t4": 1012,
+   "t5": 1242,
+   "t6": 1303,
+   "tong": 7336
+  },
+  "4": {
+   "cn": "Chi nhánh Hà Đông",
+   "kv": "Miền Bắc",
+   "lh": "Cửa hàng",
+   "nkt": "2015-10-13",
+   "t1": 538,
+   "t2": 716,
+   "t3": 711,
+   "t4": 749,
+   "t5": 734,
+   "t6": 576,
+   "tong": 4024
+  },
+  "5": {
+   "cn": "Chi nhánh Thanh Xuân",
+   "kv": "Miền Bắc",
+   "lh": "Siêu thị mini",
+   "nkt": "2021-12-20",
+   "t1": 1312,
+   "t2": 1178,
+   "t3": 1132,
+   "t4": 1404,
+   "t5": 1450,
+   "t6": 1515,
+   "tong": 7991
+  },
+  "6": {
+   "cn": "Chi nhánh Hải Phòng",
+   "kv": "Miền Bắc",
+   "lh": "Siêu thị mini",
+   "nkt": "2017-04-21",
+   "t1": 945,
+   "t2": 1066,
+   "t3": 770,
+   "t4": 862,
+   "t5": 851,
+   "t6": 735,
+   "tong": 5229
+  },
+  "7": {
+   "cn": "Chi nhánh Hạ Long",
+   "kv": "Miền Bắc",
+   "lh": "Cửa hàng",
+   "nkt": "2015-10-09",
+   "t1": 572,
+   "t2": 709,
+   "t3": 515,
+   "t4": 573,
+   "t5": 536,
+   "t6": 500,
+   "tong": 3405
+  },
+  "8": {
+   "cn": "Chi nhánh Bắc Ninh",
+   "kv": "Miền Bắc",
+   "lh": "Cửa hàng",
+   "nkt": "2022-07-11",
+   "t1": 561,
+   "t2": 628,
+   "t3": 655,
+   "t4": 651,
+   "t5": 776,
+   "t6": 741,
+   "tong": 4012
+  },
+  "9": {
+   "cn": "Chi nhánh Nam Định",
+   "kv": "Miền Bắc",
+   "lh": "Cửa hàng",
+   "nkt": "2017-10-27",
+   "t1": 285,
+   "t2": 396,
+   "t3": 312,
+   "t4": 386,
+   "t5": 391,
+   "t6": 292,
+   "tong": 2062
+  },
+  "10": {
+   "cn": "Chi nhánh Thái Nguyên",
+   "kv": "Miền Bắc",
+   "lh": "Siêu thị mini",
+   "nkt": "2022-02-25",
+   "t1": 1084,
+   "t2": 1011,
+   "t3": 1041,
+   "t4": 1294,
+   "t5": 1168,
+   "t6": 1355,
+   "tong": 6953
+  },
+  "11": {
+   "cn": "Chi nhánh Đà Nẵng",
+   "kv": "Miền Trung",
+   "lh": "Đại lý",
+   "nkt": "2023-09-01",
+   "t1": 303,
+   "t2": 285,
+   "t3": 348,
+   "t4": 388,
+   "t5": 372,
+   "t6": 313,
+   "tong": 2009
+  },
+  "12": {
+   "cn": "Chi nhánh Huế",
+   "kv": "Miền Trung",
+   "lh": "Đại lý",
+   "nkt": "2022-10-18",
+   "t1": 317,
+   "t2": 343,
+   "t3": 289,
+   "t4": 280,
+   "t5": 350,
+   "t6": 338,
+   "tong": 1917
+  },
+  "13": {
+   "cn": "Chi nhánh Vinh",
+   "kv": "Miền Trung",
+   "lh": "Cửa hàng",
+   "nkt": "2016-06-12",
+   "t1": 628,
+   "t2": 659,
+   "t3": 574,
+   "t4": 770,
+   "t5": 636,
+   "t6": 589,
+   "tong": 3856
+  },
+  "14": {
+   "cn": "Chi nhánh Thanh Hóa",
+   "kv": "Miền Trung",
+   "lh": "Cửa hàng",
+   "nkt": "2022-12-30",
+   "t1": 484,
+   "t2": 628,
+   "t3": 609,
+   "t4": 598,
+   "t5": 619,
+   "t6": 561,
+   "tong": 3499
+  },
+  "15": {
+   "cn": "Chi nhánh Quy Nhơn",
+   "kv": "Miền Trung",
+   "lh": "Đại lý",
+   "nkt": "2015-11-26",
+   "t1": 235,
+   "t2": 253,
+   "t3": 249,
+   "t4": 239,
+   "t5": 258,
+   "t6": 260,
+   "tong": 1494
+  },
+  "16": {
+   "cn": "Chi nhánh Nha Trang",
+   "kv": "Miền Trung",
+   "lh": "Cửa hàng",
+   "nkt": "2017-08-31",
+   "t1": 687,
+   "t2": 644,
+   "t3": 632,
+   "t4": 901,
+   "t5": 673,
+   "t6": 625,
+   "tong": 4162
+  },
+  "17": {
+   "cn": "Chi nhánh Hội An",
+   "kv": "Miền Trung",
+   "lh": "Cửa hàng",
+   "nkt": "2023-04-15",
+   "t1": 590,
+   "t2": 480,
+   "t3": 504,
+   "t4": 488,
+   "t5": 473,
+   "t6": 493,
+   "tong": 3028
+  },
+  "18": {
+   "cn": "Chi nhánh Đồng Hới",
+   "kv": "Miền Trung",
+   "lh": "Cửa hàng",
+   "nkt": "2020-03-18",
+   "t1": 548,
+   "t2": 607,
+   "t3": 770,
+   "t4": 749,
+   "t5": 764,
+   "t6": 571,
+   "tong": 4009
+  },
+  "19": {
+   "cn": "Chi nhánh Buôn Ma Thuột",
+   "kv": "Miền Trung",
+   "lh": "Siêu thị mini",
+   "nkt": "2020-03-21",
+   "t1": 1252,
+   "t2": 1642,
+   "t3": 1214,
+   "t4": 1118,
+   "t5": 1570,
+   "t6": 1386,
+   "tong": 8182
+  },
+  "20": {
+   "cn": "Chi nhánh Đà Lạt",
+   "kv": "Miền Trung",
+   "lh": "Cửa hàng",
+   "nkt": "2021-06-06",
+   "t1": 657,
+   "t2": 579,
+   "t3": 707,
+   "t4": 512,
+   "t5": 738,
+   "t6": 590,
+   "tong": 3783
+  },
+  "21": {
+   "cn": "Chi nhánh Quận 1",
+   "kv": "Miền Nam",
+   "lh": "Đại lý",
+   "nkt": "2016-06-19",
+   "t1": 329,
+   "t2": 318,
+   "t3": 248,
+   "t4": 342,
+   "t5": 348,
+   "t6": 319,
+   "tong": 1904
+  },
+  "22": {
+   "cn": "Chi nhánh Quận 3",
+   "kv": "Miền Nam",
+   "lh": "Cửa hàng",
+   "nkt": "2022-11-18",
+   "t1": 380,
+   "t2": 281,
+   "t3": 378,
+   "t4": 323,
+   "t5": 341,
+   "t6": 270,
+   "tong": 1973
+  },
+  "23": {
+   "cn": "Chi nhánh Bình Thạnh",
+   "kv": "Miền Nam",
+   "lh": "Cửa hàng",
+   "nkt": "2018-11-07",
+   "t1": 669,
+   "t2": 799,
+   "t3": 613,
+   "t4": 731,
+   "t5": 570,
+   "t6": 597,
+   "tong": 3979
+  },
+  "24": {
+   "cn": "Chi nhánh Tân Bình",
+   "kv": "Miền Nam",
+   "lh": "Đại lý",
+   "nkt": "2020-08-21",
+   "t1": 174,
+   "t2": 125,
+   "t3": 123,
+   "t4": 122,
+   "t5": 141,
+   "t6": 161,
+   "tong": 846
+  },
+  "25": {
+   "cn": "Chi nhánh Gò Vấp",
+   "kv": "Miền Nam",
+   "lh": "Siêu thị mini",
+   "nkt": "2015-05-24",
+   "t1": 1533,
+   "t2": 1566,
+   "t3": 1633,
+   "t4": 1424,
+   "t5": 1510,
+   "t6": 1703,
+   "tong": 9369
+  },
+  "26": {
+   "cn": "Chi nhánh Thủ Đức",
+   "kv": "Miền Nam",
+   "lh": "Siêu thị mini",
+   "nkt": "2020-07-30",
+   "t1": 867,
+   "t2": 721,
+   "t3": 926,
+   "t4": 994,
+   "t5": 857,
+   "t6": 819,
+   "tong": 5184
+  },
+  "27": {
+   "cn": "Chi nhánh Biên Hòa",
+   "kv": "Miền Nam",
+   "lh": "Cửa hàng",
+   "nkt": "2019-03-02",
+   "t1": 497,
+   "t2": 503,
+   "t3": 468,
+   "t4": 409,
+   "t5": 499,
+   "t6": 376,
+   "tong": 2752
+  },
+  "28": {
+   "cn": "Chi nhánh Vũng Tàu",
+   "kv": "Miền Nam",
+   "lh": "Siêu thị mini",
+   "nkt": "2016-04-08",
+   "t1": 710,
+   "t2": 1020,
+   "t3": 925,
+   "t4": 1006,
+   "t5": 852,
+   "t6": 1011,
+   "tong": 5524
+  },
+  "29": {
+   "cn": "Chi nhánh Long Xuyên",
+   "kv": "Miền Nam",
+   "lh": "Cửa hàng",
+   "nkt": "2019-05-15",
+   "t1": 361,
+   "t2": 491,
+   "t3": 360,
+   "t4": 408,
+   "t5": 482,
+   "t6": 490,
+   "tong": 2592
+  }
+ },
+ "aux": {
+  "sheet": "Chỉ tiêu khu vực",
+  "columns": [
+   {
+    "key": "kv",
+    "flat": "Khu vực",
+    "kind": "text",
+    "decimals": 0
+   },
+   {
+    "key": "gd",
+    "flat": "Giám đốc khu vực",
+    "kind": "text",
+    "decimals": 0
+   },
+   {
+    "key": "ct",
+    "flat": "Chỉ tiêu 6 tháng (triệu đồng)",
+    "kind": "int",
+    "decimals": 0
+   }
+  ],
+  "data": {
+   "0": {
+    "kv": "Miền Bắc",
+    "gd": "Võ Thị An",
+    "ct": 51800
+   },
+   "1": {
+    "kv": "Miền Trung",
+    "gd": "Lý Xuân Ngân",
+    "ct": 35700
+   },
+   "2": {
+    "kv": "Miền Nam",
+    "gd": "Nguyễn Quang Khánh",
+    "ct": 30300
+   }
+  }
+ },
+ "placement": {
+  "blocks": [
+   {
+    "table": "main",
+    "sheet": "Doanh thu",
+    "cols": {
+     "cn": 1,
+     "kv": 2,
+     "lh": 3,
+     "nkt": 4,
+     "t1": 5,
+     "t2": 6,
+     "t3": 7,
+     "t4": 8,
+     "t5": 9,
+     "t6": 10,
+     "tong": 11
+    },
+    "rows": {
+     "0": 2,
+     "1": 3,
+     "2": 4,
+     "3": 5,
+     "4": 6,
+     "5": 7,
+     "6": 8,
+     "7": 9,
+     "8": 10,
+     "9": 11,
+     "10": 12,
+     "11": 13,
+     "12": 14,
+     "13": 15,
+     "14": 16,
+     "15": 17,
+     "16": 18,
+     "17": 19,
+     "18": 20,
+     "19": 21,
+     "20": 22,
+     "21": 23,
+     "22": 24,
+     "23": 25,
+     "24": 26,
+     "25": 27,
+     "26": 28,
+     "27": 29,
+     "28": 30,
+     "29": 31
+    },
+    "totals": [],
+    "header_rows": [
+     1,
+     1
+    ],
+    "ref": [
+     1,
+     1,
+     31,
+     11
+    ]
+   }
+  ],
+  "aux_block": null,
+  "sheets": [
+   "Doanh thu"
+  ],
+  "hidden_sheet": null
+ },
+ "evidence": {
+  "03_doanh_thu-q1": {
+   "cols": [
+    "kv",
+    "t6"
+   ],
+   "rows": "all"
+  },
+  "03_doanh_thu-q2": {
+   "cols": [
+    "cn",
+    "t6"
+   ],
+   "rows": "all"
+  },
+  "03_doanh_thu-q3": {
+   "cols": [
+    "cn",
+    "tong"
+   ],
+   "rows": [
+    7
+   ]
+  },
+  "03_doanh_thu-q4": {
+   "cols": [
+    "cn",
+    "kv"
+   ],
+   "rows": {
+    "group": "Miền Bắc"
+   }
+  },
+  "03_doanh_thu-q5": {
+   "cols": [
+    "t3"
+   ],
+   "rows": "all"
+  }
+ }
+}

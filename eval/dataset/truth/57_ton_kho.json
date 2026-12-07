@@ -1,0 +1,537 @@
+{
+ "file": "57_ton_kho.csv",
+ "domain": "inventory",
+ "layout": [
+  "csv",
+  "noise"
+ ],
+ "seed": 20261257,
+ "split": "test",
+ "spec": {
+  "header_levels": 1,
+  "orientation": "vertical",
+  "money_suffix": false,
+  "encoding": "utf-8-sig",
+  "formulas": false,
+  "total_formulas": true
+ },
+ "columns": [
+  {
+   "key": "ma",
+   "flat": "Mã VT",
+   "natural": "mã vật tư",
+   "kind": "code",
+   "role": "id",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "ten",
+   "flat": "Tên vật tư",
+   "natural": "tên vật tư",
+   "kind": "text",
+   "role": "key",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "nhom",
+   "flat": "Nhóm vật tư",
+   "natural": "nhóm vật tư",
+   "kind": "text",
+   "role": "group",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "dvt",
+   "flat": "ĐVT",
+   "natural": "đơn vị tính",
+   "kind": "text",
+   "role": "category",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "dg",
+   "flat": "Đơn giá (đồng)",
+   "natural": "đơn giá",
+   "kind": "money",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "td",
+   "flat": "Tồn đầu kỳ",
+   "natural": "số lượng tồn đầu kỳ",
+   "kind": "int",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "nh",
+   "flat": "Nhập trong kỳ",
+   "natural": "số lượng nhập trong kỳ",
+   "kind": "int",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "xu",
+   "flat": "Xuất trong kỳ",
+   "natural": "số lượng xuất trong kỳ",
+   "kind": "int",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "tc",
+   "flat": "Tồn cuối kỳ",
+   "natural": "số lượng tồn cuối kỳ",
+   "kind": "int",
+   "role": "value",
+   "formula": "{td}+{nh}-{xu}",
+   "decimals": 0
+  },
+  {
+   "key": "gt",
+   "flat": "Giá trị tồn cuối (đồng)",
+   "natural": "giá trị tồn cuối kỳ",
+   "kind": "money",
+   "role": "value",
+   "formula": "{tc}*{dg}",
+   "decimals": 0
+  }
+ ],
+ "key": "ten",
+ "group": "nhom",
+ "data": {
+  "0": {
+   "ma": "VT0001",
+   "ten": "Dây điện Trần Phú 2.5mm",
+   "nhom": "Thiết bị điện",
+   "dvt": "mét",
+   "dg": 21500,
+   "td": 259,
+   "nh": 127,
+   "xu": 204,
+   "tc": 182,
+   "gt": 3913000
+  },
+  "1": {
+   "ma": "VT0002",
+   "ten": "Dây điện Daphaco 2.5mm",
+   "nhom": "Thiết bị điện",
+   "dvt": "mét",
+   "dg": 27000,
+   "td": 113,
+   "nh": 73,
+   "xu": 91,
+   "tc": 95,
+   "gt": 2565000
+  },
+  "2": {
+   "ma": "VT0003",
+   "ten": "Dây điện Cadivi 6mm",
+   "nhom": "Thiết bị điện",
+   "dvt": "mét",
+   "dg": 22500,
+   "td": 122,
+   "nh": 51,
+   "xu": 76,
+   "tc": 97,
+   "gt": 2182500
+  },
+  "3": {
+   "ma": "VT0004",
+   "ten": "Ổ cắm Schneider 6 lỗ",
+   "nhom": "Thiết bị điện",
+   "dvt": "cái",
+   "dg": 74500,
+   "td": 29,
+   "nh": 50,
+   "xu": 24,
+   "tc": 55,
+   "gt": 4097500
+  },
+  "4": {
+   "ma": "VT0005",
+   "ten": "Bóng đèn LED Philips 12W",
+   "nhom": "Thiết bị điện",
+   "dvt": "cái",
+   "dg": 80000,
+   "td": 0,
+   "nh": 122,
+   "xu": 81,
+   "tc": 41,
+   "gt": 3280000
+  },
+  "5": {
+   "ma": "VT0006",
+   "ten": "Bóng đèn LED Philips 18W",
+   "nhom": "Thiết bị điện",
+   "dvt": "cái",
+   "dg": 51000,
+   "td": 95,
+   "nh": 92,
+   "xu": 134,
+   "tc": 53,
+   "gt": 2703000
+  },
+  "6": {
+   "ma": "VT0007",
+   "ten": "Aptomat Schneider 32A",
+   "nhom": "Thiết bị điện",
+   "dvt": "cái",
+   "dg": 97000,
+   "td": 127,
+   "nh": 170,
+   "xu": 55,
+   "tc": 242,
+   "gt": 23474000
+  },
+  "7": {
+   "ma": "VT0008",
+   "ten": "Quạt trần Vinawind 5 cánh",
+   "nhom": "Thiết bị điện",
+   "dvt": "cái",
+   "dg": 1199500,
+   "td": 6,
+   "nh": 235,
+   "xu": 192,
+   "tc": 49,
+   "gt": 58775500
+  },
+  "8": {
+   "ma": "VT0009",
+   "ten": "Thép cuộn Pomina phi 8",
+   "nhom": "Vật tư xây dựng",
+   "dvt": "kg",
+   "dg": 18000,
+   "td": 148,
+   "nh": 146,
+   "xu": 242,
+   "tc": 52,
+   "gt": 936000
+  },
+  "9": {
+   "ma": "VT0010",
+   "ten": "Thép cuộn Pomina phi 10",
+   "nhom": "Vật tư xây dựng",
+   "dvt": "kg",
+   "dg": 20000,
+   "td": 258,
+   "nh": 147,
+   "xu": 12,
+   "tc": 393,
+   "gt": 7860000
+  },
+  "10": {
+   "ma": "VT0011",
+   "ten": "Thép thanh Hòa Phát D14",
+   "nhom": "Vật tư xây dựng",
+   "dvt": "cây",
+   "dg": 393000,
+   "td": 74,
+   "nh": 10,
+   "xu": 52,
+   "tc": 32,
+   "gt": 12576000
+  },
+  "11": {
+   "ma": "VT0012",
+   "ten": "Gạch ốp Viglacera 80x80",
+   "nhom": "Vật tư xây dựng",
+   "dvt": "m2",
+   "dg": 154000,
+   "td": 256,
+   "nh": 226,
+   "xu": 397,
+   "tc": 85,
+   "gt": 13090000
+  },
+  "12": {
+   "ma": "VT0013",
+   "ten": "Ống nhựa Dekko phi 34",
+   "nhom": "Vật tư xây dựng",
+   "dvt": "mét",
+   "dg": 15000,
+   "td": 192,
+   "nh": 232,
+   "xu": 97,
+   "tc": 327,
+   "gt": 4905000
+  },
+  "13": {
+   "ma": "VT0014",
+   "ten": "Nước cất Đức Giang 2 lần",
+   "nhom": "Hóa chất",
+   "dvt": "lít",
+   "dg": 11000,
+   "td": 27,
+   "nh": 10,
+   "xu": 37,
+   "tc": 0,
+   "gt": 0
+  },
+  "14": {
+   "ma": "VT0015",
+   "ten": "Axit HCl Merck 10%",
+   "nhom": "Hóa chất",
+   "dvt": "lít",
+   "dg": 63500,
+   "td": 266,
+   "nh": 155,
+   "xu": 400,
+   "tc": 21,
+   "gt": 1333500
+  },
+  "15": {
+   "ma": "VT0016",
+   "ten": "Axit HCl Xilong 36%",
+   "nhom": "Hóa chất",
+   "dvt": "lít",
+   "dg": 62500,
+   "td": 191,
+   "nh": 245,
+   "xu": 78,
+   "tc": 358,
+   "gt": 22375000
+  },
+  "16": {
+   "ma": "VT0017",
+   "ten": "Axit H2SO4 Xilong 50%",
+   "nhom": "Hóa chất",
+   "dvt": "lít",
+   "dg": 57000,
+   "td": 129,
+   "nh": 239,
+   "xu": 85,
+   "tc": 283,
+   "gt": 16131000
+  },
+  "17": {
+   "ma": "VT0018",
+   "ten": "Javen Vietchem 5 lít",
+   "nhom": "Hóa chất",
+   "dvt": "can",
+   "dg": 102500,
+   "td": 17,
+   "nh": 239,
+   "xu": 226,
+   "tc": 30,
+   "gt": 3075000
+  },
+  "18": {
+   "ma": "VT0019",
+   "ten": "Mũi khoan Bosch 6mm",
+   "nhom": "Dụng cụ cơ khí",
+   "dvt": "bộ",
+   "dg": 144500,
+   "td": 65,
+   "nh": 68,
+   "xu": 28,
+   "tc": 105,
+   "gt": 15172500
+  },
+  "19": {
+   "ma": "VT0020",
+   "ten": "Cờ lê Kingtony 14",
+   "nhom": "Dụng cụ cơ khí",
+   "dvt": "cái",
+   "dg": 85500,
+   "td": 202,
+   "nh": 2,
+   "xu": 119,
+   "tc": 85,
+   "gt": 7267500
+  },
+  "20": {
+   "ma": "VT0021",
+   "ten": "Cờ lê Stanley 19",
+   "nhom": "Dụng cụ cơ khí",
+   "dvt": "cái",
+   "dg": 92500,
+   "td": 259,
+   "nh": 72,
+   "xu": 310,
+   "tc": 21,
+   "gt": 1942500
+  },
+  "21": {
+   "ma": "VT0022",
+   "ten": "Bulong Đông Á M10",
+   "nhom": "Dụng cụ cơ khí",
+   "dvt": "kg",
+   "dg": 68000,
+   "td": 81,
+   "nh": 168,
+   "xu": 69,
+   "tc": 180,
+   "gt": 12240000
+  }
+ },
+ "aux": {
+  "sheet": "Kho",
+  "columns": [
+   {
+    "key": "nhom",
+    "flat": "Nhóm vật tư",
+    "kind": "text",
+    "decimals": 0
+   },
+   {
+    "key": "tk",
+    "flat": "Thủ kho phụ trách",
+    "kind": "text",
+    "decimals": 0
+   },
+   {
+    "key": "kho",
+    "flat": "Vị trí kho",
+    "kind": "text",
+    "decimals": 0
+   },
+   {
+    "key": "hm",
+    "flat": "Hạn mức tồn kho (đồng)",
+    "kind": "money",
+    "decimals": 0
+   }
+  ],
+  "data": {
+   "0": {
+    "nhom": "Thiết bị điện",
+    "tk": "Phan Hữu Thành",
+    "kho": "Kho A1",
+    "hm": 128000000
+   },
+   "1": {
+    "nhom": "Vật tư xây dựng",
+    "tk": "Bùi Văn Nhi",
+    "kho": "Kho B2",
+    "hm": 45000000
+   },
+   "2": {
+    "nhom": "Hóa chất",
+    "tk": "Trần Xuân Mai",
+    "kho": "Kho C3",
+    "hm": 45000000
+   },
+   "3": {
+    "nhom": "Dụng cụ cơ khí",
+    "tk": "Phạm Anh Tài",
+    "kho": "Kho A4",
+    "hm": 46000000
+   }
+  }
+ },
+ "placement": {
+  "blocks": [
+   {
+    "table": "main",
+    "sheet": null,
+    "cols": {
+     "ma": 1,
+     "ten": 2,
+     "nhom": 4,
+     "dvt": 5,
+     "dg": 6,
+     "td": 7,
+     "nh": 8,
+     "xu": 9,
+     "tc": 10,
+     "gt": 11
+    },
+    "rows": {
+     "0": 2,
+     "1": 3,
+     "2": 4,
+     "3": 6,
+     "4": 7,
+     "5": 8,
+     "6": 9,
+     "7": 10,
+     "8": 12,
+     "9": 13,
+     "10": 14,
+     "11": 15,
+     "12": 16,
+     "13": 17,
+     "14": 18,
+     "15": 19,
+     "16": 20,
+     "17": 21,
+     "18": 22,
+     "19": 23,
+     "20": 24,
+     "21": 26
+    },
+    "totals": [],
+    "ref": [
+     1,
+     1,
+     28,
+     11
+    ]
+   }
+  ],
+  "aux_block": null,
+  "sheets": [],
+  "encoding": "utf-8-sig",
+  "delimiter": ","
+ },
+ "evidence": {
+  "57_ton_kho-q1": {
+   "cols": [
+    "ten",
+    "gt"
+   ],
+   "rows": "all"
+  },
+  "57_ton_kho-q2": {
+   "cols": [
+    "gt"
+   ],
+   "rows": "all"
+  },
+  "57_ton_kho-q3": {
+   "cols": [
+    "ten",
+    "dg"
+   ],
+   "rows": "all"
+  },
+  "57_ton_kho-q4": {
+   "cols": [
+    "ten",
+    "dvt"
+   ],
+   "rows": {
+    "group": "Dụng cụ cơ khí"
+   }
+  },
+  "57_ton_kho-q5": {
+   "cols": [
+    "ten",
+    "xu"
+   ],
+   "rows": {
+    "group": "Thiết bị điện"
+   }
+  },
+  "57_ton_kho-q6": {
+   "cols": [
+    "ten",
+    "tc"
+   ],
+   "rows": [
+    4
+   ]
+  }
+ }
+}

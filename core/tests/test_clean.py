@@ -24,6 +24,7 @@ from excel2md.transform.clean import (
     decide_number_style,
     format_currency,
     formula_template,
+    is_group_total_row,
     is_total_formula,
     is_total_label,
     parse_date_text,
@@ -578,3 +579,36 @@ def test_debug_command_clean(capsys: pytest.CaptureFixture[str]) -> None:
     assert "dòng tổng: [6]" in out
     assert "Thực lĩnh: integer; công thức =C{r}+D{r}" in out
     assert "[6] (tổng)" in out
+
+
+@pytest.mark.parametrize(
+    "values",
+    [
+        ["Cộng nhóm Thiết bị điện", None, None, 608, 529],
+        ["Tổng phòng Kế toán", "", 12_500_000.0],
+        ["Cộng khối Đào tạo", "1.500.000", "12,5%"],  # CSV: số dạng chuỗi
+    ],
+)
+def test_group_total_rows(values: list[Any]) -> None:
+    assert is_group_total_row(values)
+
+
+@pytest.mark.parametrize(
+    "values",
+    [
+        ["Cộng tác viên", "Nguyễn Văn A", 5_000_000],  # dòng dữ liệu có ô chữ khác
+        ["Tổng hợp", None, None],  # không có số
+        ["Cộng", 5],  # một từ: đã do is_total_label xử lý
+        ["Nguyễn Văn Tổng", 5],
+        [
+            None,
+            "Cộng nhóm A",
+            5,
+        ],  # ô đầu có dữ liệu là chữ khác vị trí: vẫn xét ô đầu khác trống
+    ],
+)
+def test_not_group_total_rows(values: list[Any]) -> None:
+    if values[0] is None:  # ô đầu khác trống là "Cộng nhóm A" -> là dòng tổng
+        assert is_group_total_row(values)
+    else:
+        assert not is_group_total_row(values)

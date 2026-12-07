@@ -5,6 +5,7 @@ Mọi ngưỡng nằm ở đầu file để dễ chỉnh.
 
 from __future__ import annotations
 
+import re
 from collections import Counter
 from datetime import date, datetime
 from typing import Any
@@ -18,6 +19,11 @@ from .merges import MergeMap, is_horizontal
 
 # Số tầng tiêu đề tối đa
 MAX_HEADER_ROWS = 4
+# Dòng nhóm trong dữ liệu ("I. Khối Đào tạo", "A) Miền Bắc"): cần ít nhất từng này dòng
+MIN_SECTIONS = 2
+SECTION_PATTERN = re.compile(r"^\s*([IVXLC]+|[A-Z])\s*[.)]\s+\S")
+# Tên cột chứa tên nhóm (thêm vào đầu bảng)
+SECTION_COLUMN = "Nhóm"
 # Số dòng tên bảng tối đa ở đầu vùng (tên bảng + một dòng phụ đề)
 MAX_TITLE_ROWS = 2
 # Ô gộp ngang phủ từ tỉ lệ này của chiều rộng vùng trở lên thì là tên bảng
@@ -84,6 +90,37 @@ def _title_text(sheet: Sheet, region: Region, row: int, merges: MergeMap) -> str
         return None  # gộp dọc: là tiêu đề cột, không phải tên bảng
     span = min(rng[3], region.max_col) - max(rng[1], region.min_col) + 1
     return text if span / width >= TITLE_MIN_SPAN_RATIO else None
+
+
+def section_text(
+    sheet: Sheet, region: Region, row: int, merges: MergeMap
+) -> str | None:
+    """Chữ của dòng nhóm ("I. Khối Đào tạo"), None nếu không phải.
+
+    Dòng nhóm: một ô chữ duy nhất của chính dòng này, gộp ngang phủ >= TITLE_MIN_SPAN_RATIO
+    chiều rộng; hoặc không gộp nhưng có dạng đánh số mục SECTION_PATTERN. Dòng chỉ có tên mà
+    thiếu số liệu (không gộp, không đánh số) KHÔNG phải dòng nhóm.
+    """
+    text = _title_text(sheet, region, row, merges)
+    if text is None:
+        return None
+    cell = next(iter(_row_origins(sheet, region, row, merges).values()))
+    if merges.range_at(cell.row, cell.col) is not None or SECTION_PATTERN.match(text):
+        return text
+    return None
+
+
+def find_section_rows(
+    sheet: Sheet, region: Region, first_row: int, merges: MergeMap
+) -> dict[int, str]:
+    """Các dòng nhóm từ first_row đến hết vùng; chỉ tính khi có >= MIN_SECTIONS dòng (một
+    dòng gộp đơn lẻ có thể là ghi chú hay tên phụ, không phải cấu trúc nhóm)."""
+    found = {
+        r: text
+        for r in range(first_row, region.max_row + 1)
+        if (text := section_text(sheet, region, r, merges)) is not None
+    }
+    return found if len(found) >= MIN_SECTIONS else {}
 
 
 def detect_title(
@@ -155,12 +192,17 @@ def _vertical_end(region: Region, start: int, n: int, merges: MergeMap) -> int:
 
 
 def detect_header_rows(
-    sheet: Sheet, region: Region, start: int, merges: MergeMap
+    sheet: Sheet,
+    region: Region,
+    start: int,
+    merges: MergeMap,
+    stop_rows: frozenset[int] | set[int] = frozenset(),
 ) -> int:
     """Số tầng tiêu đề, bắt đầu từ dòng start (sau tên bảng).
 
     Dòng đầu luôn là tiêu đề. Dòng tiếp theo là tiêu đề nếu nằm trong ô gộp dọc của tầng
     trên, hoặc (chủ yếu là chữ/có gộp ngang) và kiểu không khớp các dòng bên dưới.
+    Dòng trong stop_rows (dòng nhóm) luôn là dữ liệu.
     Tối đa MAX_HEADER_ROWS tầng và luôn chừa ít nhất một dòng dữ liệu.
     """
     available = region.max_row - start + 1
@@ -170,6 +212,8 @@ def detect_header_rows(
     n = 1
     while n < limit:
         row = start + n
+        if row in stop_rows:
+            break
         if row <= _vertical_end(region, start, n, merges):
             n += 1
             continue

@@ -1,7 +1,7 @@
 """Hỏi đáp AI trên Document qua LiteLLM, có hoặc không streaming.
 
 Dùng:
-    answer = ask(doc, "Tổng lương là bao nhiêu?", model="gemini/gemini-2.5-flash")
+    answer = ask(doc, "Tổng lương là bao nhiêu?", model="gemini/gemini-3.5-flash-lite")
     stream = ask(doc, "...", model=..., stream=True)
     for chunk in stream: ...          # từng đoạn chữ
     stream.answer                     # Answer đầy đủ sau khi lặp xong
@@ -12,14 +12,21 @@ from __future__ import annotations
 import logging
 import time
 from collections.abc import Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 from excel2md.export import DEFAULT_MAX_ROWS, Document
 
 from .config import DEFAULT_TOKEN_BUDGET, AIError, import_litellm
-from .context import Context, TokenCounter, build_context, make_token_counter
+from .context import (
+    Context,
+    TokenCounter,
+    build_context,
+    build_tool_context,
+    make_token_counter,
+)
 from .prompts import build_messages
+from .tools import TOOLS_PROMPT, ToolCallback, run_tool_loop
 
 logger = logging.getLogger(__name__)
 
@@ -30,7 +37,7 @@ DEFAULT_TEMPERATURE = 0.0
 _ERROR_MESSAGES = {
     "AuthenticationError": "API key không hợp lệ hoặc chưa đặt (kiểm tra file .env).",
     "PermissionDeniedError": "API key không có quyền dùng model này.",
-    "NotFoundError": "Không tìm thấy model. Kiểm tra tên model (ví dụ gemini/gemini-2.5-flash).",
+    "NotFoundError": "Không tìm thấy model. Kiểm tra tên model (ví dụ gemini/gemini-3.5-flash-lite).",
     "RateLimitError": "Vượt giới hạn số lần gọi hoặc hết hạn mức của API. Thử lại sau.",
     "ContextWindowExceededError": (
         "Ngữ cảnh quá dài so với model. Giảm ngân sách token (EXCEL2MD_TOKEN_BUDGET)."
@@ -54,6 +61,8 @@ class Answer:
     # Thời gian từ lúc gửi yêu cầu đến khi nhận xong câu trả lời (giây)
     elapsed: float
     context: Context
+    # Các lần gọi công cụ query_table (chỉ khi tools=True): {"args", "result"}
+    tool_calls: list[dict[str, Any]] = field(default_factory=list)
 
 
 def to_ai_error(exc: Exception) -> AIError:
@@ -147,6 +156,44 @@ class AnswerStream:
         )
 
 
+def _ask_with_tools(
+    litellm: Any,
+    document: Document,
+    messages: list[dict[str, str]],
+    model: str,
+    context: Context,
+    on_tool_call: ToolCallback | None = None,
+) -> Answer:
+    msgs: list[dict[str, Any]] = [dict(m) for m in messages]
+    msgs[0]["content"] += "\n" + TOOLS_PROMPT
+
+    def call(m: list[dict[str, Any]], tool_specs: list[dict], choice: str) -> Any:
+        try:
+            return litellm.completion(
+                model=model,
+                messages=m,
+                tools=tool_specs,
+                tool_choice=choice,
+                temperature=DEFAULT_TEMPERATURE,
+                allowed_openai_params=["temperature"],
+            )
+        except Exception as e:
+            logger.debug("Lỗi gọi model %s", model, exc_info=True)
+            raise to_ai_error(e) from None
+
+    started = time.perf_counter()
+    run = run_tool_loop(document, msgs, call, on_tool_call=on_tool_call)
+    return Answer(
+        text=run.text,
+        model=model,
+        input_tokens=run.input_tokens,
+        output_tokens=run.output_tokens,
+        elapsed=time.perf_counter() - started,
+        context=context,
+        tool_calls=run.calls,
+    )
+
+
 def _count_messages(count: TokenCounter, messages: list[dict[str, str]]) -> int:
     return sum(count(m["content"]) for m in messages)
 
@@ -159,17 +206,30 @@ def ask(
     token_budget: int = DEFAULT_TOKEN_BUDGET,
     max_rows: int = DEFAULT_MAX_ROWS,
     count_tokens: TokenCounter | None = None,
+    tools: bool = False,
+    on_tool_call: ToolCallback | None = None,
 ) -> Answer | AnswerStream:
     """Hỏi model về Document.
 
     stream=False: trả Answer (câu trả lời, số token vào/ra, thời gian).
     stream=True: trả AnswerStream (generator các đoạn chữ; .answer có sau khi lặp xong).
+    tools=True: AI được gọi công cụ query_table (đếm/tổng/lọc chạy bằng Python trên dữ liệu
+    đã làm sạch) với ngữ cảnh gọn (build_tool_context: Cấu trúc + dòng mẫu, không cần
+    token_budget/max_rows); luôn trả Answer (không streaming), Answer.tool_calls ghi các lần gọi.
+    on_tool_call (chỉ khi tools=True): gọi sau mỗi lần chạy query_table với {"args", "result"}.
     Lỗi gọi model được đổi thành AIError với thông báo tiếng Việt.
     """
     if not question.strip():
         raise AIError("Câu hỏi đang trống.")
     if count_tokens is None:
         count_tokens = make_token_counter(model)
+    if tools:
+        # Có công cụ: ngữ cảnh gọn (Cấu trúc + dòng mẫu), dữ liệu đọc qua query_table
+        context = build_tool_context(document, question, count_tokens)
+        messages = build_messages(context.text, question)
+        return _ask_with_tools(
+            import_litellm(), document, messages, model, context, on_tool_call
+        )
     context = build_context(
         document, question, count_tokens, token_budget=token_budget, max_rows=max_rows
     )
@@ -187,6 +247,8 @@ def ask(
         "model": model,
         "messages": messages,
         "temperature": DEFAULT_TEMPERATURE,
+        # LiteLLM chặn temperature với một số model mới (Gemini 3.x) dù API vẫn nhận
+        "allowed_openai_params": ["temperature"],
     }
     if stream:
         kwargs |= {"stream": True, "stream_options": {"include_usage": True}}

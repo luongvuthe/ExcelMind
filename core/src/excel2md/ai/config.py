@@ -62,7 +62,7 @@ def load_config(model: str | None = None, token_budget: int | None = None) -> AI
     if not model:
         raise AIError(
             f"Chưa chọn model AI. Đặt biến {MODEL_ENV} trong file .env "
-            "(ví dụ gemini/gemini-2.5-flash hoặc ollama/qwen3) hoặc dùng --model."
+            "(ví dụ gemini/gemini-3.5-flash-lite hoặc ollama/qwen3) hoặc dùng --model."
         )
     if token_budget is None:
         raw = os.environ.get(BUDGET_ENV, "").strip()

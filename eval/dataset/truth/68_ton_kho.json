@@ -1,0 +1,505 @@
+{
+ "file": "68_ton_kho.xlsx",
+ "domain": "inventory",
+ "layout": [
+  "hidden_conflict",
+  "totals"
+ ],
+ "seed": 20261268,
+ "split": "dev",
+ "spec": {
+  "header_levels": 1,
+  "orientation": "vertical",
+  "money_suffix": true,
+  "encoding": "utf-8-sig",
+  "formulas": true,
+  "total_formulas": true
+ },
+ "columns": [
+  {
+   "key": "ma",
+   "flat": "Mã VT",
+   "natural": "mã vật tư",
+   "kind": "code",
+   "role": "id",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "ten",
+   "flat": "Tên vật tư",
+   "natural": "tên vật tư",
+   "kind": "text",
+   "role": "key",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "nhom",
+   "flat": "Nhóm vật tư",
+   "natural": "nhóm vật tư",
+   "kind": "text",
+   "role": "group",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "dvt",
+   "flat": "ĐVT",
+   "natural": "đơn vị tính",
+   "kind": "text",
+   "role": "category",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "dg",
+   "flat": "Đơn giá (đồng)",
+   "natural": "đơn giá",
+   "kind": "money",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "td",
+   "flat": "Tồn đầu kỳ",
+   "natural": "số lượng tồn đầu kỳ",
+   "kind": "int",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "nh",
+   "flat": "Nhập trong kỳ",
+   "natural": "số lượng nhập trong kỳ",
+   "kind": "int",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "xu",
+   "flat": "Xuất trong kỳ",
+   "natural": "số lượng xuất trong kỳ",
+   "kind": "int",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "tc",
+   "flat": "Tồn cuối kỳ",
+   "natural": "số lượng tồn cuối kỳ",
+   "kind": "int",
+   "role": "value",
+   "formula": "{td}+{nh}-{xu}",
+   "decimals": 0
+  },
+  {
+   "key": "gt",
+   "flat": "Giá trị tồn cuối (đồng)",
+   "natural": "giá trị tồn cuối kỳ",
+   "kind": "money",
+   "role": "value",
+   "formula": "{tc}*{dg}",
+   "decimals": 0
+  }
+ ],
+ "key": "ten",
+ "group": "nhom",
+ "data": {
+  "0": {
+   "ma": "VT0001",
+   "ten": "Dây điện Cadivi 1.5mm",
+   "nhom": "Thiết bị điện",
+   "dvt": "mét",
+   "dg": 27000,
+   "td": 59,
+   "nh": 180,
+   "xu": 86,
+   "tc": 153,
+   "gt": 4131000
+  },
+  "1": {
+   "ma": "VT0002",
+   "ten": "Dây điện LiOA 2.5mm",
+   "nhom": "Thiết bị điện",
+   "dvt": "mét",
+   "dg": 28000,
+   "td": 142,
+   "nh": 22,
+   "xu": 47,
+   "tc": 117,
+   "gt": 3276000
+  },
+  "2": {
+   "ma": "VT0003",
+   "ten": "Dây điện Cadivi 6mm",
+   "nhom": "Thiết bị điện",
+   "dvt": "mét",
+   "dg": 23500,
+   "td": 44,
+   "nh": 150,
+   "xu": 10,
+   "tc": 184,
+   "gt": 4324000
+  },
+  "3": {
+   "ma": "VT0004",
+   "ten": "Aptomat Panasonic 10A",
+   "nhom": "Thiết bị điện",
+   "dvt": "cái",
+   "dg": 246000,
+   "td": 130,
+   "nh": 226,
+   "xu": 140,
+   "tc": 216,
+   "gt": 53136000
+  },
+  "4": {
+   "ma": "VT0005",
+   "ten": "Aptomat Sino 40A",
+   "nhom": "Thiết bị điện",
+   "dvt": "cái",
+   "dg": 161500,
+   "td": 37,
+   "nh": 214,
+   "xu": 182,
+   "tc": 69,
+   "gt": 11143500
+  },
+  "5": {
+   "ma": "VT0006",
+   "ten": "Công tắc Schneider đơn",
+   "nhom": "Thiết bị điện",
+   "dvt": "cái",
+   "dg": 38000,
+   "td": 252,
+   "nh": 124,
+   "xu": 344,
+   "tc": 32,
+   "gt": 1216000
+  },
+  "6": {
+   "ma": "VT0007",
+   "ten": "Công tắc Panasonic ba",
+   "nhom": "Thiết bị điện",
+   "dvt": "cái",
+   "dg": 57500,
+   "td": 115,
+   "nh": 34,
+   "xu": 125,
+   "tc": 24,
+   "gt": 1380000
+  },
+  "7": {
+   "ma": "VT0008",
+   "ten": "Xi măng Nghi Sơn PCB40",
+   "nhom": "Vật tư xây dựng",
+   "dvt": "bao",
+   "dg": 76000,
+   "td": 62,
+   "nh": 132,
+   "xu": 37,
+   "tc": 157,
+   "gt": 11932000
+  },
+  "8": {
+   "ma": "VT0009",
+   "ten": "Thép cuộn Pomina phi 6",
+   "nhom": "Vật tư xây dựng",
+   "dvt": "kg",
+   "dg": 20000,
+   "td": 201,
+   "nh": 57,
+   "xu": 34,
+   "tc": 224,
+   "gt": 4480000
+  },
+  "9": {
+   "ma": "VT0010",
+   "ten": "Thép thanh Việt Úc D16",
+   "nhom": "Vật tư xây dựng",
+   "dvt": "cây",
+   "dg": 177500,
+   "td": 90,
+   "nh": 225,
+   "xu": 90,
+   "tc": 225,
+   "gt": 39937500
+  },
+  "10": {
+   "ma": "VT0011",
+   "ten": "Sơn nước Kova 18 lít",
+   "nhom": "Vật tư xây dựng",
+   "dvt": "thùng",
+   "dg": 2445500,
+   "td": 116,
+   "nh": 98,
+   "xu": 35,
+   "tc": 179,
+   "gt": 437744500
+  },
+  "11": {
+   "ma": "VT0012",
+   "ten": "Ống nhựa Bình Minh phi 34",
+   "nhom": "Vật tư xây dựng",
+   "dvt": "mét",
+   "dg": 10000,
+   "td": 78,
+   "nh": 126,
+   "xu": 26,
+   "tc": 178,
+   "gt": 1780000
+  },
+  "12": {
+   "ma": "VT0013",
+   "ten": "Cờ lê Total 12",
+   "nhom": "Dụng cụ cơ khí",
+   "dvt": "cái",
+   "dg": 28500,
+   "td": 267,
+   "nh": 64,
+   "xu": 130,
+   "tc": 201,
+   "gt": 5728500
+  },
+  "13": {
+   "ma": "VT0014",
+   "ten": "Cờ lê Stanley 22",
+   "nhom": "Dụng cụ cơ khí",
+   "dvt": "cái",
+   "dg": 46500,
+   "td": 191,
+   "nh": 92,
+   "xu": 40,
+   "tc": 243,
+   "gt": 11299500
+  },
+  "14": {
+   "ma": "VT0015",
+   "ten": "Bulong Thành Đạt M20",
+   "nhom": "Dụng cụ cơ khí",
+   "dvt": "kg",
+   "dg": 49000,
+   "td": 99,
+   "nh": 210,
+   "xu": 155,
+   "tc": 154,
+   "gt": 7546000
+  },
+  "15": {
+   "ma": "VT0016",
+   "ten": "Que hàn Nam Triệu 2.5mm",
+   "nhom": "Dụng cụ cơ khí",
+   "dvt": "kg",
+   "dg": 50000,
+   "td": 76,
+   "nh": 31,
+   "xu": 28,
+   "tc": 79,
+   "gt": 3950000
+  }
+ },
+ "aux": {
+  "sheet": "Kho",
+  "columns": [
+   {
+    "key": "nhom",
+    "flat": "Nhóm vật tư",
+    "kind": "text",
+    "decimals": 0
+   },
+   {
+    "key": "tk",
+    "flat": "Thủ kho phụ trách",
+    "kind": "text",
+    "decimals": 0
+   },
+   {
+    "key": "kho",
+    "flat": "Vị trí kho",
+    "kind": "text",
+    "decimals": 0
+   },
+   {
+    "key": "hm",
+    "flat": "Hạn mức tồn kho (đồng)",
+    "kind": "money",
+    "decimals": 0
+   }
+  ],
+  "data": {
+   "0": {
+    "nhom": "Thiết bị điện",
+    "tk": "Hồ Thu Anh",
+    "kho": "Kho A1",
+    "hm": 83000000
+   },
+   "1": {
+    "nhom": "Vật tư xây dựng",
+    "tk": "Nguyễn Ngọc Oanh",
+    "kho": "Kho B2",
+    "hm": 568000000
+   },
+   "2": {
+    "nhom": "Dụng cụ cơ khí",
+    "tk": "Nguyễn Xuân Vinh",
+    "kho": "Kho C3",
+    "hm": 33000000
+   }
+  }
+ },
+ "placement": {
+  "blocks": [
+   {
+    "table": "main",
+    "sheet": "Sheet1",
+    "cols": {
+     "ma": 1,
+     "ten": 2,
+     "nhom": 3,
+     "dvt": 4,
+     "dg": 5,
+     "td": 6,
+     "nh": 7,
+     "xu": 8,
+     "tc": 9,
+     "gt": 10
+    },
+    "rows": {
+     "0": 2,
+     "1": 3,
+     "2": 4,
+     "3": 5,
+     "4": 6,
+     "5": 7,
+     "6": 8,
+     "7": 10,
+     "8": 11,
+     "9": 12,
+     "10": 13,
+     "11": 14,
+     "12": 16,
+     "13": 17,
+     "14": 18,
+     "15": 19
+    },
+    "totals": [
+     {
+      "row": 9,
+      "label": "Cộng nhóm Thiết bị điện",
+      "values": {
+       "td": 779,
+       "nh": 950,
+       "xu": 934,
+       "tc": 795,
+       "gt": 78606500
+      }
+     },
+     {
+      "row": 15,
+      "label": "Cộng nhóm Vật tư xây dựng",
+      "values": {
+       "td": 547,
+       "nh": 638,
+       "xu": 222,
+       "tc": 963,
+       "gt": 495874000
+      }
+     },
+     {
+      "row": 20,
+      "label": "Cộng nhóm Dụng cụ cơ khí",
+      "values": {
+       "td": 633,
+       "nh": 397,
+       "xu": 353,
+       "tc": 677,
+       "gt": 28524000
+      }
+     },
+     {
+      "row": 21,
+      "label": "Tổng cộng",
+      "values": {
+       "td": 1959,
+       "nh": 1985,
+       "xu": 1509,
+       "tc": 2435,
+       "gt": 603004500
+      }
+     }
+    ],
+    "header_rows": [
+     1,
+     1
+    ],
+    "ref": [
+     1,
+     1,
+     21,
+     10
+    ]
+   }
+  ],
+  "aux_block": null,
+  "sheets": [
+   "Sheet1",
+   "Sheet1 (bản cũ)"
+  ],
+  "hidden_sheet": "Sheet1 (bản cũ)"
+ },
+ "evidence": {
+  "68_ton_kho-q1": {
+   "cols": [
+    "tc"
+   ],
+   "rows": {
+    "group": "Vật tư xây dựng"
+   }
+  },
+  "68_ton_kho-q2": {
+   "cols": [
+    "ten",
+    "dvt"
+   ],
+   "rows": "all"
+  },
+  "68_ton_kho-q3": {
+   "cols": [
+    "ten",
+    "dvt"
+   ],
+   "rows": "all"
+  },
+  "68_ton_kho-q4": {
+   "cols": [
+    "ten",
+    "td"
+   ],
+   "rows": [
+    10
+   ]
+  },
+  "68_ton_kho-q5": {
+   "cols": [
+    "ten",
+    "xu"
+   ],
+   "rows": {
+    "group": "Vật tư xây dựng"
+   }
+  },
+  "68_ton_kho-q6": {
+   "cols": [
+    "dg"
+   ],
+   "rows": {
+    "group": "Vật tư xây dựng"
+   }
+  }
+ }
+}

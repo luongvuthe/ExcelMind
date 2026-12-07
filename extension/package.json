@@ -1,0 +1,126 @@
+{
+  "name": "excelmind",
+  "displayName": "ExcelMind",
+  "description": "Trợ lý AI cho Excel: chuyển Excel/CSV sang Markdown kèm schema và hỏi đáp bằng tiếng Việt.",
+  "version": "0.1.0",
+  "publisher": "excelmind",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "vscode": "^1.105.0"
+  },
+  "categories": [
+    "Data Science",
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "excelmind.convertToMarkdown",
+        "title": "Chuyển sang Markdown",
+        "category": "ExcelMind"
+      },
+      {
+        "command": "excelmind.setApiKey",
+        "title": "Đặt API key",
+        "category": "ExcelMind"
+      },
+      {
+        "command": "excelmind.showOutput",
+        "title": "Mở nhật ký",
+        "category": "ExcelMind"
+      },
+      {
+        "command": "excelmind.restartServer",
+        "title": "Khởi động lại máy chủ",
+        "category": "ExcelMind"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "excelmind.convertToMarkdown",
+          "when": "resourceExtname =~ /^\\.(xlsx|xls|csv)$/i",
+          "group": "navigation@90"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "excelmind.convertToMarkdown",
+          "when": "resourceExtname =~ /^\\.(xlsx|xls|csv)$/i",
+          "group": "navigation@90"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "ExcelMind",
+      "properties": {
+        "excelmind.pythonPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "Đường dẫn Python có cài `excel2md` (ví dụ `D:\\ExcelMind\\core\\.venv\\Scripts\\python.exe`). Để trống thì tự tìm: `core/.venv` trong workspace → `uv run` → `py`/`python`/`python3`."
+        },
+        "excelmind.outputDir": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Thư mục ghi file `.md`. Để trống thì ghi cạnh file gốc. Đường dẫn tương đối tính từ thư mục workspace đầu tiên."
+        },
+        "excelmind.maxRows": {
+          "type": "integer",
+          "default": 200,
+          "minimum": 1,
+          "markdownDescription": "Bảng dài hơn số dòng này thì xuất rút gọn (20 dòng đầu + 5 dòng cuối + thống kê)."
+        },
+        "excelmind.includeFormulas": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "In công thức cạnh giá trị ô."
+        },
+        "excelmind.includeHidden": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Xuất cả sheet ẩn."
+        },
+        "excelmind.model": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Model AI theo cú pháp LiteLLM, ví dụ `gemini/gemini-3.5-flash-lite` hoặc `ollama/qwen3`. Để trống thì máy chủ lấy `EXCEL2MD_MODEL` từ file `.env`."
+        },
+        "excelmind.useTools": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Khung chat cho AI gọi công cụ truy vấn `query_table` (chính xác hơn khi đếm/tổng/lọc, không streaming)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "npm run check-types && node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "check-types": "tsc --noEmit",
+    "compile-tests": "tsc -p tsconfig.test.json",
+    "lint": "eslint src",
+    "pretest": "npm run build && npm run compile-tests",
+    "test": "vscode-test"
+  },
+  "dependencies": {
+    "vscode-jsonrpc": "^10.0.2"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^26.6.11",
+    "@types/vscode": "~1.105.0",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.1.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "mocha": "^12.0.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}

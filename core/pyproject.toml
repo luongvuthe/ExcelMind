@@ -33,3 +33,11 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.6",
 ]
+eval = [
+    "ipykernel>=7.4.0",
+    "jupyter>=1.1.1",
+    "markitdown[xls,xlsx]>=0.1.9",
+    "matplotlib>=3.11.2",
+    "pytest>=9.2.0",
+    "pywin32>=312",
+]

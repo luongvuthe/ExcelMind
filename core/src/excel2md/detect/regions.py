@@ -10,6 +10,7 @@ from excel2md.reader import Sheet, Workbook
 from .classify import classify_region, region_text
 from .grid import build_occupancy
 from .models import Region, RegionKind
+from .stitch import Piece, stitch_pieces
 
 # Số dòng trống liên tiếp tối thiểu để tách 2 vùng theo chiều dọc
 DEFAULT_MIN_BLANK_ROWS = 1
@@ -86,9 +87,14 @@ def detect_regions(
     sheet: Sheet, min_blank_rows: int = DEFAULT_MIN_BLANK_ROWS
 ) -> list[Region]:
     """Các vùng của một sheet, sắp theo thứ tự đọc (trên xuống, trái sang)."""
+    pieces = [
+        Piece(box, classify_region(sheet, *box))
+        for box in find_boxes(build_occupancy(sheet), min_blank_rows)
+    ]
+    # Nối mảnh của cùng một bảng bị cột trống / dòng trống chen giữa cắt rời
     regions: list[Region] = []
-    for box in find_boxes(build_occupancy(sheet), min_blank_rows):
-        kind = classify_region(sheet, *box)
+    for piece in stitch_pieces(sheet, pieces):
+        kind, box = piece.kind, piece.box
         text = region_text(sheet, *box) if kind is RegionKind.DESCRIPTION else None
         regions.append(Region(kind, sheet.name, *box, text=text))
     return regions

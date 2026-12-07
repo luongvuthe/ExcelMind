@@ -14,7 +14,8 @@ from excel2md.reader import MergedRange
 class FlatTable:
     """Bảng đã làm phẳng: một dòng tiêu đề duy nhất, ô gộp đã được xử lý.
 
-    Cột thứ j ứng với cột Excel region.min_col + j. rows[i] ứng với dòng Excel source_rows[i].
+    Cột thứ j ứng với cột Excel source_cols[j] (region.min_col + j, trừ cột "Nhóm" thêm vào).
+    rows[i] ứng với dòng Excel source_rows[i].
     """
 
     sheet_name: str
@@ -34,6 +35,9 @@ class FlatTable:
     # Ô gộp ngang trong phần dữ liệu (chỉ giữ giá trị ở cột đầu), dạng
     # (min_row, min_col, max_row, max_col) theo tọa độ Excel
     data_merges: list[MergedRange] = field(default_factory=list)
+    # Dòng nhóm ("I. Khối Đào tạo") đã chuyển thành cột "Nhóm" ở đầu bảng (cột 0), không còn
+    # trong rows; rỗng nếu bảng không có dòng nhóm
+    section_rows: list[int] = field(default_factory=list)
 
     @property
     def first_data_row(self) -> int:
@@ -42,8 +46,9 @@ class FlatTable:
 
     @property
     def source_cols(self) -> list[int]:
-        """Số cột Excel gốc của từng cột."""
-        return list(range(self.region.min_col, self.region.max_col + 1))
+        """Số cột Excel gốc của từng cột; cột "Nhóm" thêm vào (không có ô gốc) là 0."""
+        cols = list(range(self.region.min_col, self.region.max_col + 1))
+        return [0, *cols] if self.section_rows else cols
 
 
 class ColumnKind(StrEnum):

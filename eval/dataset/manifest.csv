@@ -1,0 +1,69 @@
+file,domain,layout,n_rows,seed,split,n_questions,details
+01_bang_diem.xlsx,Bảng điểm sinh viên,simple,18,20261201,test,6,sheets=Sheet1
+02_bang_luong.xlsx,Chấm công và lương,simple,12,20261202,test,6,sheets=Sheet1
+03_doanh_thu.xlsx,Doanh thu chi nhánh theo tháng,simple,30,20261203,test,5,sheets=Doanh thu
+04_ton_kho.xlsx,Tồn kho vật tư,simple,16,20261204,test,4,sheets=Nhập xuất tồn
+05_ngan_sach.xlsx,Ngân sách theo khoa/phòng,simple,18,20261205,dev,4,sheets=Kinh phí
+06_khao_sat.xlsx,Kết quả khảo sát,offset,26,20261206,dev,6,sheets=Khảo sát
+07_bang_diem.xlsx,Bảng điểm sinh viên,offset;form,17,20261207,test,5,sheets=Sheet1
+08_ton_kho.xlsx,Tồn kho vật tư,offset;totals,18,20261208,dev,6,sheets=Nhập xuất tồn
+09_doanh_thu.xlsx,Doanh thu chi nhánh theo tháng,offset;noise,10,20261209,test,5,sheets=Sheet1
+10_ngan_sach.xlsx,Ngân sách theo khoa/phòng,offset;multi_header,18,20261210,test,5,header_levels=3; sheets=Sheet1
+11_khao_sat.xlsx,Kết quả khảo sát,offset;vn_formats,12,20261211,test,5,sheets=Sheet1
+12_bang_luong.xlsx,Chấm công và lương,merged_rows,13,20261212,dev,4,sheets=Bảng lương
+13_ton_kho.xlsx,Tồn kho vật tư,merged_rows;totals,11,20261213,test,6,sheets=Nhập xuất tồn
+14_bang_luong.xlsx,Chấm công và lương,merged_rows;multi_header,29,20261214,dev,5,header_levels=2; sheets=Sheet1
+15_khao_sat.xlsx,Kết quả khảo sát,merged_rows;form;totals,17,20261215,test,5,sheets=Sheet1
+16_ngan_sach.xlsx,Ngân sách theo khoa/phòng,merged_rows;noise,18,20261216,test,5,sheets=Kinh phí
+17_bang_diem.xlsx,Bảng điểm sinh viên,merged_rows;vn_formats,29,20261217,test,6,sheets=Sheet1
+18_doanh_thu.xlsx,Doanh thu chi nhánh theo tháng,merged_rows;offset;multi_header;totals,28,20261218,test,4,header_levels=3; sheets=Doanh thu
+19_bang_diem.xlsx,Bảng điểm sinh viên,multi_header,26,20261219,test,6,header_levels=3; sheets=Sheet1
+20_khao_sat.xlsx,Kết quả khảo sát,multi_header;totals,20,20261220,test,6,header_levels=2; sheets=Khảo sát
+21_doanh_thu.xlsx,Doanh thu chi nhánh theo tháng,multi_header;vn_formats,28,20261221,dev,5,header_levels=3; money_suffix; sheets=Doanh thu
+22_ton_kho.xlsx,Tồn kho vật tư,multi_header;noise,11,20261222,test,4,header_levels=2; sheets=Nhập xuất tồn
+23_bang_luong.xlsx,Chấm công và lương,multi_header;large,1677,20261223,dev,5,header_levels=2; sheets=Sheet1
+24_ngan_sach.xlsx,Ngân sách theo khoa/phòng,multi_table,11,20261224,dev,6,tables=3/vertical; sheets=Kinh phí
+25_bang_diem.xlsx,Bảng điểm sinh viên,multi_table,24,20261225,test,5,tables=3/horizontal; sheets=Bảng điểm
+26_bang_luong.xlsx,Chấm công và lương,multi_table;totals,15,20261226,test,6,tables=2/vertical; sheets=Bảng lương
+27_doanh_thu.xlsx,Doanh thu chi nhánh theo tháng,multi_table;form,20,20261227,test,4,tables=3/vertical; sheets=Doanh thu
+28_ton_kho.xlsx,Tồn kho vật tư,multi_table;noise,30,20261228,test,5,tables=3/horizontal; sheets=Sheet1
+29_ngan_sach.xlsx,Ngân sách theo khoa/phòng,multi_table;multi_header,11,20261229,dev,6,header_levels=3; tables=2/vertical; sheets=Sheet1
+30_khao_sat.xlsx,Kết quả khảo sát,multi_table;vn_formats,24,20261230,test,5,tables=3/horizontal; money_suffix; sheets=Khảo sát
+31_bang_diem.xlsx,Bảng điểm sinh viên,form,22,20261231,dev,5,sheets=Sheet1
+32_bang_luong.xlsx,Chấm công và lương,form;vn_formats,27,20261232,test,4,money_suffix; sheets=Bảng lương
+33_doanh_thu.xlsx,Doanh thu chi nhánh theo tháng,form;noise,22,20261233,test,5,sheets=Doanh thu
+34_ton_kho.xlsx,Tồn kho vật tư,form;multi_header,22,20261234,test,6,header_levels=3; sheets=Sheet1
+35_khao_sat.xlsx,Kết quả khảo sát,totals,24,20261235,test,6,sheets=Khảo sát
+36_ngan_sach.xlsx,Ngân sách theo khoa/phòng,totals;vn_formats,15,20261236,test,5,money_suffix; sheets=Sheet1
+37_doanh_thu.xlsx,Doanh thu chi nhánh theo tháng,totals;noise,17,20261237,test,4,sheets=Doanh thu
+38_bang_luong.xlsx,Chấm công và lương,totals;large,1583,20261238,dev,5,sheets=Sheet1
+39_ton_kho.xlsx,Tồn kho vật tư,vn_formats,20,20261239,dev,4,money_suffix; sheets=Sheet1
+40_ngan_sach.xlsx,Ngân sách theo khoa/phòng,vn_formats;noise,11,20261240,test,6,sheets=Kinh phí
+41_bang_diem.xlsx,Bảng điểm sinh viên,vn_formats;large,631,20261241,test,4,money_suffix; sheets=Bảng điểm
+42_khao_sat.xlsx,Kết quả khảo sát,multi_sheet,23,20261242,dev,6,sheets=Khảo sát|Cán bộ phụ trách|DanhMuc
+43_bang_diem.xlsx,Bảng điểm sinh viên,multi_sheet;large,1456,20261243,test,5,sheets=Bảng điểm|Thông tin lớp|DanhMuc
+44_ngan_sach.xlsx,Ngân sách theo khoa/phòng,multi_sheet;totals,18,20261244,dev,5,sheets=Kinh phí|Lãnh đạo phụ trách|DanhMuc
+45_doanh_thu.xlsx,Doanh thu chi nhánh theo tháng,multi_sheet;merged_rows,24,20261245,test,5,sheets=Doanh thu|Chỉ tiêu khu vực|DanhMuc
+46_ton_kho.xlsx,Tồn kho vật tư,multi_sheet;multi_header,25,20261246,test,5,header_levels=2; sheets=Nhập xuất tồn|Kho|DanhMuc
+47_khao_sat.xlsx,Kết quả khảo sát,multi_sheet;form,18,20261247,test,5,sheets=Khảo sát|Cán bộ phụ trách|DanhMuc
+48_bang_luong.xlsx,Chấm công và lương,multi_sheet;multi_table,16,20261248,test,6,tables=2/vertical; sheets=Bảng lương|Phòng ban|DanhMuc
+49_bang_diem.xlsx,Bảng điểm sinh viên,multi_sheet;vn_formats;noise,19,20261249,test,5,sheets=Bảng điểm|Thông tin lớp|DanhMuc
+50_bang_luong.xlsx,Chấm công và lương,noise,21,20261250,test,6,sheets=Bảng lương
+51_bang_diem.xlsx,Bảng điểm sinh viên,noise;large,1632,20261251,dev,5,sheets=Sheet1
+52_bang_luong.xlsx,Chấm công và lương,large,1447,20261252,test,6,sheets=Sheet1
+53_ngan_sach.csv,Ngân sách theo khoa/phòng,csv,18,20261253,dev,4,encoding=utf-8-sig
+54_khao_sat.csv,Kết quả khảo sát,csv;vn_formats,16,20261254,test,5,encoding=utf-8-sig
+55_doanh_thu.csv,Doanh thu chi nhánh theo tháng,csv;vn_formats,29,20261255,test,5,encoding=cp1258
+56_bang_luong.csv,Chấm công và lương,csv;large,1553,20261256,dev,4,encoding=utf-8-sig
+57_ton_kho.csv,Tồn kho vật tư,csv;noise,22,20261257,test,6,encoding=utf-8-sig
+58_ton_kho.csv,Tồn kho vật tư,csv;totals;vn_formats,28,20261258,test,6,encoding=cp1258
+59_ngan_sach.csv,Ngân sách theo khoa/phòng,csv;offset;form,18,20261259,test,6,encoding=utf-8-sig
+60_bang_diem.csv,Bảng điểm sinh viên,csv;vn_formats;noise;large,886,20261260,dev,5,encoding=cp1258; money_suffix
+61_doanh_thu.xlsx,Doanh thu chi nhánh theo tháng,side_note,15,20261261,dev,6,sheets=Sheet1
+62_khao_sat.xlsx,Kết quả khảo sát,side_note;offset,18,20261262,test,6,sheets=Khảo sát
+63_doanh_thu.xlsx,Doanh thu chi nhánh theo tháng,merged_data,28,20261263,test,5,sheets=Doanh thu
+64_ngan_sach.xlsx,Ngân sách theo khoa/phòng,merged_data;totals,18,20261264,dev,6,sheets=Kinh phí
+65_khao_sat.xls,Kết quả khảo sát,xls,17,20261265,test,5,sheets=Khảo sát
+66_ton_kho.xls,Tồn kho vật tư,xls;merged_rows;totals,28,20261266,dev,4,sheets=Sheet1
+67_bang_diem.xlsx,Bảng điểm sinh viên,hidden_conflict,25,20261267,test,5,hidden=Bảng điểm (bản cũ); sheets=Bảng điểm|Bảng điểm (bản cũ)
+68_ton_kho.xlsx,Tồn kho vật tư,hidden_conflict;totals,16,20261268,dev,6,hidden=Sheet1 (bản cũ); sheets=Sheet1|Sheet1 (bản cũ)

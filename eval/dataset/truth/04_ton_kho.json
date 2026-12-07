@@ -1,0 +1,445 @@
+{
+ "file": "04_ton_kho.xlsx",
+ "domain": "inventory",
+ "layout": [
+  "simple"
+ ],
+ "seed": 20261204,
+ "split": "test",
+ "spec": {
+  "header_levels": 1,
+  "orientation": "vertical",
+  "money_suffix": true,
+  "encoding": "utf-8-sig",
+  "formulas": true,
+  "total_formulas": true
+ },
+ "columns": [
+  {
+   "key": "ma",
+   "flat": "Mã VT",
+   "natural": "mã vật tư",
+   "kind": "code",
+   "role": "id",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "ten",
+   "flat": "Tên vật tư",
+   "natural": "tên vật tư",
+   "kind": "text",
+   "role": "key",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "nhom",
+   "flat": "Nhóm vật tư",
+   "natural": "nhóm vật tư",
+   "kind": "text",
+   "role": "group",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "dvt",
+   "flat": "ĐVT",
+   "natural": "đơn vị tính",
+   "kind": "text",
+   "role": "category",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "dg",
+   "flat": "Đơn giá (đồng)",
+   "natural": "đơn giá",
+   "kind": "money",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "td",
+   "flat": "Tồn đầu kỳ",
+   "natural": "số lượng tồn đầu kỳ",
+   "kind": "int",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "nh",
+   "flat": "Nhập trong kỳ",
+   "natural": "số lượng nhập trong kỳ",
+   "kind": "int",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "xu",
+   "flat": "Xuất trong kỳ",
+   "natural": "số lượng xuất trong kỳ",
+   "kind": "int",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "tc",
+   "flat": "Tồn cuối kỳ",
+   "natural": "số lượng tồn cuối kỳ",
+   "kind": "int",
+   "role": "value",
+   "formula": "{td}+{nh}-{xu}",
+   "decimals": 0
+  },
+  {
+   "key": "gt",
+   "flat": "Giá trị tồn cuối (đồng)",
+   "natural": "giá trị tồn cuối kỳ",
+   "kind": "money",
+   "role": "value",
+   "formula": "{tc}*{dg}",
+   "decimals": 0
+  }
+ ],
+ "key": "ten",
+ "group": "nhom",
+ "data": {
+  "0": {
+   "ma": "VT0001",
+   "ten": "Bút bi Bến Nghé đỏ",
+   "nhom": "Văn phòng phẩm",
+   "dvt": "hộp",
+   "dg": 66500,
+   "td": 231,
+   "nh": 122,
+   "xu": 324,
+   "tc": 29,
+   "gt": 1928500
+  },
+  "1": {
+   "ma": "VT0002",
+   "ten": "Bút bi Bến Nghé đen",
+   "nhom": "Văn phòng phẩm",
+   "dvt": "hộp",
+   "dg": 68500,
+   "td": 1,
+   "nh": 69,
+   "xu": 69,
+   "tc": 1,
+   "gt": 68500
+  },
+  "2": {
+   "ma": "VT0003",
+   "ten": "Sổ ghi chép Campus 100 trang",
+   "nhom": "Văn phòng phẩm",
+   "dvt": "quyển",
+   "dg": 51500,
+   "td": 293,
+   "nh": 4,
+   "xu": 279,
+   "tc": 18,
+   "gt": 927000
+  },
+  "3": {
+   "ma": "VT0004",
+   "ten": "Mực in HP 78A",
+   "nhom": "Văn phòng phẩm",
+   "dvt": "hộp",
+   "dg": 430000,
+   "td": 16,
+   "nh": 174,
+   "xu": 113,
+   "tc": 77,
+   "gt": 33110000
+  },
+  "4": {
+   "ma": "VT0005",
+   "ten": "Nước cất Merck 2 lần",
+   "nhom": "Hóa chất",
+   "dvt": "lít",
+   "dg": 8500,
+   "td": 154,
+   "nh": 7,
+   "xu": 47,
+   "tc": 114,
+   "gt": 969000
+  },
+  "5": {
+   "ma": "VT0006",
+   "ten": "Axit HCl Xilong 36%",
+   "nhom": "Hóa chất",
+   "dvt": "lít",
+   "dg": 42000,
+   "td": 238,
+   "nh": 176,
+   "xu": 51,
+   "tc": 363,
+   "gt": 15246000
+  },
+  "6": {
+   "ma": "VT0007",
+   "ten": "Axit HCl Merck 36%",
+   "nhom": "Hóa chất",
+   "dvt": "lít",
+   "dg": 67000,
+   "td": 46,
+   "nh": 70,
+   "xu": 110,
+   "tc": 6,
+   "gt": 402000
+  },
+  "7": {
+   "ma": "VT0008",
+   "ten": "Axit H2SO4 Xilong 98%",
+   "nhom": "Hóa chất",
+   "dvt": "lít",
+   "dg": 65000,
+   "td": 190,
+   "nh": 79,
+   "xu": 153,
+   "tc": 116,
+   "gt": 7540000
+  },
+  "8": {
+   "ma": "VT0009",
+   "ten": "Natri hydroxit Đức Giang dạng vảy",
+   "nhom": "Hóa chất",
+   "dvt": "kg",
+   "dg": 35500,
+   "td": 7,
+   "nh": 31,
+   "xu": 3,
+   "tc": 35,
+   "gt": 1242500
+  },
+  "9": {
+   "ma": "VT0010",
+   "ten": "Javen Gift 20 lít",
+   "nhom": "Hóa chất",
+   "dvt": "can",
+   "dg": 139000,
+   "td": 19,
+   "nh": 72,
+   "xu": 35,
+   "tc": 56,
+   "gt": 7784000
+  },
+  "10": {
+   "ma": "VT0011",
+   "ten": "Cờ lê Total 10",
+   "nhom": "Dụng cụ cơ khí",
+   "dvt": "cái",
+   "dg": 82500,
+   "td": 270,
+   "nh": 180,
+   "xu": 276,
+   "tc": 174,
+   "gt": 14355000
+  },
+  "11": {
+   "ma": "VT0012",
+   "ten": "Cờ lê Kingtony 12",
+   "nhom": "Dụng cụ cơ khí",
+   "dvt": "cái",
+   "dg": 90000,
+   "td": 187,
+   "nh": 170,
+   "xu": 98,
+   "tc": 259,
+   "gt": 23310000
+  },
+  "12": {
+   "ma": "VT0013",
+   "ten": "Cờ lê Kingtony 19",
+   "nhom": "Dụng cụ cơ khí",
+   "dvt": "cái",
+   "dg": 99500,
+   "td": 54,
+   "nh": 175,
+   "xu": 92,
+   "tc": 137,
+   "gt": 13631500
+  },
+  "13": {
+   "ma": "VT0014",
+   "ten": "Tua vít Bosch 8 món",
+   "nhom": "Dụng cụ cơ khí",
+   "dvt": "bộ",
+   "dg": 150000,
+   "td": 212,
+   "nh": 3,
+   "xu": 28,
+   "tc": 187,
+   "gt": 28050000
+  },
+  "14": {
+   "ma": "VT0015",
+   "ten": "Đá cắt Hải Dương 125mm",
+   "nhom": "Dụng cụ cơ khí",
+   "dvt": "viên",
+   "dg": 31500,
+   "td": 14,
+   "nh": 207,
+   "xu": 103,
+   "tc": 118,
+   "gt": 3717000
+  },
+  "15": {
+   "ma": "VT0016",
+   "ten": "Que hàn Việt Đức 2.5mm",
+   "nhom": "Dụng cụ cơ khí",
+   "dvt": "kg",
+   "dg": 54000,
+   "td": 242,
+   "nh": 26,
+   "xu": 171,
+   "tc": 97,
+   "gt": 5238000
+  }
+ },
+ "aux": {
+  "sheet": "Kho",
+  "columns": [
+   {
+    "key": "nhom",
+    "flat": "Nhóm vật tư",
+    "kind": "text",
+    "decimals": 0
+   },
+   {
+    "key": "tk",
+    "flat": "Thủ kho phụ trách",
+    "kind": "text",
+    "decimals": 0
+   },
+   {
+    "key": "kho",
+    "flat": "Vị trí kho",
+    "kind": "text",
+    "decimals": 0
+   },
+   {
+    "key": "hm",
+    "flat": "Hạn mức tồn kho (đồng)",
+    "kind": "money",
+    "decimals": 0
+   }
+  ],
+  "data": {
+   "0": {
+    "nhom": "Văn phòng phẩm",
+    "tk": "Nguyễn Thị Bình",
+    "kho": "Kho A1",
+    "hm": 40000000
+   },
+   "1": {
+    "nhom": "Hóa chất",
+    "tk": "Phạm Hữu Định",
+    "kho": "Kho B2",
+    "hm": 31000000
+   },
+   "2": {
+    "nhom": "Dụng cụ cơ khí",
+    "tk": "Nguyễn Hữu Mai",
+    "kho": "Kho C3",
+    "hm": 83000000
+   }
+  }
+ },
+ "placement": {
+  "blocks": [
+   {
+    "table": "main",
+    "sheet": "Nhập xuất tồn",
+    "cols": {
+     "ma": 1,
+     "ten": 2,
+     "nhom": 3,
+     "dvt": 4,
+     "dg": 5,
+     "td": 6,
+     "nh": 7,
+     "xu": 8,
+     "tc": 9,
+     "gt": 10
+    },
+    "rows": {
+     "0": 2,
+     "1": 3,
+     "2": 4,
+     "3": 5,
+     "4": 6,
+     "5": 7,
+     "6": 8,
+     "7": 9,
+     "8": 10,
+     "9": 11,
+     "10": 12,
+     "11": 13,
+     "12": 14,
+     "13": 15,
+     "14": 16,
+     "15": 17
+    },
+    "totals": [],
+    "header_rows": [
+     1,
+     1
+    ],
+    "ref": [
+     1,
+     1,
+     17,
+     10
+    ]
+   }
+  ],
+  "aux_block": null,
+  "sheets": [
+   "Nhập xuất tồn"
+  ],
+  "hidden_sheet": null
+ },
+ "evidence": {
+  "04_ton_kho-q1": {
+   "cols": [
+    "ten",
+    "td"
+   ],
+   "rows": {
+    "group": "Hóa chất"
+   }
+  },
+  "04_ton_kho-q2": {
+   "cols": [
+    "ten",
+    "tc"
+   ],
+   "rows": {
+    "group": "Hóa chất"
+   }
+  },
+  "04_ton_kho-q3": {
+   "cols": [
+    "ten",
+    "dg"
+   ],
+   "rows": [
+    6
+   ]
+  },
+  "04_ton_kho-q4": {
+   "cols": [
+    "xu"
+   ],
+   "rows": {
+    "group": "Hóa chất"
+   }
+  }
+ }
+}

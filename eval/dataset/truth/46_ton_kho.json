@@ -1,0 +1,607 @@
+{
+ "file": "46_ton_kho.xlsx",
+ "domain": "inventory",
+ "layout": [
+  "multi_sheet",
+  "multi_header"
+ ],
+ "seed": 20261246,
+ "split": "test",
+ "spec": {
+  "header_levels": 2,
+  "orientation": "vertical",
+  "money_suffix": false,
+  "encoding": "utf-8-sig",
+  "formulas": true,
+  "total_formulas": true
+ },
+ "columns": [
+  {
+   "key": "ma",
+   "flat": "Mã VT",
+   "natural": "mã vật tư",
+   "kind": "code",
+   "role": "id",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "ten",
+   "flat": "Tên vật tư",
+   "natural": "tên vật tư",
+   "kind": "text",
+   "role": "key",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "nhom",
+   "flat": "Nhóm vật tư",
+   "natural": "nhóm vật tư",
+   "kind": "text",
+   "role": "group",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "dvt",
+   "flat": "ĐVT",
+   "natural": "đơn vị tính",
+   "kind": "text",
+   "role": "category",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "dg",
+   "flat": "Đơn giá (đồng)",
+   "natural": "đơn giá",
+   "kind": "money",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "td",
+   "flat": "Tồn đầu kỳ",
+   "natural": "số lượng tồn đầu kỳ",
+   "kind": "int",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "nh",
+   "flat": "Nhập trong kỳ",
+   "natural": "số lượng nhập trong kỳ",
+   "kind": "int",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "xu",
+   "flat": "Xuất trong kỳ",
+   "natural": "số lượng xuất trong kỳ",
+   "kind": "int",
+   "role": "value",
+   "formula": null,
+   "decimals": 0
+  },
+  {
+   "key": "tc",
+   "flat": "Tồn cuối kỳ",
+   "natural": "số lượng tồn cuối kỳ",
+   "kind": "int",
+   "role": "value",
+   "formula": "{td}+{nh}-{xu}",
+   "decimals": 0
+  },
+  {
+   "key": "gt",
+   "flat": "Giá trị tồn cuối (đồng)",
+   "natural": "giá trị tồn cuối kỳ",
+   "kind": "money",
+   "role": "value",
+   "formula": "{tc}*{dg}",
+   "decimals": 0
+  }
+ ],
+ "key": "ten",
+ "group": "nhom",
+ "data": {
+  "0": {
+   "ma": "VT0001",
+   "ten": "Bút bi Thiên Long xanh",
+   "nhom": "Văn phòng phẩm",
+   "dvt": "hộp",
+   "dg": 83000,
+   "td": 234,
+   "nh": 146,
+   "xu": 139,
+   "tc": 241,
+   "gt": 20003000
+  },
+  "1": {
+   "ma": "VT0002",
+   "ten": "Bút bi Bến Nghé xanh",
+   "nhom": "Văn phòng phẩm",
+   "dvt": "hộp",
+   "dg": 90000,
+   "td": 81,
+   "nh": 101,
+   "xu": 54,
+   "tc": 128,
+   "gt": 11520000
+  },
+  "2": {
+   "ma": "VT0003",
+   "ten": "Sổ ghi chép Klong 300 trang",
+   "nhom": "Văn phòng phẩm",
+   "dvt": "quyển",
+   "dg": 47000,
+   "td": 103,
+   "nh": 200,
+   "xu": 53,
+   "tc": 250,
+   "gt": 11750000
+  },
+  "3": {
+   "ma": "VT0004",
+   "ten": "Kẹp giấy Deli nhỏ",
+   "nhom": "Văn phòng phẩm",
+   "dvt": "hộp",
+   "dg": 27000,
+   "td": 115,
+   "nh": 129,
+   "xu": 186,
+   "tc": 58,
+   "gt": 1566000
+  },
+  "4": {
+   "ma": "VT0005",
+   "ten": "Mực in HP 85A",
+   "nhom": "Văn phòng phẩm",
+   "dvt": "hộp",
+   "dg": 486000,
+   "td": 83,
+   "nh": 162,
+   "xu": 188,
+   "tc": 57,
+   "gt": 27702000
+  },
+  "5": {
+   "ma": "VT0006",
+   "ten": "File còng Kingjim 7cm",
+   "nhom": "Văn phòng phẩm",
+   "dvt": "cái",
+   "dg": 62500,
+   "td": 181,
+   "nh": 24,
+   "xu": 172,
+   "tc": 33,
+   "gt": 2062500
+  },
+  "6": {
+   "ma": "VT0007",
+   "ten": "Xi măng Vicem Hoàng Thạch PCB40",
+   "nhom": "Vật tư xây dựng",
+   "dvt": "bao",
+   "dg": 82500,
+   "td": 33,
+   "nh": 224,
+   "xu": 168,
+   "tc": 89,
+   "gt": 7342500
+  },
+  "7": {
+   "ma": "VT0008",
+   "ten": "Thép cuộn Pomina phi 6",
+   "nhom": "Vật tư xây dựng",
+   "dvt": "kg",
+   "dg": 16000,
+   "td": 256,
+   "nh": 212,
+   "xu": 213,
+   "tc": 255,
+   "gt": 4080000
+  },
+  "8": {
+   "ma": "VT0009",
+   "ten": "Thép cuộn Việt Nhật phi 10",
+   "nhom": "Vật tư xây dựng",
+   "dvt": "kg",
+   "dg": 19500,
+   "td": 208,
+   "nh": 135,
+   "xu": 283,
+   "tc": 60,
+   "gt": 1170000
+  },
+  "9": {
+   "ma": "VT0010",
+   "ten": "Thép thanh Hòa Phát D14",
+   "nhom": "Vật tư xây dựng",
+   "dvt": "cây",
+   "dg": 326500,
+   "td": 230,
+   "nh": 173,
+   "xu": 34,
+   "tc": 369,
+   "gt": 120478500
+  },
+  "10": {
+   "ma": "VT0011",
+   "ten": "Gạch ốp Prime 60x60",
+   "nhom": "Vật tư xây dựng",
+   "dvt": "m2",
+   "dg": 315500,
+   "td": 290,
+   "nh": 158,
+   "xu": 370,
+   "tc": 78,
+   "gt": 24609000
+  },
+  "11": {
+   "ma": "VT0012",
+   "ten": "Sơn nước Dulux 5 lít",
+   "nhom": "Vật tư xây dựng",
+   "dvt": "thùng",
+   "dg": 1687000,
+   "td": 126,
+   "nh": 52,
+   "xu": 87,
+   "tc": 91,
+   "gt": 153517000
+  },
+  "12": {
+   "ma": "VT0013",
+   "ten": "Sơn nước Jotun 5 lít",
+   "nhom": "Vật tư xây dựng",
+   "dvt": "thùng",
+   "dg": 1186500,
+   "td": 159,
+   "nh": 26,
+   "xu": 83,
+   "tc": 102,
+   "gt": 121023000
+  },
+  "13": {
+   "ma": "VT0014",
+   "ten": "Ống nhựa Bình Minh phi 21",
+   "nhom": "Vật tư xây dựng",
+   "dvt": "mét",
+   "dg": 52000,
+   "td": 185,
+   "nh": 217,
+   "xu": 359,
+   "tc": 43,
+   "gt": 2236000
+  },
+  "14": {
+   "ma": "VT0015",
+   "ten": "Ống nhựa Dekko phi 21",
+   "nhom": "Vật tư xây dựng",
+   "dvt": "mét",
+   "dg": 8000,
+   "td": 30,
+   "nh": 249,
+   "xu": 63,
+   "tc": 216,
+   "gt": 1728000
+  },
+  "15": {
+   "ma": "VT0016",
+   "ten": "Ống nhựa Bình Minh phi 34",
+   "nhom": "Vật tư xây dựng",
+   "dvt": "mét",
+   "dg": 19000,
+   "td": 291,
+   "nh": 114,
+   "xu": 234,
+   "tc": 171,
+   "gt": 3249000
+  },
+  "16": {
+   "ma": "VT0017",
+   "ten": "Ống nhựa Tiền Phong phi 90",
+   "nhom": "Vật tư xây dựng",
+   "dvt": "mét",
+   "dg": 72000,
+   "td": 80,
+   "nh": 50,
+   "xu": 89,
+   "tc": 41,
+   "gt": 2952000
+  },
+  "17": {
+   "ma": "VT0018",
+   "ten": "Ống nhựa Dekko phi 90",
+   "nhom": "Vật tư xây dựng",
+   "dvt": "mét",
+   "dg": 60500,
+   "td": 47,
+   "nh": 207,
+   "xu": 31,
+   "tc": 223,
+   "gt": 13491500
+  },
+  "18": {
+   "ma": "VT0019",
+   "ten": "Mũi khoan Makita 4mm",
+   "nhom": "Dụng cụ cơ khí",
+   "dvt": "bộ",
+   "dg": 149500,
+   "td": 30,
+   "nh": 6,
+   "xu": 18,
+   "tc": 18,
+   "gt": 2691000
+  },
+  "19": {
+   "ma": "VT0020",
+   "ten": "Mũi khoan Stanley 8mm",
+   "nhom": "Dụng cụ cơ khí",
+   "dvt": "bộ",
+   "dg": 133000,
+   "td": 290,
+   "nh": 72,
+   "xu": 50,
+   "tc": 312,
+   "gt": 41496000
+  },
+  "20": {
+   "ma": "VT0021",
+   "ten": "Mũi khoan Bosch 12mm",
+   "nhom": "Dụng cụ cơ khí",
+   "dvt": "bộ",
+   "dg": 31000,
+   "td": 235,
+   "nh": 38,
+   "xu": 150,
+   "tc": 123,
+   "gt": 3813000
+  },
+  "21": {
+   "ma": "VT0022",
+   "ten": "Mũi khoan Stanley 12mm",
+   "nhom": "Dụng cụ cơ khí",
+   "dvt": "bộ",
+   "dg": 53000,
+   "td": 15,
+   "nh": 97,
+   "xu": 89,
+   "tc": 23,
+   "gt": 1219000
+  },
+  "22": {
+   "ma": "VT0023",
+   "ten": "Cờ lê Kingtony 22",
+   "nhom": "Dụng cụ cơ khí",
+   "dvt": "cái",
+   "dg": 43000,
+   "td": 200,
+   "nh": 35,
+   "xu": 26,
+   "tc": 209,
+   "gt": 8987000
+  },
+  "23": {
+   "ma": "VT0024",
+   "ten": "Cờ lê Total 22",
+   "nhom": "Dụng cụ cơ khí",
+   "dvt": "cái",
+   "dg": 63500,
+   "td": 59,
+   "nh": 33,
+   "xu": 80,
+   "tc": 12,
+   "gt": 762000
+  },
+  "24": {
+   "ma": "VT0025",
+   "ten": "Bulong Vinafix M16",
+   "nhom": "Dụng cụ cơ khí",
+   "dvt": "kg",
+   "dg": 44000,
+   "td": 174,
+   "nh": 198,
+   "xu": 226,
+   "tc": 146,
+   "gt": 6424000
+  }
+ },
+ "aux": {
+  "sheet": "Kho",
+  "columns": [
+   {
+    "key": "nhom",
+    "flat": "Nhóm vật tư",
+    "kind": "text",
+    "decimals": 0
+   },
+   {
+    "key": "tk",
+    "flat": "Thủ kho phụ trách",
+    "kind": "text",
+    "decimals": 0
+   },
+   {
+    "key": "kho",
+    "flat": "Vị trí kho",
+    "kind": "text",
+    "decimals": 0
+   },
+   {
+    "key": "hm",
+    "flat": "Hạn mức tồn kho (đồng)",
+    "kind": "money",
+    "decimals": 0
+   }
+  ],
+  "data": {
+   "0": {
+    "nhom": "Văn phòng phẩm",
+    "tk": "Bùi Bảo Bình",
+    "kho": "Kho A1",
+    "hm": 75000000
+   },
+   "1": {
+    "nhom": "Vật tư xây dựng",
+    "tk": "Phạm Thị Thảo",
+    "kho": "Kho B2",
+    "hm": 416000000
+   },
+   "2": {
+    "nhom": "Dụng cụ cơ khí",
+    "tk": "Hoàng Công Vân",
+    "kho": "Kho C3",
+    "hm": 77000000
+   }
+  }
+ },
+ "placement": {
+  "blocks": [
+   {
+    "table": "main",
+    "sheet": "Nhập xuất tồn",
+    "cols": {
+     "ma": 1,
+     "ten": 2,
+     "nhom": 3,
+     "dvt": 4,
+     "dg": 5,
+     "td": 6,
+     "nh": 7,
+     "xu": 8,
+     "tc": 9,
+     "gt": 10
+    },
+    "rows": {
+     "0": 3,
+     "1": 4,
+     "2": 5,
+     "3": 6,
+     "4": 7,
+     "5": 8,
+     "6": 9,
+     "7": 10,
+     "8": 11,
+     "9": 12,
+     "10": 13,
+     "11": 14,
+     "12": 15,
+     "13": 16,
+     "14": 17,
+     "15": 18,
+     "16": 19,
+     "17": 20,
+     "18": 21,
+     "19": 22,
+     "20": 23,
+     "21": 24,
+     "22": 25,
+     "23": 26,
+     "24": 27
+    },
+    "totals": [],
+    "header_rows": [
+     1,
+     2
+    ],
+    "ref": [
+     1,
+     1,
+     27,
+     10
+    ]
+   }
+  ],
+  "aux_block": {
+   "table": "aux",
+   "sheet": "Kho",
+   "cols": {
+    "nhom": 1,
+    "tk": 2,
+    "kho": 3,
+    "hm": 4
+   },
+   "rows": {
+    "0": 2,
+    "1": 3,
+    "2": 4
+   },
+   "totals": [],
+   "header_rows": [
+    1,
+    1
+   ],
+   "ref": [
+    1,
+    1,
+    4,
+    4
+   ]
+  },
+  "sheets": [
+   "Nhập xuất tồn",
+   "Kho",
+   "DanhMuc"
+  ],
+  "hidden_sheet": null
+ },
+ "evidence": {
+  "46_ton_kho-q1": {
+   "cols": [
+    "nh"
+   ],
+   "rows": {
+    "group": "Dụng cụ cơ khí"
+   },
+   "aux_groups": [
+    "Dụng cụ cơ khí"
+   ]
+  },
+  "46_ton_kho-q2": {
+   "cols": [
+    "gt"
+   ],
+   "rows": {
+    "group": "Văn phòng phẩm"
+   },
+   "aux_groups": [
+    "Văn phòng phẩm"
+   ]
+  },
+  "46_ton_kho-q3": {
+   "cols": [
+    "ten",
+    "nhom"
+   ],
+   "rows": {
+    "group": "Vật tư xây dựng"
+   },
+   "aux_groups": [
+    "Vật tư xây dựng"
+   ]
+  },
+  "46_ton_kho-q4": {
+   "cols": [
+    "ten",
+    "gt"
+   ],
+   "rows": {
+    "group": "Văn phòng phẩm"
+   }
+  },
+  "46_ton_kho-q5": {
+   "cols": [
+    "ten",
+    "td"
+   ],
+   "rows": [
+    15
+   ]
+  }
+ }
+}

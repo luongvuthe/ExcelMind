@@ -1,6 +1,6 @@
 # Tiến độ ExcelMind
 
-Cập nhật lần cuối: 2026-12-01
+Cập nhật lần cuối: 2026-12-07
 
 ## Các phân đoạn
 - [x] P0 Khởi tạo dự án
@@ -10,17 +10,108 @@ Cập nhật lần cuối: 2026-12-01
 - [x] P4 Làm sạch và chuẩn hóa
 - [x] P5 Xuất Markdown và CLI
 - [x] P6 Hỏi đáp AI qua dòng lệnh
-- [ ] P7a Bộ dữ liệu đánh giá
-- [ ] P7b Chạy đánh giá và phân tích kết quả
-- [ ] P8 Máy chủ JSON-RPC
-- [ ] P9 Khung VS Code Extension
+- [x] P7a Bộ dữ liệu đánh giá
+- [x] P7b Chạy đánh giá và phân tích kết quả
+- [x] P7c Sửa sau đánh giá (nối mảnh bảng, dòng tổng nhóm, công cụ truy vấn) + đo lượt 2
+- [x] P7d Phương pháp chính ExcelMind + truy vấn (ngữ cảnh gọn) + đối chứng CSV thô + truy vấn
+- [x] P8 Máy chủ JSON-RPC
+- [x] P9 Khung VS Code Extension
 - [ ] P10 Theo dõi file và cập nhật từng phần
 - [ ] P11a Webview xem trước
 - [ ] P11b Khung chat
 - [ ] P12 Hoàn thiện và đóng gói
 
 ## Đang làm
-(chưa có)
+- (trống) — P9 xong 2026-12-07. Phân đoạn tiếp theo theo kế hoạch: P10 (theo dõi file và cập nhật từng phần).
+
+## Kết quả đánh giá P7d (PHƯƠNG PHÁP CHÍNH: ExcelMind + truy vấn; split test)
+Cùng model gemini/gemini-3.5-flash-lite, temperature 0, cùng system prompt, 240 câu test synthetic.
+File: `eval/results/2026-12-07_gemini-3.5-flash-lite.csv` (6 chế độ × 352 câu dev+test),
+`eval/analysis.ipynb`. "ExcelMind + truy vấn" = `ours_tools_lite` (ngữ cảnh gọn + query_table, đúng
+như `ask(tools=True)`); "CSV thô + truy vấn" = đối chứng `raw_csv_tools` (cùng công cụ, cùng vòng
+lặp, nhưng bảng pandas đọc thô, không qua P2–P4).
+
+| Chế độ | Test đúng | Dev đúng | Token vào TB | TB file large |
+|---|---|---|---|---|
+| CSV thô | 88,8% | 82,1% | 7.484 | 92.883 |
+| MarkItDown | 89,6% | 82,1% | 7.778 | 92.957 |
+| ExcelMind (không công cụ) | 89,2% | 88,4% | 2.772 | 9.634 |
+| ExcelMind + truy vấn, ngữ cảnh đủ | 100% | 100% | 8.512 | 28.979 |
+| **ExcelMind + truy vấn (chính)** | **99,2% (238/240)** | **100%** | **5.879** | **5.237** |
+| CSV thô + truy vấn (đối chứng) | 86,2% | 84,8% | 28.763 | 273.990 |
+
+McNemar (hai phía, test): chính vs CSV thô 27/2 câu chỉ một bên đúng, vs MarkItDown 25/2, vs đối
+chứng 32/1 — đều p<0,001; bỏ noise+large vẫn p≤0,001. ExcelMind không công cụ vs baseline p=1,0.
+
+Đọc kết quả:
+- Phần xử lý cấu trúc (P2–P4) là điều kiện để công cụ truy vấn có ích: cùng công cụ mà chạy trên
+  dữ liệu thô chỉ 86,2% (thấp hơn cả không công cụ), sai nhiều ở form 50%, multi_header 75%,
+  offset 77,8%, cross_sheet 77,8%; còn tốn token gấp ~5 lần (file large ~274.000/câu vì gửi lại CSV
+  ở mỗi lượt gọi).
+- Phương pháp chính đúng 99,2% với token vào TB bằng ~0,8 baseline, file large ~1/18 baseline; 100%
+  ở mọi loại câu trừ compare 97,8% và filter 97,7%.
+- 2 câu sai đều là file nhiều bảng/sheet mà câu hỏi cần xét MỌI bảng (26_bang_luong-q2,
+  30_khao_sat-q5): query_table truy vấn 1 bảng/lần, AI gộp sót một bảng. Ngữ cảnh đủ thì AI thấy
+  hết nên đúng.
+- Hạn chế: (1) câu hỏi synthetic, chưa có câu real; (2) test đã dùng ở lượt 1–2, hướng sửa P7c/P7d
+  có biết lỗi test lượt trước (chỉ chỉnh trên dev); (3) Gemini temp 0 không tất định (±2–4
+  câu/chế độ); (4) đối chứng được gọi lại 24 câu rỗng trước khi sửa quy tắc cache (~6 câu chuyển
+  đúng) — thiên vị CÓ LỢI cho đối chứng; (5) độ trễ đo trên bản free (15 lượt/phút) không đại diện;
+  (6) file nhỏ: chế độ công cụ tốn hơn baseline (trung vị 4.738 so với 1.824) vì ≥2 lượt gọi và
+  ~1.500–2.000 token cố định/lượt (prompt + mô tả công cụ).
+
+## Kết quả đánh giá LƯỢT 2 (P7c, sau sửa; split test, lượt đo thứ 2)
+Cùng model/prompt/240 câu như lượt 1. File: `eval/results/2026-12-04_gemini-3.5-flash-lite.csv`
+(dev + test, 1.408 dòng), `eval/analysis.ipynb`. Chế độ mới `ours_tools` = ExcelMind + công cụ
+query_table (AI gọi truy vấn, Python tính trên dữ liệu đã làm sạch).
+
+| Nhóm (số câu) | CSV thô | MarkItDown | ExcelMind | ExcelMind + truy vấn |
+|---|---|---|---|---|
+| Toàn bộ (240) | 88,8% | 89,6% | 89,2% (lượt 1: 84,2%) | **100%** |
+| Bỏ noise + large (174) | 89,7% | 90,2% | 91,4% | 100% |
+| noise (51) | 90,2% | 92,2% | 94,1% (lượt 1: 70,6%) | 100% |
+| large (15) | 73,3% | 73,3% | 46,7% | 100% |
+| Token vào TB (toàn bộ) | 7.484 | 7.778 | 2.772 | 8.580 |
+| Token vào TB (large) | 92.883 | 92.957 | 9.634 | 28.979 |
+
+Theo loại câu, ours_tools 100% ở cả 6 loại; ours: aggregate 86,0%, filter 76,7%, count 86,4% (baseline
+79–86%). McNemar (hai phía): ours_tools hơn cả hai baseline p<0,001 (27 và 25 câu chỉ nó đúng, 0 câu
+ngược lại); ours (không công cụ) vs baseline p=1,0 (ngang). Dev (đã dùng để chỉnh): 82,1 / 82,1 /
+88,4 / 100%.
+
+Đọc kết quả trung thực:
+- Sửa P2 (nối mảnh bảng) xóa được điểm yếu noise: 70,6% → 94,1%.
+- ExcelMind không công cụ vẫn NGANG baseline (không thắng có ý nghĩa) và vẫn kém ở file large (ngân
+  sách 30.000 token → 15 câu bị rút gọn ngữ cảnh), bù lại dùng ~1/3 token toàn bộ, ~1/10 ở file lớn.
+- Công cụ truy vấn là thay đổi quyết định: mọi lỗi tính/lọc/đếm của model biến mất. Token vào TB
+  ngang baseline trên toàn bộ (nhiều lượt gọi), nhưng ~1/3 baseline ở file lớn. Độ trễ TB 30 giây/câu
+  (gồm cả chờ giới hạn tốc độ 15 lượt/phút của bản free, nhiều lượt gọi/câu) — số tuyệt đối không đại
+  diện cho dùng thật.
+- Hạn chế: (1) lượt 2 KHÔNG phải test "sạch": các sửa đổi được thúc đẩy bởi phân tích lỗi test lượt 1
+  (chỉ chỉnh tham số trên dev, nhưng hướng sửa biết từ test); (2) câu hỏi synthetic sinh bằng code đúng
+  các phép mà công cụ hỗ trợ (đếm/tổng/TB/lọc/top-k) → 100% có thể cao hơn thực tế; cần câu real;
+  (3) Gemini temperature 0 không tất định (±2–4 câu/chế độ giữa các lần chạy, xem
+  `results/_repeat_dev_2026-12-03_*.csv`) → chênh lệch dưới ~2 điểm % giữa raw/md/ours là nhiễu.
+
+## Kết quả đánh giá LƯỢT 1 (P7b, kết quả chính trên split test)
+Model gemini/gemini-3.5-flash-lite, temperature 0, cùng prompt; 240 câu synthetic (46 file), chưa có
+câu real. File: `eval/results/2026-12-02_gemini-3.5-flash-lite.csv`, `eval/analysis.ipynb`.
+
+| Nhóm (số câu) | CSV thô | MarkItDown | ExcelMind | Token vào TB (raw / md / ours) |
+|---|---|---|---|---|
+| Toàn bộ (240) | 88,8% | 89,6% | 84,2% | 7.484 / 7.778 / 2.893 |
+| Bỏ noise + large (174) | 89,7% | 90,2% | 91,4% | 1.841 / 2.110 / 2.354 |
+| noise (51) | 90,2% | 92,2% | 70,6% | |
+| large (15) | 73,3% | 73,3% | 46,7% | 92.883 / 92.957 / 9.634 |
+
+McNemar (chính xác, hai phía): toàn bộ — ours kém markitdown p=0,047, kém raw_csv p=0,09; bỏ
+noise+large — chênh lệch KHÔNG có ý nghĩa (p 0,63 / 0,80); noise — ours kém rõ (p<0,01).
+Kết luận trung thực: với model này, trên file "sạch" ExcelMind NGANG baseline (không thắng có ý
+nghĩa), dùng token tương đương; với file lớn dùng ít token hơn ~10 lần nhưng đúng ít hơn; thua rõ ở
+file noise do lỗi tách vùng P2. Theo loại câu (test): lookup 100%, count 86,4% ngang baseline; filter
+65,1% (baseline 81,4%) và aggregate 72,1% (~80%) thấp hơn. Dev (đã dùng để chỉnh): ours 83,0%, baseline 82,1%.
+38 câu ours sai trên test: 15 noise (P2), 8 large (ngân sách/chọn dòng), còn lại lỗi tính/lọc của
+model (đa số baseline cũng sai hoặc chỉ một baseline đúng).
 
 ## Quyết định kỹ thuật
 | Ngày | Phân đoạn | Quyết định | Lý do |
@@ -78,6 +169,52 @@ Cập nhật lần cuối: 2026-12-01
 | 2026-12-01 | P6 | `ask(document, question, model, stream=False, token_budget, max_rows, count_tokens)`: không stream trả `Answer(text, model, input_tokens, output_tokens, elapsed, context)`; stream trả `AnswerStream` (lặp nhận chuỗi, xong có `.answer`), gửi `stream_options={"include_usage": True}`; thiếu usage thì tự đếm bằng `token_counter`. temperature 0. Lỗi LiteLLM đổi thành `AIError` tiếng Việt theo tên lớp (xét cả lớp cha), không đưa nội dung lỗi gốc (có thể chứa key) ra người dùng. | Generator thuần không trả được số token sau khi xong; một lớp bọc đơn giản dùng được cho cả CLI và JSON-RPC (P8). |
 | 2026-12-01 | P6 | System prompt (`ai/prompts.py`): chỉ dùng dữ liệu cung cấp; nguồn dạng (Sheet X, dòng Y) theo cột "Dòng"; không cộng dòng "(tổng)"; nói rõ khi dữ liệu rút gọn (…, "đã rút gọn", "không được gửi", "chỉ gửi các dòng") hoặc không đủ (kể cả ô công thức chưa có kết quả); ghi phép tính; số tiền in phân cách hàng nghìn bằng dấu chấm. Dữ liệu bọc trong thẻ `<du_lieu>`. | Đúng 4 yêu cầu của phân đoạn, thêm quy tắc giúp chấm điểm P7. |
 | 2026-12-01 | P6 | CLI `excel2md ask <file> "<câu hỏi>" [--model/-m] [--no-stream] [--max-rows]`: câu trả lời ra stdout, dòng thống kê (model, token vào/ra, thời gian, tình trạng rút gọn) ra stderr. Test thay `litellm` bằng module giả trong `sys.modules` (không gọi mạng, không import litellm thật). | Dễ dùng trong script (`> kq.txt` chỉ lấy câu trả lời); test nhanh, không tốn tiền. |
+| 2026-12-01 | P7a | Bộ dữ liệu sinh bằng script riêng trong `eval/generator/`, KHÔNG đọc/import `core/src`. Mỗi file: (a) `domains.py` tạo DataFrame phẳng (ground truth), cột tính toán tính bằng ĐÚNG biểu thức sẽ ghi vào Excel (`eval_formula`, có `ROUND` + làm tròn nửa lên giống Excel); (b) `layouts.py` trình bày theo đặc điểm bố cục và trả về vị trí từng ô. Đáp án do `questions.py` tính bằng pandas từ dữ liệu gốc (không có dòng cộng/tổng). | Kết quả đánh giá khách quan; công thức trong file và đáp án không thể lệch nhau. |
+| 2026-12-01 | P7a | Máy có Microsoft Excel 16.0: `excel_recalc.py` (pywin32, `DispatchEx`) mở 42 file xlsx có công thức, `CalculateFull` rồi lưu → mọi ô công thức có giá trị cache. Không có Excel (hoặc `--no-excel`): dòng cộng/tổng ghi số, cột tính toán vẫn là công thức và file gắn nhãn `formula_no_cache` (đã chạy thử nhánh này: verify qua). | Đúng yêu cầu; dataset phản ánh file người dùng thật (đã lưu bằng Excel). |
+| 2026-12-01 | P7a | Kế hoạch 60 file cố định trong `build.py` (`PLAN`): mỗi đặc điểm xuất hiện 8–14 lần (simple 5, chỉ file không có đặc điểm khác). Lĩnh vực gán tự động, cân bằng (9–11 file/lĩnh vực), có ràng buộc: `totals` không dùng bảng điểm (điểm không cộng được), `large` chỉ dùng bảng điểm/bảng lương (đủ họ tên không trùng cho 500–2000 dòng). CSV: 5 file UTF-8 BOM (`,`), 3 file cp1258 (`;`, dấu thanh dạng tổ hợp, luôn kèm vn_formats). | Phân bố đều đặc điểm bố cục; khóa tra cứu (họ tên, tên vật tư…) luôn duy nhất để câu lookup/compare có một đáp án. |
+| 2026-12-01 | P7a | Câu hỏi: 6 loại, mỗi loại 3–4 mẫu diễn đạt; tên cột gọi tự nhiên ("điểm cuối kỳ học kỳ 2", "lương thực lĩnh"); số trong câu viết kiểu VN ("1.500.000 đồng", "23,5"); cột triệu đồng thêm "(đơn vị: triệu đồng)". Ngưỡng so sánh là số "tròn" nằm HẲN giữa hai giá trị liền kề nên "lớn hơn"/"từ … trở lên" cùng đáp án. Câu max/min, top-k chỉ sinh khi không hòa. Phân bố loại được cân toàn cục; cross_sheet chỉ ở file multi_sheet (1–2 câu/file). | Đáp án duy nhất, không mơ hồ; chấm tự động được. |
+| 2026-12-01 | P7a | Định dạng đáp án: number/percent (percent theo đơn vị %, ví dụ 85.3) kèm tolerance tuyệt đối (0 cho đếm/tổng số nguyên; 0.01 cho trung bình/số thập phân; 1 cho trung bình ≥ 1000); text; list (không xét thứ tự, ≤ 5 mục); date ISO. Câu cross_sheet có `sheet` là danh sách 2 sheet, CSV có `sheet: null`. | Bộ chấm P7b so số theo sai số, so chữ/danh sách sau chuẩn hóa. |
+| 2026-12-01 | P7a | Split theo FILE, phân tầng theo đặc điểm đầu tiên của file, chia theo từng đợt (`SPLIT_BATCHES`): đợt 1 (60 file) tỉ lệ 0,3 → 18 dev/42 test; đợt bổ sung (8 file) tỉ lệ 0,5 → mỗi cặp đặc điểm mới có đúng 1 file dev. Tổng: dev 22 file/112 câu, test 46 file/240 câu (dev 32%). | Dev đủ mọi nhóm bố cục để chỉnh thuật toán; test không bị lộ; thêm file không làm đổi split cũ. |
+| 2026-12-02 | P7b | Model đánh giá `gemini/gemini-3.5-flash-lite`. gemini-2.5-flash không còn mở cho key mới (404); mọi bản Flash 3.x (3.5–3.8) trả 503 "high demand" liên tục khi chạy; Flash-Lite trả lời ổn định (~1–3 s). Model mặc định của run_eval.py là gemini-3.8-flash (dùng `--model` để chọn). | Chạy được ngay, hạn mức miễn phí cao hơn; cache và tên file kết quả theo model nên chạy lại bằng Flash sau không mất gì. |
+| 2026-12-02 | P7b | Ba chế độ dùng CHUNG một system prompt trung lập (`run_eval.SYSTEM_PROMPT`), KHÔNG dùng prompt P6 (vốn mô tả định dạng riêng của ours: cột Dòng, phần Cấu trúc). Prompt yêu cầu dòng cuối `ĐÁP ÁN: <giá trị>` (số không phân cách, dấu chấm thập phân, % cho tỉ lệ, ngày ISO, danh sách ngăn bằng `;`). ours gọi `pipeline.convert` + `ai.build_context` (ngân sách 30000) thay vì `ask()`. | Đúng yêu cầu "cùng prompt, chỉ khác dữ liệu"; `ask()` đổi lỗi 429 thành AIError nên không tự thử lại được. |
+| 2026-12-02 | P7b | `temperature=0` gửi kèm `allowed_openai_params=["temperature"]`: LiteLLM 1.111 chặn tham số này với Gemini 3.x (UnsupportedParamsError) dù API vẫn nhận (chỉ cảnh báo deprecated). | Giữ đúng yêu cầu nhiệt độ 0. |
+| 2026-12-02 | P7b | Chấm: number/percent theo tolerance; chuỗi số parse cả kiểu VN và Anh, số mơ hồ "1.500"/"1,500" thử cả 2 cách hiểu (đúng nếu một cách khớp); percent không có dấu % thì nhận thêm x×100 (0.853 = 85.3%); date nhận ISO và dd/mm/yyyy; text/list bỏ dấu + chữ thường + bỏ dấu câu, list so như tập hợp; không khớp thì LLM chấm (cùng model, JSON `correct`/`reason`, có cache). "KHÔNG ĐỦ DỮ LIỆU" chấm sai bằng luật. | Dev: 393 lượt gọi cho 336 câu trả lời → chỉ ~57 lượt cần LLM chấm. |
+| 2026-12-02 | P7b | Khóa cache = PROMPT_VERSION + model + chế độ + file + câu hỏi + hash dữ liệu gửi đi (bỏ dòng `updated:` của front matter); cache lưu `eval/cache/<2 ký tự>/<sha256>.json` (đã có trong .gitignore). Thêm hash dữ liệu so với yêu cầu gốc. | Sửa thuật toán ours thì tự gọi lại câu bị đổi ngữ cảnh, không dùng câu trả lời cũ; `updated:` đổi mỗi lần chạy nên phải bỏ (nếu không cache ours không bao giờ trúng). |
+| 2026-12-02 | P7b | Giới hạn tốc độ dùng chung các luồng (`--rpm`, mặc định 10; dev chạy `--rpm 15 --workers 3` ≈ 50 phút); thử lại 429/503/timeout/lỗi kết nối tối đa 8 lần theo `retryDelay` của API hoặc 5 s × 2^n (≤120 s); 429 "PerDay" thì dừng, ghi phần đã có, mã thoát 2. Kết quả gộp vào CSV theo (id, mode); dòng lỗi không ghi đè dòng đã chấm. | Dev gặp 59 lần 429/503, đều tự qua, 0 câu lỗi. |
+| 2026-12-02 | P7b | Notebook `eval/analysis.ipynb` sinh một lần bằng script (nbformat), sau đó là file của dự án; tự lấy file kết quả mới nhất trong `results/` (bỏ file bắt đầu `_`), SPLIT="test", chưa có test thì tạm dùng dev và in cảnh báo. Biểu đồ lưu `results/chart_<file>_<split>_{layout,category}.png`; bảng màu 3 chế độ đã kiểm tra mù màu, số ghi trên cột. | Kết quả chính luôn lấy từ test; chạy lại bằng nbconvert. |
+| 2026-12-02 | P7b | Sửa P6 (người dùng đồng ý): `build_context` thử Markdown KHÔNG giới hạn dòng trước; vượt ngân sách thì mỗi bảng khớp thử lần lượt đủ dòng → dòng liên quan (+ dòng tổng + thống kê) → bản rút gọn max_rows. Dòng liên quan: `filter_rows` (cột chữ ≤50 giá trị khác nhau, giá trị nêu nguyên cụm trong câu hỏi, bỏ giá trị chiếm >50% dòng; khác cột AND, cùng cột OR), không có thì `exact_cell_rows` (ô ≥2 từ, xuất hiện ≤5 dòng, nêu nguyên cụm: tên/mã) + `row_scores` IDF (bỏ từ khóa khớp tên cột, khớp trong từng ô, không chấm dòng tổng; giữ ≥50% điểm cao nhất); quá nhiều dòng thì tìm nhị phân số dòng điểm cao nhất vừa ngân sách. Từ khóa bỏ số có dấu phân cách ("7.860.000"). `--max-rows` của `ask` chỉ còn tác dụng khi vượt ngân sách. | Dev: ours 75,0% → 83,0%, nhóm large 8,3% → 41,7%; token vào TB 5.891 (baseline ~26 nghìn). 9 test mới. |
+| 2026-12-02 | P7b | Sửa P6: `ask` gửi `allowed_openai_params=["temperature"]`; model mẫu gemini/gemini-3.5-flash-lite. | `excel2md ask` lỗi UnsupportedParamsError với Gemini 3.x; gemini-2.5-flash không còn cho key mới. |
+| 2026-12-02 | P7b | Hết hạn mức ngày: `run()` bỏ qua future đã hủy (trước đó `CancelledError` làm thoát mà không ghi CSV); kết quả dở dang ghi lại bằng `--offline`. | Lần chạy test đầu dừng ở 444/720 lượt; cache giữ toàn bộ phần đã chạy. |
+| 2026-12-01 | P7a bổ sung | Thêm 8 file (61–68) ở CUỐI kế hoạch, 4 đặc điểm mới × 2 file: `side_note`, `merged_data`, `xls` (Excel `SaveAs` FileFormat=56; verify đọc bằng xlrd), `hidden_conflict` (sheet ẩn bản cũ, ~60% dòng lệch 5–20%). Đã kiểm tra 60 file cũ giữ nguyên nội dung. Bảng xoay ngang KHÔNG thêm (giai đoạn 1 không hỗ trợ). | Đo được 2 kế hoạch "chờ P7a" của P5 (data_merges, mô tả cạnh bảng), chức năng đọc .xls và việc bỏ sheet ẩn. |
+| 2026-12-01 | P7a bổ sung | Mỗi file multi_sheet có đúng 3 câu cross_sheet (`CROSS_PER_FILE`, file đó có 5–6 câu) → 24 câu. Mỗi file vn_formats/csv có câu đầu "focus" bắt buộc hỏi vào cột phần trăm, ngày hoặc tiền (`make_focus`); category ghi theo loại câu thực tế. answer_type: percent 9, date 7 (trước 4 và 1). | Đủ câu để kết luận theo loại cross_sheet; kiểm tra đúng phần chuẩn hóa số/ngày kiểu VN của P4. |
+| 2026-12-01 | P7a | Ngoài `questions.yaml`/`manifest.csv` còn ghi `dataset/truth/<file>.json` (dữ liệu gốc, vị trí từng ô, dòng cộng, evidence của từng câu) cho `verify.py` và `sample_for_review.py`. Thêm cột `n_questions`, `details` (số tầng tiêu đề, số bảng/hướng, mã hóa, danh sách sheet) vào manifest. | Người dùng đã đồng ý; truth chỉ dùng để chấm/kiểm tra, không đưa cho hệ thống. |
+| 2026-12-01 | P7a | Tái lập: seed cố định theo file (`BASE_SEED + i`), thời gian trong docProps cố định. Đã kiểm tra chạy 2 lần: questions.yaml, manifest, truth, CSV giống từng byte; xlsx giống nội dung ô + ô gộp + trạng thái sheet (byte xlsx khác do Excel ghi thời gian lưu). | Chạy lại ra đúng kết quả cũ như yêu cầu. |
+| 2026-12-03 | P7c (P2) | Nối mảnh bảng (`detect/stitch.py`): ngang qua ≤1 cột trống khi ≥80% dòng trùng; dọc qua ≤2 dòng trống khi hồ sơ kiểu cột (5 dòng) khớp ≥80% và mảnh dưới không có dòng tiêu đề riêng | Lượt 1 thua rõ ở noise (70,6%) vì bảng bị cắt rời; chỉ 12 file noise đổi vùng, golden/fixture không đổi |
+| 2026-12-03 | P7c (P4) | Dòng "Cộng/Tổng <tên nhóm>" + các ô còn lại là số/trống là dòng tổng | .xls/CSV không có công thức SUM để nhận dòng tổng nhóm; đối chiếu truth 66/66, 0 thừa |
+| 2026-12-03 | P7c (P6) | Thêm công cụ `query_table` (truy vấn JSON: lọc, nhóm, tổng/đếm/TB/min/max/trung vị, sắp xếp, giới hạn) chạy trên CleanTable; KHÔNG cho AI chạy code tùy ý | Lỗi còn lại chủ yếu là model tính/lọc sai; truy vấn khai báo an toàn, kiểm tra được; người dùng duyệt đổi phạm vi |
+| 2026-12-03 | P7b/P7c | Khóa cache của 3 chế độ cũ giữ đúng dạng P7b; ours_tools thêm TOOLS_VERSION | Tránh gọi lại hàng trăm lượt khi chỉ thêm chế độ mới |
+| 2026-12-07 | P7d | "ExcelMind + truy vấn" (`ask(tools=True)`) là phương pháp chính để đánh giá dự án; ExcelMind không công cụ là thí nghiệm bóc tách | Duy nhất vượt baseline có ý nghĩa; người dùng duyệt |
+| 2026-12-07 | P7d (P6) | Có công cụ thì dùng ngữ cảnh gọn `build_tool_context` (Cấu trúc + 5 dòng mẫu + dòng nêu đích danh + dòng tổng + giá trị cột phân loại; bảng ≤10 dòng gửi đủ), không cần ngân sách token | Dữ liệu đã đọc được qua query_table; token TB giảm ~1/3, file large ~1/5 so với ngữ cảnh đủ |
+| 2026-12-07 | P7d (eval) | Đối chứng `raw_csv_tools`: cùng vòng lặp + cùng `run_query`, bảng pandas đọc thô (header_row do AI chọn, kiểu theo dtype) | Đo riêng đóng góp của P2–P4 khi cả hai cùng có công cụ; không để đối chứng yếu giả tạo (cho chọn dòng tiêu đề, sniff dấu phân cách CSV) |
+| 2026-12-07 | P7d (P3) | Dòng nhóm ("I. Khối …": 1 ô chữ gộp ngang ≥80% hoặc đánh số I./A), cần ≥2 dòng) -> cột "Nhóm" ở đầu bảng, source_col 0 | Trước đó dòng nhóm đầu bị tính là tầng tiêu đề và thông tin nhóm mất; chỉ 2 file merged_data đổi |
+| 2026-12-07 | P7d (eval) | Phản hồi rỗng sau khi dùng hết MAX_TOOL_ROUNDS lượt công cụ là kết quả cuối (không gọi lại) | Là thất bại thật của phương pháp; gọi lại = cho thêm lượt làm lại và tốn hạn mức |
+| 2026-12-07 | P7d (CLI) | CLI `excel2md ask` vẫn mặc định `--no-tools` | Bật mặc định phải sửa 2 test streaming cũ (cần hỏi); chat của extension nên bật công cụ |
+| 2026-12-07 | P8 | Máy chủ tự viết bằng thư viện chuẩn: khung Content-Length như LSP, mỗi request một luồng daemon (không dùng pool), ghi stdout qua khóa; `Server` tách khỏi stdio (nhận hàm write) để test trong tiến trình | Không thêm thư viện; ask dài không chặn ping/convert; luồng daemon để `exit` thoát ngay dù đang chờ model |
+| 2026-12-07 | P8 | Khi `serve` khởi động: `os.dup` giữ fd stdout cho giao thức rồi `dup2` stderr vào fd 1, `sys.stdout = sys.stderr` | Thư viện (kể cả mã C) lỡ print cũng không làm hỏng luồng tin nhắn; test subprocess kiểm tra stdout chỉ có khung tin nhắn |
+| 2026-12-07 | P8 | Hủy: `$/cancelRequest` trả NGAY lỗi -32800 (mã LSP RequestCancelled), đặt cờ; luồng dừng ở điểm kiểm tra (callback sau mỗi lần gọi công cụ, mỗi đoạn stream, trước/sau các bước), kết quả và notification muộn bị bỏ; mỗi request chỉ trả lời đúng 1 lần | Không cắt ngang được lời gọi HTTP của LiteLLM; giao diện phản hồi ngay |
+| 2026-12-07 | P8 (P6) | Sửa code P6 (đã báo, người dùng đồng ý): thêm tham số tùy chọn `on_tool_call` cho `ask()` và `run_tool_loop()` (mặc định None, hành vi cũ không đổi) | Cần để gửi `ask/progress` và kiểm tra hủy giữa các lượt gọi công cụ |
+| 2026-12-07 | P8 | Mã lỗi riêng: -32001 không tìm thấy file, -32002 ReaderError, -32003 AIError, -32004 đang tắt, -32005 không ghi được .md, -32800 đã hủy; lỗi khác -32603 chỉ ghi tên lớp lỗi | Thông báo tiếng Việt hiển thị thẳng; không lộ traceback/nội dung lỗi gốc (có thể chứa key) |
+| 2026-12-07 | P8 | Cache theo (đường dẫn tuyệt đối, mtime_ns, kích thước), tối đa 16 file (LRU), khóa riêng từng file; Document theo tùy chọn ảnh hưởng xử lý (include_formulas, include_hidden, min_blank_rows), dùng chung Workbook | Đổi max_rows hay gọi get_sheet_grid không đọc lại file |
+| 2026-12-07 | P8 | `ask` mặc định `tools=true`; `tool_calls`/`ask/progress` gửi kết quả rút gọn (danh sách > 5 phần tử cắt, thêm `n_rows`/`n_groups`/`n_source_rows`) | Phương pháp chính P7d; tin nhắn gọn cho giao diện |
+| 2026-12-07 | P8 | `get_sheet_grid`: ô thưa (chỉ ô có dữ liệu) kèm `text` hiển thị gần đúng kiểu VN (`1.234.567,50`, `12,5%`, dd/mm/yyyy), ô gộp, vùng P2 trên cả sheet, danh sách sheet (kể cả ẩn) | Đủ cho webview P11a vẽ lưới và tô vùng bảng; không mô phỏng đủ mã định dạng Excel |
+| 2026-12-07 | P9 (P5/P8) | Thêm `core/src/excel2md/__main__.py` (gọi `cli.run()`) để chạy `python -m excel2md serve` (đã báo, người dùng đồng ý) | Lệnh thống nhất cho mọi cách tìm Python (venv, py, python); không cần biết đường dẫn script `excel2md.exe` |
+| 2026-12-07 | P9 | Khung extension tự viết (không yo): esbuild đóng gói `dist/extension.js`; test biên dịch bằng tsc ra `out/` rồi chạy bằng @vscode/test-cli trên VS Code stable tải về `.vscode-test/` (không dùng VS Code đang mở) | Build nhanh, 1 file; chạy test khi VS Code của người dùng đang mở không bị xung đột |
+| 2026-12-07 | P9 | engines.vscode `^1.105.0`, @types/vscode `~1.105.0` (máy đang dùng 1.123) | Hai phiên bản phải khớp; không dùng API quá mới để chạy được trên VS Code/code-server cũ hơn |
+| 2026-12-07 | P9 | Thứ tự tìm máy chủ: pythonPath (có thì chỉ dùng nó) -> core/.venv -> `uv run --project core` -> py/python/python3; thư mục gốc gồm workspace và thư mục cha của extension; mỗi cách xác nhận bằng `ping`, lỗi thì thử cách sau; cwd = core/ | Người dùng đã đặt pythonPath thì muốn đúng Python đó, không âm thầm dùng cái khác; Python trên PATH có thể là stub Microsoft Store hoặc chưa cài excel2md nên phải ping mới biết |
+| 2026-12-07 | P9 | Tự khởi động lại tối đa 3 lần liên tiếp (chờ 0,5 s × n), đếm lại sau 60 s chạy ổn; quá thì trạng thái lỗi + thông báo có nút "Khởi động lại". Tắt: shutdown 2 s -> exit -> chờ thoát 2 s -> kill | Tránh vòng lặp khởi động vô hạn khi lõi hỏng; tổng ≤ 4 s, trong giới hạn thời gian deactivate của VS Code |
+| 2026-12-07 | P9 | API key: SecretStorage theo nhà cung cấp (`excelmind.apiKey.<provider>`), bảng nhà cung cấp -> biến môi trường ở MỘT chỗ (`apiKeys.ts`); khi spawn chỉ truyền key của nhà cung cấp theo cài đặt `model` (trống = gemini); chưa lưu key thì không đặt biến để máy chủ vẫn đọc `.env`. Nhật ký chỉ ghi tên nhà cung cấp, không ghi env/key | Đúng yêu cầu bảo mật; người đang dùng `.env` (như máy phát triển) không bị đè bằng biến rỗng |
+| 2026-12-07 | P9 | Kích hoạt `onStartupFinished` nhưng máy chủ chỉ chạy khi cần lần đầu; thêm lệnh `excelmind.showOutput`, `excelmind.restartServer`; convert hỗ trợ chọn nhiều file (nhiều file thì không mở preview) | Thanh trạng thái hiện ngay từ đầu mà không tốn tài nguyên Python |
+| 2026-12-07 | P9 | Thêm `.vscode/launch.json` + `tasks.json` ở thư mục gốc repo (ngoài `extension/.vscode`) với problem matcher viết sẵn (không cần extension esbuild-problem-matchers) | Người dùng mở thư mục gốc repo vẫn bấm F5 được |
 
 ## Lỗi và hạn chế còn tồn
 - Các file .xlsx do openpyxl sinh KHÔNG có giá trị cache cho ô công thức (totals.xlsx 7 ô, admin_form.xlsx cột Thành tiền 6 ô). P1 đã đánh dấu `value_missing=True` và cảnh báo, nhưng CHƯA tự tính lại giá trị. Đường "có cache" chỉ được test bằng file giả lập (chèn `<v>` vào XML).
@@ -88,7 +225,7 @@ Cập nhật lần cuối: 2026-12-01
 - Chưa hỗ trợ: .ods, .xlsb, chartsheet (bỏ qua và cảnh báo), ô có rich text (openpyxl trả chuỗi thường nên mất định dạng chữ, không ảnh hưởng nội dung), comment, hyperlink, bảng Excel (ListObject) và named range.
 - CSV: chưa đoán dấu `|` và chưa xử lý file chứa nhiều bảng hay dòng tiêu đề lệch số cột (dòng lệch vẫn được đọc nguyên, đoán dấu phân cách theo mode).
 - Mở vn_cp1258.csv trực tiếp bằng Excel (máy ANSI 1252, phân cách mặc định `,`) sẽ bị lỗi font và dồn vào 1 cột. Đây là đúng tình huống thực tế cần mô phỏng, KHÔNG phải lỗi của file mẫu.
-- Node vừa cài nên terminal/VS Code đang mở chưa nhận PATH mới: cần mở lại VS Code trước khi dùng `node`/`npm`.
+- Node vừa cài nên terminal/VS Code đang mở chưa nhận PATH mới: cần mở lại VS Code trước khi dùng `node`/`npm` (vẫn gặp ở P9, xem mục P9).
 - P2: tiêu đề bảng nằm SÁT trên bảng (không có dòng trống) sẽ bị gộp chung vào vùng TABLE; P3 cần tách dòng tiêu đề gộp rộng ở đầu bảng ra. Ngược lại, khối chữ ký bị tách thành nhiều vùng nhỏ (admin_form: D16:F18, A17:A18, A22, D22) vì cách nhau cột/dòng trống; chưa gom thành một khối "chữ ký".
 - P2: hai bảng đặt sát nhau (không có dòng/cột trống) hoặc nối nhau qua một ô chéo sẽ bị gộp thành một vùng. Ghi chú/ô lẻ đặt sát góc bảng cũng làm phình bbox.
 - P2: heuristic mới chỉ kiểm trên file mẫu tự sinh; ngưỡng (`WIDE_MERGE_MIN_COLS=3`, `KEYWORD_MAX_ROWS=6`, `COLUMN_TYPE_CONSISTENCY=0.6`, `SPARSE_TEXT_DENSITY=0.5`) cần chỉnh lại khi có file thật. Ô công thức thiếu cache có `data_type="unknown"` nên làm giảm điểm "nhất quán" của cột (admin_form cột F vẫn qua vì các cột khác đủ). Một dòng/cột toàn số đứng riêng được coi là TABLE.
@@ -105,16 +242,77 @@ Cập nhật lần cuối: 2026-12-01
 - P4: cột lũy kế kiểu `=SUM(C$2:C4)` ở dòng 5 (cộng các dòng phía trên, không gồm dòng hiện tại) sẽ làm MỌI dòng bị nhận là dòng tổng. Hiếm gặp; nếu gặp ở file thật thì thêm luật "nhiều dòng liên tiếp cùng một công thức tổng → không phải dòng tổng".
 - P3: chưa xử lý bảng xoay ngang (tiêu đề nằm ở cột đầu), tiêu đề ở bên trái nhiều tầng, và vùng chứa 2 bảng sát nhau (hạn chế P2) vẫn bị làm phẳng như một bảng.
 - P5: chưa tự tính công thức thiếu cache (file openpyxl sinh): cột tính toán và dòng tổng in trống (admin_form, totals), thống kê rỗng. Có cảnh báo trong front matter, ghi chú "ô công thức chưa có kết quả tính sẵn" ở bảng Cấu trúc; `--include-formulas` giúp AI thấy công thức. KẾ HOẠCH: không viết bộ tính công thức; ở P7a đảm bảo file đánh giá được lưu qua Excel/LibreOffice (có thể tính lại hàng loạt bằng LibreOffice headless); chỉ làm bộ tính đơn giản (SUM, + − × ÷) nếu file thật vẫn thiếu cache.
-- P5: chưa ghi chú ô gộp ngang trong dữ liệu (`data_merges`). KẾ HOẠCH: chờ P7a, chỉ thêm nếu file thật cho thấy AI hiểu sai.
+- P5: chưa ghi chú ô gộp ngang trong dữ liệu (`data_merges`). KẾ HOẠCH: P7a đã có file đo (layout merged_data); quyết định ở P7b theo kết quả trên dev.
 - P5: bảng rút gọn chỉ có thống kê cột số; cột chữ/ngày chưa có (số giá trị khác nhau, ngày nhỏ nhất/lớn nhất). Trung bình làm tròn 4 chữ số. KẾ HOẠCH: xem ở phân tích lỗi P7b.
 - P5: bảng rộng (nhiều cột, tên cột dài như three_level_header) làm dòng Markdown rất dài. ĐÃ XỬ LÝ một phần ở P6: vượt ngân sách token thì chỉ gửi dữ liệu bảng liên quan; bản thân dòng dài vẫn giữ nguyên.
-- P5: vùng mô tả nằm cạnh bảng (cùng dòng) được xếp theo min_row nên có thể in trước bảng dù nằm bên phải. KẾ HOẠCH: chờ P7a, sửa nếu file thật có bố cục này.
+- P5: vùng mô tả nằm cạnh bảng (cùng dòng) được xếp theo min_row nên có thể in trước bảng dù nằm bên phải. KẾ HOẠCH: P7a đã có file đo (layout side_note); quyết định ở P7b theo kết quả trên dev.
 - P6: chưa thử với model thật (chỉ test bằng LiteLLM giả và thử lỗi kết nối Ollama); chất lượng trả lời, dẫn nguồn và chi phí sẽ đo ở P7b.
 - P6: chọn bảng theo từ khóa thuần (không ngữ nghĩa): câu hỏi dùng từ đồng nghĩa/viết tắt ("thu nhập" khi cột là "Lương", "HN" thay "Hà Nội") không khớp; câu hỏi không có từ khóa thì khi vượt ngân sách chỉ gửi Cấu trúc. Từ dừng chọn tay, chưa kiểm trên câu hỏi thật. Bỏ dấu nên "lương"/"lượng" khớp lẫn nhau.
 - P6: nếu riêng phần Cấu trúc của mọi bảng đã vượt ngân sách (file rất nhiều bảng/cột) vẫn gửi đủ phần đó, ngữ cảnh có thể lớn hơn ngân sách; chưa cắt bớt mô tả hay cấu trúc.
 - P6: đếm token với model không có tokenizer riêng (Gemini, Ollama) LiteLLM dùng tokenizer mặc định (tiktoken) nên chỉ là ước lượng; dựng ngữ cảnh rút gọn gọi `token_counter` nhiều lần (mỗi lần thêm bảng) nên chậm với file rất nhiều bảng.
 - P6: ngân sách chỉ tính phần ngữ cảnh, chưa trừ system prompt (~500 token) và câu trả lời; chưa kiểm tra cửa sổ ngữ cảnh của model (lỗi ContextWindowExceeded được báo tiếng Việt).
 - P6: mỗi lần hỏi đều chuyển đổi lại file và không nhớ hội thoại (hỏi tiếp theo câu trước); để P8/P11b.
+- P7a: bộ dữ liệu là dữ liệu TỔNG HỢP; chưa có file thật (`files/real/` trống, 0 câu `source: real`). Mẫu diễn đạt sinh theo khuôn nên đa dạng ngôn ngữ thấp hơn câu hỏi người dùng thật; nên bổ sung 20–40 câu real trước khi báo cáo cuối.
+- P7a: cross_sheet 24 câu, vẫn ít hơn các loại khác (~65 câu). 4 đặc điểm mới chỉ có 2 file/10 câu mỗi loại: đủ để thấy lỗi rõ ràng, CHƯA đủ để kết luận tỉ lệ đúng theo đặc điểm (báo cáo P7b ghi rõ số câu).
+- P7a: sinh lại BẮT BUỘC có Excel để giống hệt bản hiện tại (không Excel thì dòng tổng thành số + nhãn formula_no_cache, file xls giữ dạng .xlsx → dữ liệu khác). Excel chạy qua COM nên chỉ chạy được trên Windows; mất ~1 phút. Nên commit cả `eval/dataset/` (~5 MB).
+- P7a: file `large` chỉ thuộc bảng điểm/bảng lương; bảng tồn kho, doanh thu, ngân sách, khảo sát tối đa 18–33 dòng do danh sách tên (vật tư, chi nhánh, đơn vị, phường) có hạn. Không ảnh hưởng mục tiêu đo (rút gọn bảng lớn không phụ thuộc lĩnh vực).
+- P7a: chưa có bảng xoay ngang (tiêu đề ở cột đầu) — giai đoạn 1 không hỗ trợ. Ô gộp ngang trong dữ liệu mới có dạng dòng nhóm (merged_data); chưa có ô số liệu gộp ngang kiểu "Nghỉ không lương" (đáp án mơ hồ: 0 hay trống).
+- P7a: câu "lớn nhất/nhỏ nhất" trên cột có nhiều giá trị gần nhau và câu top-k không xét hòa ngoài phần tử thứ k; danh sách đáp án không xét thứ tự.
+- P7b (ĐÃ SỬA, ai/context.py): trước đây bảng > `max_rows` bị rút còn 25 dòng + thống kê và
+  `build_context` vẫn coi là "gửi hết", còn "dòng khớp từ khóa" khớp gần mọi dòng (từ một âm tiết
+  "nhân", "lê"…) → nhóm large ours 8,3% trên dev. Sau sửa: 41,7% (large dev). Phần còn sai chủ yếu ở
+  file noise+large (xem mục dưới).
+- P7b (code P2, CHƯA sửa, ƯU TIÊN CAO NHẤT): file `noise` có cột trống/dòng trống chen giữa bảng bị P2
+  tách thành nhiều vùng: cột trống C cắt "Mã, Họ tên" khỏi phần còn lại; mỗi dòng trống mở một mảnh
+  mới lấy dòng dữ liệu làm tiêu đề ("NV0003", "Nhân sự"); mảnh 1 dòng (22_ton_kho D12:K12) bị coi
+  hết là tiêu đề nên MẤT bản ghi. Test: noise ours 70,6% (raw 90,2%, md 92,2%), 15/38 câu ours sai.
+  Hướng sửa: gộp vùng TABLE kề nhau cách đúng 1 cột trống/1-2 dòng trống khi số cột/kiểu cột khớp;
+  không tách tiêu đề cho mảnh nối tiếp cùng cấu trúc với bảng phía trên.
+- P7b: chế độ gửi "dòng liên quan" vẫn kèm bảng Thống kê TOÀN bảng; model có lúc lấy tổng toàn
+  bảng thay vì tổng nhóm đã lọc (23_bang_luong-q2). Cân nhắc ghi rõ hơn hoặc bỏ Thống kê khi đã
+  lọc theo cột phân loại — chưa làm để tránh chỉnh theo dev.
+- P7b: chọn dòng liên quan vẫn là heuristic từ vựng: không hiểu điều kiện số ("lương < 8 triệu"
+  không lọc được, chỉ lọc theo giá trị phân loại/tên); câu tổng hợp trên toàn bảng lớn (đếm/trung
+  bình mọi dòng) chỉ có Thống kê hoặc phần dòng vừa ngân sách. Giải pháp đúng là truy vấn
+  (pandas/SQL) — thuộc giai đoạn 2.
+- P7b: các câu ours sai ngoài nhóm large (6/88) là lỗi suy luận của model (chọn top-3 sai dù đã liệt kê đúng số, đếm nhầm, chọn sai cách tính "đơn giá bình quân"), baseline cũng sai phần lớn các câu này → không do biểu diễn. Câu "đơn giá bình quân" (68_ton_kho-q6) mơ hồ (trung bình cộng hay bình quân gia quyền); xem lại mẫu câu ở P7a nếu cần.
+- P7b: ĐÃ SỬA `excel2md ask` với Gemini 3.x (thêm `allowed_openai_params`), model mẫu trong `.env.example`, README và thông báo lỗi đổi sang gemini/gemini-3.5-flash-lite; đã thử gọi thật thành công.
+- P7b: chỉ đo 1 model (Flash-Lite, yếu hơn Flash); dev mới 112 câu synthetic, nhiều đặc điểm < 15 câu (chỉ để tham khảo); chưa có câu real. Không gian ngữ cảnh lớn: raw_csv/markitdown gửi nguyên file (đến ~210 nghìn ký tự), chưa áp ngân sách cho baseline.
+- P7b: chấm number lấy số ĐẦU TIÊN sau "ĐÁP ÁN:"; câu trả lời dạng "từ 5 đến 7" bị chấm theo 5. Số mơ hồ "1.500" chấp nhận cả 1.5 và 1500 (có thể chấm đúng hơi dễ dãi). LLM chấm cùng model được đánh giá (có thể thiên vị nhẹ); `--judge-model` cho phép đổi.
+
+- P7d: query_table chỉ truy vấn MỘT bảng mỗi lần; câu hỏi cần xét mọi bảng của sheet nhiều bảng
+  (mỗi quận/phòng một bảng) có thể bị AI gộp sót (2/240 câu test). Hướng sửa: cho truy vấn gộp
+  các bảng cùng cấu trúc (ví dụ `tables: "all"`), chỉnh trên dev.
+- P7d: chế độ công cụ tốn hơn baseline ở file nhỏ (≥2 lượt gọi, ~1.500–2.000 token cố định mỗi
+  lượt cho prompt + mô tả công cụ) và không streaming; có thể rút gọn TOOLS_PROMPT/mô tả công cụ.
+
+- P8: hủy không cắt ngang lời gọi model đang chờ (HTTP); request đã hủy vẫn có thể tốn hết lượt gọi
+  đó. `elapsed` của ask không gồm thời gian chờ nạp litellm (câu đầu tiên sau khởi động có thể chờ
+  thêm ~10 giây).
+- P8: `history` của ask nhận nhưng CHƯA dùng (mỗi câu hỏi độc lập); để P11b.
+- P8: không giới hạn số request chạy song song (mỗi request một luồng); cache chỉ giữ 16 file, không
+  tự xóa khi file bị xóa (chỉ đọc lại khi mtime/kích thước đổi). File bị ghi đè mà giữ nguyên
+  mtime + kích thước thì dùng bản cũ.
+- P8: `text` của `get_sheet_grid` chỉ mô phỏng định dạng số cơ bản (số chữ số thập phân, phân cách
+  hàng nghìn, %, ngày); bỏ qua ký hiệu tiền, màu, định dạng điều kiện, định dạng ngày tùy biến.
+- P8: header sai (thiếu Content-Length) thì bỏ qua khối header đó; thân tin nhắn đi kèm có thể làm
+  lệch khung các tin nhắn sau (vscode-jsonrpc luôn gửi đúng nên không gặp trong thực tế).
+
+- P9: Node đã cài nhưng terminal/VS Code đang mở vẫn chưa nhận PATH (`node` không tìm thấy); khi chạy
+  bằng Claude Code phải thêm `C:\Program Files\nodejs` vào PATH. Mở lại VS Code là hết.
+- P9: `npm test` tải VS Code stable (~200 MB) vào `extension/.vscode-test/` ở lần đầu (cần mạng); test
+  tích hợp cần `core/.venv` đã `uv sync`. Chưa test tự động đường `uv run`, `py/python` và nhánh
+  lỗi "không tìm thấy Python" (chỉ test thứ tự chọn lệnh bằng unit test).
+- P9: npm cảnh báo `esbuild` có postinstall chưa được duyệt (allowScripts); binary `@esbuild/win32-x64`
+  vẫn có nên build chạy bình thường.
+- P9: chỉ truyền API key của MỘT nhà cung cấp (theo cài đặt `model`); chat gửi model khác nhà cung
+  cấp trong tham số `ask` sẽ thiếu key (trừ khi có trong `.env`). Nhà cung cấp chưa có trong
+  `PROVIDER_KEY_ENV` thì lệnh Đặt API key báo dùng `.env`.
+- P9: `model` để trống thì lệnh Đặt API key lưu cho gemini, kể cả khi `.env` đặt model khác nhà cung cấp.
+- P9: kiểm tra phiên bản so khớp chính xác `EXPECTED_SERVER_VERSION` (`protocol.ts`), phải sửa tay
+  khi tăng phiên bản lõi. Tiến trình `uv run` bị kill thì dựa vào uv dừng tiến trình Python con.
+- P9: chưa thử bấm tay F5/menu chuột phải trong VS Code thật (chỉ test tự động); chưa có icon, README
+  riêng cho extension, chưa đóng gói .vsix (P12).
 
 ## File thật bị xử lý sai (để phân tích lỗi trong báo cáo)
 | File | Phân đoạn | Hiện tượng | Nguyên nhân | Đã sửa? |
@@ -148,8 +346,69 @@ Cập nhật lần cuối: 2026-12-01
 - P7a/P7b (đánh giá): gọi thẳng `ask(..., stream=False)` để lấy `input_tokens/output_tokens/elapsed`; truyền `count_tokens` nếu cần đếm giống nhau giữa các phương pháp (CSV thô, MarkItDown, ExcelMind); ghi `answer.context.truncated` vào kết quả để phân tích lỗi do rút gọn. Nên cache câu trả lời (eval/cache/) vì gọi model tốn tiền.
 - P8 (JSON-RPC): dùng `AnswerStream` để đẩy từng đoạn chữ thành notification; bắt `AIError` thành lỗi JSON-RPC có thông báo tiếng Việt. `import_litellm()` chậm: nên gọi trước (khởi động nền) khi server bật.
 - Test có LiteLLM: dùng fixture `fake_litellm` trong `tests/test_ai.py` (thay `sys.modules["litellm"]`), KHÔNG để test gọi model thật.
+- P7a (dữ liệu đánh giá), mọi lệnh chạy trong core/: sinh lại `uv run --group eval python ../eval/generator/build.py`; tự kiểm tra `... ../eval/generator/verify.py`; kiểm tra yaml `... ../eval/tools/validate.py`; xem tay `... ../eval/tools/sample_for_review.py -n 20 [--seed S] [--split dev] [--category filter]`. Script eval in tiếng Việt: đặt `PYTHONIOENCODING=utf-8` nếu chạy từ Git Bash (PowerShell/VS Code không cần, script tự `reconfigure`). Ruff cho eval: `uv run ruff check ../eval`.
+- P7b (chạy đánh giá): CHỈ chỉnh thuật toán trên split dev (22 file/112 câu), chạy test 1 lần cho kết quả cuối. Đọc câu từ questions.yaml, file ở `eval/dataset/files/<file>`; KHÔNG đưa `truth/` hay `manifest.csv` vào ngữ cảnh AI. Chấm: number/percent `abs(x - answer) <= tolerance` (percent đơn vị %, AI có thể trả "85,3%" → cần parse số kiểu VN), text so sau khi chuẩn hóa (NFC, viết thường, bỏ khoảng trắng thừa; text là tên đầy đủ như "Chi nhánh Cầu Giấy", nhóm như "Miền Bắc"/"K66CA"), list so như tập hợp, date so ISO. Báo kết quả theo category và theo từng đặc điểm layout.
+- P7b: P5 có hạn chế "chưa tự tính công thức thiếu cache" — bộ dữ liệu đã qua Excel nên không bị ảnh hưởng; nếu thấy lỗi formula ở P7b thì kiểm tra lại file có nhãn formula_no_cache không.
+- Thêm câu file thật: chép vào `eval/dataset/files/real/`, thêm mục `file: real/<tên>`, `source: real`, tự điền `answer` và đặt `verified: true` khi đã kiểm tra (chưa điền thì `answer: null`, `verified: false` → validate chỉ cảnh báo). split của câu real chọn theo file (mọi câu cùng file cùng split). build.py giữ nguyên câu real khi sinh lại.
+- Muốn đổi bộ dữ liệu (thêm file/đặc điểm): sửa `PLAN` trong build.py; thêm lĩnh vực: thêm hàm `make_*` vào domains.py + `MAKERS`, `MAX_GROUPS`. Đổi PLAN làm đổi seed/tên file các file phía sau → đáp án P7b cũ không còn dùng được.
+- P7b (đánh giá), lệnh trong core/: `uv run --group eval python ../eval/run_eval.py --model gemini/gemini-3.5-flash-lite --split dev --rpm 15 --workers 3`; chỉ đọc cache: thêm `--offline`; thử vài câu: `--ids a,b` hoặc `--limit N`. Notebook: `uv run --group eval jupyter nbconvert --execute --to notebook --inplace ../eval/analysis.ipynb` (chạy từ thư mục eval/ nếu lỗi đường dẫn). Test: `uv run --group eval pytest ../eval/tests`.
+- P7b: file `.env` của người dùng có `EXCEL2MD_MODEL=gemini/gemini-2.5-flash` (model này đã bị khóa) → luôn truyền `--model`. Key đặt sẵn trong core/.env, KHÔNG in ra.
+- P7b ĐÃ XONG. Chạy lại toàn bộ chỉ từ cache: `uv run --group eval python ../eval/run_eval.py --model gemini/gemini-3.5-flash-lite --split all --offline`; sau khi sửa P2/P6 chạy bỏ `--offline` (chỉ các câu có ngữ cảnh ours đổi mới gọi model). Sửa code ở phân đoạn sau thì so lại trên DEV trước; test đã dùng để báo cáo, chạy lại test chỉ để đo lần cuối và ghi rõ là lượt đo thứ 2. Hạn mức free ~700 lượt/ngày/project. Kế hoạch "chờ P7b" của P5: merged_data ours 100% (test 5 câu), side_note 83,3% (6 câu) — không cần làm thêm; cột chữ trong bảng rút gọn: nay ít dùng vì ngữ cảnh gửi đủ dòng khi vừa ngân sách.
+- Gợi ý phân đoạn sau (cần người dùng chọn thời điểm): (1) ~~sửa P2 cho noise~~ (xong ở P7c); (2) đo thêm model mạnh hơn (gemini-3.8-flash khi hết quá tải) — khác biệt cấu trúc có thể khác; (3) thêm 20–40 câu real (quan trọng nhất để kiểm chứng con số 100% của ours_tools).
+- P7c: công cụ truy vấn dùng `from excel2md.ai import run_query, run_tool_loop, TOOL_SPEC, TOOLS_PROMPT`; `ask(doc, q, model, tools=True)` (không streaming) và CLI `excel2md ask <file> "<câu>" --tools`. P8/P11b nên bật công cụ mặc định cho chat (chính xác hơn hẳn), streaming chỉ ở lượt trả lời cuối. Nối mảnh bảng: hằng số đầu `detect/stitch.py`. Kết quả eval mới nhất: `eval/results/2026-12-04_*.csv`; notebook tự lấy file mới nhất (không tính file bắt đầu bằng `_`). Chạy eval tốn ~2 lượt gọi/câu cho ours_tools; hạn mức free ~500 lượt/ngày/project.
+- P7d: kết quả mới nhất `eval/results/2026-12-07_*.csv` (6 chế độ). Chạy eval từ cache:
+  `uv run --group eval python ../eval/run_eval.py --model gemini/gemini-3.5-flash-lite --split all --modes <...> --offline`.
+  Hạn mức free tính theo PROJECT Google Cloud (key cùng project dùng chung hạn mức); key mới phải
+  tạo "in new project". ~500 lượt/ngày/project. Đối chứng raw_csv_tools rất tốn token ở file large.
+- P8/P11b: chat nên gọi `ask(doc, q, model, tools=True)` (ngữ cảnh gọn, Answer.tool_calls để hiển
+  thị truy vấn đã chạy); streaming chỉ có ở chế độ không công cụ.
+
+- P8/P9 (extension): đọc docs/RPC.md. Spawn `uv run excel2md serve` với `cwd` = `core/` (hoặc đường
+  dẫn python của venv: `core/.venv/Scripts/python -m excel2md.cli serve`), dùng vscode-jsonrpc
+  `StreamMessageReader/Writer`; truyền API key qua biến môi trường từ SecretStorage (không ghi
+  file). Gửi `shutdown` + `exit` khi deactivate. Hủy bằng CancellationToken (vscode-jsonrpc tự gửi
+  `$/cancelRequest`). Lắng nghe `ask/progress` để hiện truy vấn đang chạy.
+- P8: thử máy chủ bằng tay `uv run python tests/manual_client.py [file] --model
+  gemini/gemini-3.5-flash-lite` (`.env` của người dùng còn model cũ bị khóa → truyền `--model`
+  hoặc sửa `.env`); `--no-ask` để không gọi model.
+- P10 (theo dõi file): có thể dùng lại `DocumentCache` của máy chủ (đọc lại theo mtime); cập nhật
+  từng sheet cần tách cache theo sheet.
+- P9 (extension): lệnh trong extension/: `npm run build`, `npm test` (pretest tự build + tsc test),
+  `npm run lint`, `npm run watch`. Nếu `node` không có trong PATH (terminal cũ): PowerShell
+  `$env:Path = "C:\Program Files\nodejs;" + $env:Path`. F5: mở thư mục gốc repo, chọn "Chạy extension
+  ExcelMind" (cửa sổ thử nghiệm mở `core/tests/fixtures`: VS Code không cho mở CÙNG một thư mục ở
+  hai cửa sổ, mở thư mục gốc repo sẽ nhảy về cửa sổ chính; file .md sinh ra cạnh fixture, nhớ xóa
+  hoặc đặt excelmind.outputDir ra ngoài repo).
+- P10/P11: lấy API từ `activate()` hoặc dùng trực tiếp biến `server` trong extension.ts; gọi
+  `server.request<T>("ask", {path, question, model, tools}, token)` — tự khởi động máy chủ, hủy bằng
+  CancellationToken. Notification `ask/progress`/`ask/chunk`: cần thêm hàm đăng ký
+  `onNotification` vào `PythonServer` và đăng ký lại sau mỗi lần khởi động lại (kết nối mới).
+  `excelmind.useTools` đã có trong cài đặt, chưa dùng; `excelmind.model` trống thì không gửi `model`.
+- P10: theo dõi file nên dùng `vscode.workspace.createFileSystemWatcher` ở extension rồi gọi
+  `convert`; lỗi `ServerStartError` đã được thông báo, đừng hiện thêm.
+- Test tích hợp mới: thêm vào `extension/src/test/*.test.ts` (mocha ui `tdd`: `suite`/`test`, timeout
+  60 s), lấy API bằng `vscode.extensions.getExtension("excelmind.excelmind").activate()`; KHÔNG đổi
+  cài đặt workspace trong test (sẽ ghi `.vscode/settings.json` của repo), dùng thư mục tạm.
 
 ## Nhật ký (mới nhất ở trên)
+- 2026-12-07 — Xong P9: khung extension TypeScript (esbuild, test-cli, F5), `PythonServer` (tìm lệnh
+  chạy, ping + kiểm tra phiên bản, tự khởi động lại ≤3 lần, shutdown/exit/kill, stderr vào Output),
+  lệnh Chuyển sang Markdown (tiến trình, preview bên cạnh, cảnh báo vào Output), Đặt API key
+  (SecretStorage, bảng nhà cung cấp -> biến môi trường), thanh trạng thái, 7 cài đặt; thêm
+  `excel2md/__main__.py`. Extension 10 test qua, lint sạch; lõi 382 qua, 1 skip; eval 37 qua; ruff sạch.
+- 2026-12-07 — Xong P8: gói `server/` (JSON-RPC 2.0 qua stdio, khung Content-Length, luồng riêng cho
+  mỗi request, $/cancelRequest, shutdown/exit, cache theo mtime; method ping, convert, ask
+  (ask/progress, ask/chunk), get_sheet_grid, shutdown), lệnh `excel2md serve`, `on_tool_call` cho
+  ask/run_tool_loop, docs/RPC.md, `tests/manual_client.py` (đã thử ask thật với gemini-3.5-flash-lite:
+  đúng, 1 lần gọi công cụ). 20 test mới; lõi 382 qua, 1 skip; eval 37 qua; ruff sạch.
+- 2026-12-07 — Xong P7d: phương pháp chính ExcelMind + truy vấn với ngữ cảnh gọn (`build_tool_context`), đối chứng CSV thô + truy vấn (`eval/naive_tools.py`), sửa P3 dòng nhóm -> cột "Nhóm", quy tắc cache rỗng sau hết lượt công cụ. Test 240 câu: chính 99,2% (token TB 5.879, large 5.237) so với CSV thô 88,8%, MarkItDown 89,6%, đối chứng 86,2% (McNemar p<0,001). Lõi 362 qua, 1 skip; eval 37 qua; ruff sạch.
+- 2026-12-04 — Xong P7c: chạy nốt test lượt 2 (đổi key thêm 1 lần vì hạn mức ngày), gộp dev từ cache vào `results/2026-12-04_*.csv`, chạy notebook. Test 240 câu: raw_csv 88,8%, markitdown 89,6%, ours 89,2% (lượt 1: 84,2%; noise 70,6→94,1%), ours_tools 100% (McNemar p<0,001 so với cả hai baseline). Lõi 355 qua, 1 skip; eval 33 qua; ruff sạch.
+- 2026-12-03 — P7c (chưa xong): `detect/stitch.py` (nối mảnh bảng), `is_group_total_row` (dòng "Cộng/Tổng <nhóm>"), `ai/query.py` + `ai/tools.py` (công cụ query_table, vòng lặp function calling), `ask(tools=True)`, CLI `--tools`, eval chế độ `ours_tools`; dev: 82,1 / 82,1 / 88,4 / 100%; phát hiện Gemini temperature 0 không tất định.
+- 2026-12-02 — Xong P7b: chạy đủ dev + test (1.056 lượt, 0 lỗi; đổi key sau khi hết hạn mức ngày). Test 240 câu: raw_csv 88,8%, markitdown 89,6%, ours 84,2% (bỏ noise+large: 89,7/90,2/91,4%, không khác biệt có ý nghĩa; token ours ~1/2.6 toàn bộ, ~1/10 file lớn); thua rõ ở noise do lỗi tách vùng P2. Notebook thêm kiểm định McNemar. Lõi 326 qua, 1 skip; eval 30 qua; ruff sạch.
+- 2026-12-02 — P7b (tiếp, chưa xong): sửa `ai/context.py` (gửi đủ dòng khi vừa ngân sách; dòng liên quan theo cột phân loại / tên / IDF), sửa `temperature` cho Gemini 3.x, model mẫu mới; dev ours 75,0% → 83,0% (baseline 82,1%), token ~1/4.5; test chạy 148/240 câu thì hết hạn mức ngày (chạy nốt sau khi reset); sửa lỗi ghi CSV khi dừng vì hạn mức. Lõi: 326 qua, 1 skip; eval: 30 qua; ruff sạch.
+- 2026-12-02 — P7b (chưa xong, lượt 1): `eval/run_eval.py` (3 chế độ raw_csv/markitdown/ours, prompt chung, chấm luật + LLM, cache, giới hạn tốc độ + thử lại 429/503), `eval/analysis.ipynb`, 29 test eval (LLM giả); thêm markitdown[xlsx,xls], matplotlib, jupyter, ipykernel, pytest vào nhóm eval; chạy dev bằng gemini-3.5-flash-lite: raw 82,1%, markitdown 82,1%, ours 75,0% (bỏ large: 92,0/90,9/93,2%) — phát hiện lỗi file lớn (max_rows + ngân sách P5/P6). Lõi: 316 qua, 1 skip, ruff sạch.
+- 2026-12-01 — P7a bổ sung: thêm 8 file (side_note, merged_data, xls, hidden_conflict; 60 file cũ không đổi), 3 câu cross_sheet/file multi_sheet (24 câu), câu "focus" vào cột %/ngày/tiền cho file vn_formats/csv; tổng 68 file, 352 câu (dev 22 file/112 câu, test 46/240); verify 132.202 ô, 0 file lệch, tái lập được (xls/xlsx so theo nội dung); validate/sample đọc được .xls. Lõi không đổi: 316 qua, 1 skip, ruff sạch.
+- 2026-12-01 — Xong P7a: `eval/generator/` sinh 60 file (52 xlsx đã qua Excel tính lại công thức, 8 CSV UTF-8 BOM/cp1258), 306 câu hỏi 6 loại có đáp án tính bằng code, split theo file dev 18/test 42; `manifest.csv`, `truth/`; tự kiểm tra 130.480 ô khớp dữ liệu gốc (0 file lệch), tái lập được; `eval/tools/validate.py`, `sample_for_review.py`; thêm pywin32 (nhóm eval). Lõi không đổi: 316 qua, 1 skip, ruff sạch.
 - 2026-12-01 — Xong P6: gói `ai/` (config + .env, ngữ cảnh theo ngân sách token với chọn bảng theo từ khóa và gửi dòng khớp, system prompt tiếng Việt, `ask` có/không streaming, lỗi LiteLLM tiếng Việt), lệnh `excel2md ask`, mở rộng `core/.env.example`, 24 test mới (LiteLLM giả); tổng 316 qua, 1 skip, ruff sạch.
 - 2026-12-01 — P5 bổ sung: đánh dấu dòng tổng trong cột Dòng; `ColumnInfo.uncached` tách ô công thức thiếu cache khỏi ghi chú ô trống; cập nhật 4 golden (admin_form, totals, totals_options, large_table), 1 test mới; tổng 292 qua, 1 skip, ruff sạch. Ghi kế hoạch xử lý các hạn chế còn lại (P6, P7a, P7b).
 - 2026-12-01 — Xong P5: `pipeline.py` (convert -> Document, gom cảnh báo), `export/markdown.py` (front matter, mô tả, Cấu trúc, dữ liệu có cột Dòng, rút gọn + thống kê, --include-formulas), `cli.py` (Typer, `excel2md convert`), entry point `excel2md.cli:run`, 15 file golden + cờ `--update-golden`, 45 test mới; tổng 291 qua, 1 skip, ruff sạch.

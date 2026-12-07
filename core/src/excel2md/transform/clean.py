@@ -39,7 +39,8 @@ Các bước (theo thứ tự):
    bằng TOTAL_PREFIXES, hoặc đúng bằng TOTAL_EXACT ("tổng", "cộng", có thể kèm ":" hay
    phần trong ngoặc); hoặc dòng có công thức SUM/SUBTOTAL cộng dọc ≥2 dòng nằm hoàn toàn
    phía trên (tổng cuối bảng) hoặc phía dưới (tổng đầu bảng) và chạm phần dữ liệu; nhận
-   vùng "C2:C5", ô rời "C2,C3,C4", vùng cả cột "C:C" (xem is_total_formula).
+   vùng "C2:C5", ô rời "C2,C3,C4", vùng cả cột "C:C" (xem is_total_formula); hoặc dòng cộng
+   nhóm "Cộng/Tổng <tên>" mà các ô còn lại chỉ là số (is_group_total_row, cho .xls/CSV).
 7. Thống kê (min, max, mean, sum) cho cột số, không tính dòng tổng.
 """
 
@@ -116,6 +117,9 @@ TOTAL_PREFIXES = (
     "total",
 )
 TOTAL_EXACT = ("tong", "cong")
+# Dòng cộng nhóm "Cộng nhóm X", "Tổng phòng Y": ô đầu bắt đầu bằng các từ này, các ô còn lại
+# chỉ là số/trống (khác dòng dữ liệu "Cộng tác viên" luôn có thêm ô chữ khác)
+GROUP_TOTAL_WORDS = ("cong", "tong")
 # Hàm tổng trong công thức
 TOTAL_FUNCTIONS = ("SUM", "SUBTOTAL")
 
@@ -435,6 +439,34 @@ def is_total_formula(
     return False
 
 
+_NUMERIC_TEXT_RE = re.compile(r"^[-+(]?\s*\d[\d.,\s]*\)?\s*%?$")
+
+
+def is_group_total_row(values: list[Any]) -> bool:
+    """Dòng cộng nhóm: ô đầu "Cộng/Tổng <tên nhóm>", mọi ô khác là số hoặc trống, có >= 1 số.
+
+    Bắt được dòng cộng nhóm của file không có công thức (.xls, CSV)."""
+    filled = [
+        v
+        for v in values
+        if v is not None and not (isinstance(v, str) and not v.strip())
+    ]
+    if len(filled) < 2 or not isinstance(filled[0], str):
+        return False
+    words = re.sub(r"\s+", " ", strip_accents(filled[0]).strip()).split(" ")
+    if words[0] not in GROUP_TOTAL_WORDS or len(words) < 2:
+        return False
+
+    def numeric(v: Any) -> bool:
+        if isinstance(v, bool):
+            return False
+        if isinstance(v, (int, float)):
+            return True
+        return isinstance(v, str) and bool(_NUMERIC_TEXT_RE.match(v.strip()))
+
+    return all(numeric(v) for v in filled[1:])
+
+
 def is_total_label(value: Any) -> bool:
     """Chữ trong ô đầu là nhãn dòng tổng ("Tổng cộng", "Cộng:", "TOTAL"...)."""
     if not isinstance(value, str):
@@ -624,8 +656,13 @@ def _detect_totals(
     totals: list[int] = []
     for i, (r, line) in enumerate(zip(src_rows, rows, strict=True)):
         first = next((s.raw for s in line if s.raw is not None), None)
-        if is_total_label(first) or any(
-            is_total_formula(s.formula, r, first_data_row, last_data_row) for s in line
+        if (
+            is_total_label(first)
+            or is_group_total_row([s.raw for s in line])
+            or any(
+                is_total_formula(s.formula, r, first_data_row, last_data_row)
+                for s in line
+            )
         ):
             totals.append(i)
     return totals

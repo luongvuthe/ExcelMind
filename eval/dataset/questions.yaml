@@ -1,0 +1,4594 @@
+# Bộ câu hỏi đánh giá ExcelMind (P7a). Câu synthetic do eval/generator/build.py sinh,
+# đáp án tính bằng code từ dữ liệu gốc. Câu source: real do người dùng tự thêm
+# (được giữ nguyên khi chạy lại build.py). Kiểm tra: eval/tools/validate.py
+- id: 01_bang_diem-q1
+  file: 01_bang_diem.xlsx
+  sheet: Sheet1
+  question: Trung bình điểm giữa kỳ học kỳ 1 của các sinh viên thuộc lớp K66CD là bao nhiêu?
+  answer: 7.33
+  answer_type: number
+  tolerance: 0.01
+  category: aggregate
+  layout: &id001
+  - simple
+  split: test
+  source: synthetic
+  verified: true
+- id: 01_bang_diem-q2
+  file: 01_bang_diem.xlsx
+  sheet: Sheet1
+  question: Điểm cuối kỳ học kỳ 1 của sinh viên Nguyễn Hoài Oanh là bao nhiêu?
+  answer: 9.1
+  answer_type: number
+  tolerance: 0.01
+  category: lookup
+  layout: *id001
+  split: test
+  source: synthetic
+  verified: true
+- id: 01_bang_diem-q3
+  file: 01_bang_diem.xlsx
+  sheet: Sheet1
+  question: Những sinh viên nào thuộc lớp K66CA có xếp loại là Trung bình?
+  answer:
+  - Nguyễn Ngọc Linh
+  - Phan Thu Hà
+  - Phạm Phương Phương
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id001
+  split: test
+  source: synthetic
+  verified: true
+- id: 01_bang_diem-q4
+  file: 01_bang_diem.xlsx
+  sheet: Sheet1
+  question: Trong các sinh viên, sinh viên nào có điểm tổng kết học kỳ 1 cao nhất?
+  answer: Nguyễn Hoài Quân
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id001
+  split: test
+  source: synthetic
+  verified: true
+- id: 01_bang_diem-q5
+  file: 01_bang_diem.xlsx
+  sheet: Sheet1
+  question: Tổng số sinh viên trong lớp K66CD là bao nhiêu?
+  answer: 3
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id001
+  split: test
+  source: synthetic
+  verified: true
+- id: 01_bang_diem-q6
+  file: 01_bang_diem.xlsx
+  sheet: Sheet1
+  question: Bình quân mỗi sinh viên có điểm tổng kết học kỳ 2 là bao nhiêu?
+  answer: 6.88
+  answer_type: number
+  tolerance: 0.01
+  category: aggregate
+  layout: *id001
+  split: test
+  source: synthetic
+  verified: true
+- id: 02_bang_luong-q1
+  file: 02_bang_luong.xlsx
+  sheet: Sheet1
+  question: Đếm số nhân viên thuộc phòng Hành chính có tiền đóng BHXH trên 1.500.000 đồng.
+  answer: 2
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: &id002
+  - simple
+  split: test
+  source: synthetic
+  verified: true
+- id: 02_bang_luong-q2
+  file: 02_bang_luong.xlsx
+  sheet: Sheet1
+  question: 3 nhân viên nào thuộc phòng Hành chính có tiền thưởng lớn nhất?
+  answer:
+  - Nguyễn Anh Dũng
+  - Trần Đức Quyên
+  - Nguyễn Thị Lan
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id002
+  split: test
+  source: synthetic
+  verified: true
+- id: 02_bang_luong-q3
+  file: 02_bang_luong.xlsx
+  sheet: Sheet1
+  question: Tra cứu giúp tôi lương thực lĩnh của nhân viên Hoàng Thị An.
+  answer: 13887500
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id002
+  split: test
+  source: synthetic
+  verified: true
+- id: 02_bang_luong-q4
+  file: 02_bang_luong.xlsx
+  sheet: Sheet1
+  question: Cho biết nhân viên thuộc phòng Nhân sự có lương thực lĩnh nhỏ nhất.
+  answer: Nguyễn Mạnh Minh
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id002
+  split: test
+  source: synthetic
+  verified: true
+- id: 02_bang_luong-q5
+  file: 02_bang_luong.xlsx
+  sheet: Sheet1
+  question: Trung bình tiền thưởng của các nhân viên thuộc phòng Hành chính là bao nhiêu?
+  answer: 2950000
+  answer_type: number
+  tolerance: 1
+  category: aggregate
+  layout: *id002
+  split: test
+  source: synthetic
+  verified: true
+- id: 02_bang_luong-q6
+  file: 02_bang_luong.xlsx
+  sheet: Sheet1
+  question: Đếm số nhân viên thuộc phòng Công nghệ thông tin.
+  answer: 3
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id002
+  split: test
+  source: synthetic
+  verified: true
+- id: 03_doanh_thu-q1
+  file: 03_doanh_thu.xlsx
+  sheet: Doanh thu
+  question: Giữa khu vực Miền Bắc và khu vực Miền Trung, khu vực nào có doanh thu tháng 6 trung bình lớn hơn?
+  answer: Miền Bắc
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: &id003
+  - simple
+  split: test
+  source: synthetic
+  verified: true
+- id: 03_doanh_thu-q2
+  file: 03_doanh_thu.xlsx
+  sheet: Doanh thu
+  question: Liệt kê các chi nhánh có doanh thu tháng 6 cao hơn 1.600 triệu đồng.
+  answer:
+  - Chi nhánh Gò Vấp
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id003
+  split: test
+  source: synthetic
+  verified: true
+- id: 03_doanh_thu-q3
+  file: 03_doanh_thu.xlsx
+  sheet: Doanh thu
+  question: 'Tổng doanh thu 6 tháng của Chi nhánh Hạ Long là bao nhiêu (đơn vị: triệu đồng)?'
+  answer: 3405
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id003
+  split: test
+  source: synthetic
+  verified: true
+- id: 03_doanh_thu-q4
+  file: 03_doanh_thu.xlsx
+  sheet: Doanh thu
+  question: Tổng số chi nhánh trong khu vực Miền Bắc là bao nhiêu?
+  answer: 11
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id003
+  split: test
+  source: synthetic
+  verified: true
+- id: 03_doanh_thu-q5
+  file: 03_doanh_thu.xlsx
+  sheet: Doanh thu
+  question: 'Tổng doanh thu tháng 3 của tất cả các chi nhánh là bao nhiêu (đơn vị: triệu đồng)?'
+  answer: 20231
+  answer_type: number
+  tolerance: 0
+  category: aggregate
+  layout: *id003
+  split: test
+  source: synthetic
+  verified: true
+- id: 04_ton_kho-q1
+  file: 04_ton_kho.xlsx
+  sheet: Nhập xuất tồn
+  question: Liệt kê các vật tư thuộc nhóm Hóa chất có số lượng tồn đầu kỳ dưới 100.
+  answer:
+  - Axit HCl Merck 36%
+  - Natri hydroxit Đức Giang dạng vảy
+  - Javen Gift 20 lít
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: &id004
+  - simple
+  split: test
+  source: synthetic
+  verified: true
+- id: 04_ton_kho-q2
+  file: 04_ton_kho.xlsx
+  sheet: Nhập xuất tồn
+  question: Cho biết vật tư thuộc nhóm Hóa chất có số lượng tồn cuối kỳ lớn nhất.
+  answer: Axit HCl Xilong 36%
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id004
+  split: test
+  source: synthetic
+  verified: true
+- id: 04_ton_kho-q3
+  file: 04_ton_kho.xlsx
+  sheet: Nhập xuất tồn
+  question: Cho biết đơn giá của vật tư Axit HCl Merck 36%.
+  answer: 67000
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id004
+  split: test
+  source: synthetic
+  verified: true
+- id: 04_ton_kho-q4
+  file: 04_ton_kho.xlsx
+  sheet: Nhập xuất tồn
+  question: Trung bình số lượng xuất trong kỳ của các vật tư thuộc nhóm Hóa chất là bao nhiêu?
+  answer: 66.5
+  answer_type: number
+  tolerance: 0.01
+  category: aggregate
+  layout: *id004
+  split: test
+  source: synthetic
+  verified: true
+- id: 05_ngan_sach-q1
+  file: 05_ngan_sach.xlsx
+  sheet: Kinh phí
+  question: Khối Nghiên cứu - Dịch vụ có bao nhiêu đơn vị?
+  answer: 5
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: &id005
+  - simple
+  split: dev
+  source: synthetic
+  verified: true
+- id: 05_ngan_sach-q2
+  file: 05_ngan_sach.xlsx
+  sheet: Kinh phí
+  question: Trong Khối Đào tạo, đơn vị nào có thực hiện chi đầu tư thấp nhất?
+  answer: Khoa Kinh tế
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id005
+  split: dev
+  source: synthetic
+  verified: true
+- id: 05_ngan_sach-q3
+  file: 05_ngan_sach.xlsx
+  sheet: Kinh phí
+  question: 'Cho biết tổng kinh phí kế hoạch của Phòng Công tác sinh viên (đơn vị: triệu đồng).'
+  answer: 2200
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id005
+  split: dev
+  source: synthetic
+  verified: true
+- id: 05_ngan_sach-q4
+  file: 05_ngan_sach.xlsx
+  sheet: Kinh phí
+  question: Liệt kê 4 đơn vị thuộc Khối Quản lý có tổng kinh phí kế hoạch lớn nhất.
+  answer:
+  - Phòng Kế hoạch - Tài chính
+  - Phòng Thanh tra
+  - Phòng Hành chính - Quản trị
+  - Phòng Đào tạo
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id005
+  split: dev
+  source: synthetic
+  verified: true
+- id: 06_khao_sat-q1
+  file: 06_khao_sat.xlsx
+  sheet: Khảo sát
+  question: Phường Trung Hòa có số phiếu đánh giá bình thường bằng bao nhiêu?
+  answer: 49
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: &id006
+  - offset
+  split: dev
+  source: synthetic
+  verified: true
+- id: 06_khao_sat-q2
+  file: 06_khao_sat.xlsx
+  sheet: Khảo sát
+  question: Phường Ngọc Hà hơn Phường Kim Mã bao nhiêu về số phiếu thu về?
+  answer: 84
+  answer_type: number
+  tolerance: 0
+  category: compare
+  layout: *id006
+  split: dev
+  source: synthetic
+  verified: true
+- id: 06_khao_sat-q3
+  file: 06_khao_sat.xlsx
+  sheet: Khảo sát
+  question: Trung bình số phiếu phát ra của các phường thuộc quận Thanh Xuân là bao nhiêu?
+  answer: 336
+  answer_type: number
+  tolerance: 0.01
+  category: aggregate
+  layout: *id006
+  split: dev
+  source: synthetic
+  verified: true
+- id: 06_khao_sat-q4
+  file: 06_khao_sat.xlsx
+  sheet: Khảo sát
+  question: Đếm số phường thuộc quận Hoàn Kiếm.
+  answer: 5
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id006
+  split: dev
+  source: synthetic
+  verified: true
+- id: 06_khao_sat-q5
+  file: 06_khao_sat.xlsx
+  sheet: Khảo sát
+  question: Những phường nào thuộc quận Cầu Giấy có số phiếu phát ra lớn hơn 520?
+  answer:
+  - Phường Dịch Vọng
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id006
+  split: dev
+  source: synthetic
+  verified: true
+- id: 06_khao_sat-q6
+  file: 06_khao_sat.xlsx
+  sheet: Khảo sát
+  question: Phường Mai Dịch có tỉ lệ hài lòng bằng bao nhiêu?
+  answer: 73.1
+  answer_type: percent
+  tolerance: 0.01
+  category: lookup
+  layout: *id006
+  split: dev
+  source: synthetic
+  verified: true
+- id: 07_bang_diem-q1
+  file: 07_bang_diem.xlsx
+  sheet: Sheet1
+  question: Có bao nhiêu sinh viên có xếp loại là Khá?
+  answer: 7
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: &id007
+  - offset
+  - form
+  split: test
+  source: synthetic
+  verified: true
+- id: 07_bang_diem-q2
+  file: 07_bang_diem.xlsx
+  sheet: Sheet1
+  question: Tính điểm giữa kỳ học kỳ 1 bình quân của các sinh viên ở lớp K66CC.
+  answer: 6.45
+  answer_type: number
+  tolerance: 0.01
+  category: aggregate
+  layout: *id007
+  split: test
+  source: synthetic
+  verified: true
+- id: 07_bang_diem-q3
+  file: 07_bang_diem.xlsx
+  sheet: Sheet1
+  question: Sinh viên Lê Tuấn Phúc hơn sinh viên Nguyễn Mạnh Bình bao nhiêu về điểm giữa kỳ học kỳ 1?
+  answer: 0.6
+  answer_type: number
+  tolerance: 0.01
+  category: compare
+  layout: *id007
+  split: test
+  source: synthetic
+  verified: true
+- id: 07_bang_diem-q4
+  file: 07_bang_diem.xlsx
+  sheet: Sheet1
+  question: Kể tên các sinh viên có điểm cuối kỳ học kỳ 2 thấp hơn 5,5.
+  answer:
+  - Đặng Hữu Việt
+  - Lê Tuấn Phúc
+  - Huỳnh Thu Nhi
+  - Ngô Anh Hoa
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id007
+  split: test
+  source: synthetic
+  verified: true
+- id: 07_bang_diem-q5
+  file: 07_bang_diem.xlsx
+  sheet: Sheet1
+  question: Sinh viên Lê Đức Phong thuộc xếp loại nào?
+  answer: Khá
+  answer_type: text
+  tolerance: null
+  category: lookup
+  layout: *id007
+  split: test
+  source: synthetic
+  verified: true
+- id: 08_ton_kho-q1
+  file: 08_ton_kho.xlsx
+  sheet: Nhập xuất tồn
+  question: Tính số lượng xuất trong kỳ bình quân của các vật tư ở nhóm Văn phòng phẩm.
+  answer: 161.5
+  answer_type: number
+  tolerance: 0.01
+  category: aggregate
+  layout: &id008
+  - offset
+  - totals
+  split: dev
+  source: synthetic
+  verified: true
+- id: 08_ton_kho-q2
+  file: 08_ton_kho.xlsx
+  sheet: Nhập xuất tồn
+  question: Có mấy vật tư có số lượng nhập trong kỳ nhỏ hơn 180?
+  answer: 12
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id008
+  split: dev
+  source: synthetic
+  verified: true
+- id: 08_ton_kho-q3
+  file: 08_ton_kho.xlsx
+  sheet: Nhập xuất tồn
+  question: Trong các vật tư, vật tư nào có số lượng tồn đầu kỳ cao nhất?
+  answer: Cờ lê Asaki 17
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id008
+  split: dev
+  source: synthetic
+  verified: true
+- id: 08_ton_kho-q4
+  file: 08_ton_kho.xlsx
+  sheet: Nhập xuất tồn
+  question: Những vật tư nào có đơn giá lớn hơn 200.000 đồng?
+  answer:
+  - Mực in Canon 35A
+  - Thép thanh Việt Úc D10
+  - Thép thanh Hòa Phát D12
+  - Thép thanh Việt Úc D20
+  - Gạch ốp Viglacera 60x60
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id008
+  split: dev
+  source: synthetic
+  verified: true
+- id: 08_ton_kho-q5
+  file: 08_ton_kho.xlsx
+  sheet: Nhập xuất tồn
+  question: Số lượng tồn đầu kỳ của vật tư Cồn Xilong 90 độ là bao nhiêu?
+  answer: 180
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id008
+  split: dev
+  source: synthetic
+  verified: true
+- id: 08_ton_kho-q6
+  file: 08_ton_kho.xlsx
+  sheet: Nhập xuất tồn
+  question: Tính tổng số lượng nhập trong kỳ của các vật tư thuộc nhóm Văn phòng phẩm.
+  answer: 336
+  answer_type: number
+  tolerance: 0
+  category: aggregate
+  layout: *id008
+  split: dev
+  source: synthetic
+  verified: true
+- id: 09_doanh_thu-q1
+  file: 09_doanh_thu.xlsx
+  sheet: Sheet1
+  question: Liệt kê các chi nhánh có loại hình là Đại lý.
+  answer:
+  - Chi nhánh Bình Thạnh
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: &id009
+  - offset
+  - noise
+  split: test
+  source: synthetic
+  verified: true
+- id: 09_doanh_thu-q2
+  file: 09_doanh_thu.xlsx
+  sheet: Sheet1
+  question: Trong khu vực Miền Trung, có mấy chi nhánh có doanh thu tháng 5 dưới 1.000 triệu đồng?
+  answer: 1
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id009
+  split: test
+  source: synthetic
+  verified: true
+- id: 09_doanh_thu-q3
+  file: 09_doanh_thu.xlsx
+  sheet: Sheet1
+  question: Giữa Chi nhánh Bắc Ninh và Chi nhánh Cầu Giấy, chi nhánh nào có doanh thu tháng 2 cao hơn?
+  answer: Chi nhánh Cầu Giấy
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id009
+  split: test
+  source: synthetic
+  verified: true
+- id: 09_doanh_thu-q4
+  file: 09_doanh_thu.xlsx
+  sheet: Sheet1
+  question: 'Cho biết tổng doanh thu 6 tháng của Chi nhánh Quận 1 (đơn vị: triệu đồng).'
+  answer: 8299
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id009
+  split: test
+  source: synthetic
+  verified: true
+- id: 09_doanh_thu-q5
+  file: 09_doanh_thu.xlsx
+  sheet: Sheet1
+  question: 'Tổng doanh thu tháng 5 của khu vực Miền Bắc là bao nhiêu (đơn vị: triệu đồng)?'
+  answer: 4338
+  answer_type: number
+  tolerance: 0
+  category: aggregate
+  layout: *id009
+  split: test
+  source: synthetic
+  verified: true
+- id: 10_ngan_sach-q1
+  file: 10_ngan_sach.xlsx
+  sheet: Sheet1
+  question: Đếm số đơn vị thuộc Khối Đào tạo.
+  answer: 7
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: &id010
+  - offset
+  - multi_header
+  split: test
+  source: synthetic
+  verified: true
+- id: 10_ngan_sach-q2
+  file: 10_ngan_sach.xlsx
+  sheet: Sheet1
+  question: Trong Khối Nghiên cứu - Dịch vụ, đơn vị nào có tổng kinh phí thực hiện lớn nhất?
+  answer: Viện Trí tuệ nhân tạo
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id010
+  split: test
+  source: synthetic
+  verified: true
+- id: 10_ngan_sach-q3
+  file: 10_ngan_sach.xlsx
+  sheet: Sheet1
+  question: Kể tên các đơn vị thuộc Khối Quản lý có tổng kinh phí kế hoạch cao hơn 6.000 triệu đồng.
+  answer:
+  - Phòng Đào tạo
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id010
+  split: test
+  source: synthetic
+  verified: true
+- id: 10_ngan_sach-q4
+  file: 10_ngan_sach.xlsx
+  sheet: Sheet1
+  question: 'Tổng kinh phí kế hoạch của Khối Quản lý là bao nhiêu (đơn vị: triệu đồng)?'
+  answer: 28100
+  answer_type: number
+  tolerance: 0
+  category: aggregate
+  layout: *id010
+  split: test
+  source: synthetic
+  verified: true
+- id: 10_ngan_sach-q5
+  file: 10_ngan_sach.xlsx
+  sheet: Sheet1
+  question: 'Cho biết tổng kinh phí thực hiện của Khoa Công nghệ thông tin (đơn vị: triệu đồng).'
+  answer: 9083
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id010
+  split: test
+  source: synthetic
+  verified: true
+- id: 11_khao_sat-q1
+  file: 11_khao_sat.xlsx
+  sheet: Sheet1
+  question: Phường Cửa Nam có ngày khảo sát là ngày nào?
+  answer: '2025-10-03'
+  answer_type: date
+  tolerance: null
+  category: lookup
+  layout: &id011
+  - offset
+  - vn_formats
+  split: test
+  source: synthetic
+  verified: true
+- id: 11_khao_sat-q2
+  file: 11_khao_sat.xlsx
+  sheet: Sheet1
+  question: Số phiếu đánh giá bình thường của Phường Ô Chợ Dừa cao hơn Phường Kim Liên bao nhiêu?
+  answer: 8
+  answer_type: number
+  tolerance: 0
+  category: compare
+  layout: *id011
+  split: test
+  source: synthetic
+  verified: true
+- id: 11_khao_sat-q3
+  file: 11_khao_sat.xlsx
+  sheet: Sheet1
+  question: Quận Hoàn Kiếm có bao nhiêu phường?
+  answer: 3
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id011
+  split: test
+  source: synthetic
+  verified: true
+- id: 11_khao_sat-q4
+  file: 11_khao_sat.xlsx
+  sheet: Sheet1
+  question: Những phường nào thuộc quận Đống Đa có số phiếu rất hài lòng lớn hơn 200?
+  answer:
+  - Phường Ô Chợ Dừa
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id011
+  split: test
+  source: synthetic
+  verified: true
+- id: 11_khao_sat-q5
+  file: 11_khao_sat.xlsx
+  sheet: Sheet1
+  question: Số phiếu rất hài lòng của Phường Cửa Nam là bao nhiêu?
+  answer: 121
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id011
+  split: test
+  source: synthetic
+  verified: true
+- id: 12_bang_luong-q1
+  file: 12_bang_luong.xlsx
+  sheet: Bảng lương
+  question: Tính lương cơ bản bình quân của các nhân viên ở phòng Hành chính.
+  answer: 11720000
+  answer_type: number
+  tolerance: 1
+  category: aggregate
+  layout: &id012
+  - merged_rows
+  split: dev
+  source: synthetic
+  verified: true
+- id: 12_bang_luong-q2
+  file: 12_bang_luong.xlsx
+  sheet: Bảng lương
+  question: Kể tên các nhân viên có chức vụ là Trưởng phòng.
+  answer:
+  - Nguyễn Hữu Trang
+  - Nguyễn Ngọc Trang
+  - Trần Quang Hòa
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id012
+  split: dev
+  source: synthetic
+  verified: true
+- id: 12_bang_luong-q3
+  file: 12_bang_luong.xlsx
+  sheet: Bảng lương
+  question: Chênh lệch lương cơ bản giữa nhân viên Nguyễn Minh Huy và nhân viên Lê Ngọc Phong là bao nhiêu?
+  answer: 9300000
+  answer_type: number
+  tolerance: 0
+  category: compare
+  layout: *id012
+  split: dev
+  source: synthetic
+  verified: true
+- id: 12_bang_luong-q4
+  file: 12_bang_luong.xlsx
+  sheet: Bảng lương
+  question: Có bao nhiêu nhân viên thuộc phòng Hành chính có chức vụ là Trưởng phòng?
+  answer: 1
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id012
+  split: dev
+  source: synthetic
+  verified: true
+- id: 13_ton_kho-q1
+  file: 13_ton_kho.xlsx
+  sheet: Nhập xuất tồn
+  question: Những vật tư nào có số lượng xuất trong kỳ dưới 50?
+  answer:
+  - Mực in Canon 12A
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: &id013
+  - merged_rows
+  - totals
+  split: test
+  source: synthetic
+  verified: true
+- id: 13_ton_kho-q2
+  file: 13_ton_kho.xlsx
+  sheet: Nhập xuất tồn
+  question: Nhóm Hóa chất có bao nhiêu vật tư?
+  answer: 3
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id013
+  split: test
+  source: synthetic
+  verified: true
+- id: 13_ton_kho-q3
+  file: 13_ton_kho.xlsx
+  sheet: Nhập xuất tồn
+  question: Tổng giá trị tồn cuối kỳ của nhóm Vật tư xây dựng là bao nhiêu?
+  answer: 136009500
+  answer_type: number
+  tolerance: 0
+  category: aggregate
+  layout: *id013
+  split: test
+  source: synthetic
+  verified: true
+- id: 13_ton_kho-q4
+  file: 13_ton_kho.xlsx
+  sheet: Nhập xuất tồn
+  question: 'So sánh tổng số lượng tồn cuối kỳ của nhóm Văn phòng phẩm và nhóm Vật tư xây dựng: bên nào cao hơn?'
+  answer: Văn phòng phẩm
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id013
+  split: test
+  source: synthetic
+  verified: true
+- id: 13_ton_kho-q5
+  file: 13_ton_kho.xlsx
+  sheet: Nhập xuất tồn
+  question: Giá trị tồn cuối kỳ của vật tư Javen Vietchem 20 lít là bao nhiêu?
+  answer: 6877000
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id013
+  split: test
+  source: synthetic
+  verified: true
+- id: 13_ton_kho-q6
+  file: 13_ton_kho.xlsx
+  sheet: Nhập xuất tồn
+  question: 5 vật tư nào có số lượng xuất trong kỳ lớn nhất?
+  answer:
+  - Bút bi Hồng Hà xanh
+  - Thép thanh Việt Úc D20
+  - Nước cất Xilong 2 lần
+  - Clo viên Hóa chất Sài Gòn 90%
+  - Quạt trần Vinawind 5 cánh
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id013
+  split: test
+  source: synthetic
+  verified: true
+- id: 14_bang_luong-q1
+  file: 14_bang_luong.xlsx
+  sheet: Sheet1
+  question: Trong phòng Kỹ thuật, nhân viên nào có tiền thưởng lớn nhất?
+  answer: Huỳnh Văn Yến
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: &id014
+  - merged_rows
+  - multi_header
+  split: dev
+  source: synthetic
+  verified: true
+- id: 14_bang_luong-q2
+  file: 14_bang_luong.xlsx
+  sheet: Sheet1
+  question: Tổng số nhân viên trong phòng Kỹ thuật là bao nhiêu?
+  answer: 7
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id014
+  split: dev
+  source: synthetic
+  verified: true
+- id: 14_bang_luong-q3
+  file: 14_bang_luong.xlsx
+  sheet: Sheet1
+  question: Tính tổng lương cơ bản của toàn bộ nhân viên.
+  answer: 360100000
+  answer_type: number
+  tolerance: 0
+  category: aggregate
+  layout: *id014
+  split: dev
+  source: synthetic
+  verified: true
+- id: 14_bang_luong-q4
+  file: 14_bang_luong.xlsx
+  sheet: Sheet1
+  question: Kể tên 3 nhân viên thuộc phòng Kinh doanh có tiền thưởng lớn nhất.
+  answer:
+  - Trần Xuân Oanh
+  - Huỳnh Gia Hiền
+  - Nguyễn Tuấn Quân
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id014
+  split: dev
+  source: synthetic
+  verified: true
+- id: 14_bang_luong-q5
+  file: 14_bang_luong.xlsx
+  sheet: Sheet1
+  question: Lương thực lĩnh của nhân viên Nguyễn Thu Nhung là bao nhiêu?
+  answer: 10023500
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id014
+  split: dev
+  source: synthetic
+  verified: true
+- id: 15_khao_sat-q1
+  file: 15_khao_sat.xlsx
+  sheet: Sheet1
+  question: Tính số phiếu thu về bình quân của các phường ở quận Cầu Giấy.
+  answer: 332
+  answer_type: number
+  tolerance: 0.01
+  category: aggregate
+  layout: &id015
+  - merged_rows
+  - form
+  - totals
+  split: test
+  source: synthetic
+  verified: true
+- id: 15_khao_sat-q2
+  file: 15_khao_sat.xlsx
+  sheet: Sheet1
+  question: Chênh lệch số phiếu thu về giữa Phường Nghĩa Tân và Phường Yên Hòa là bao nhiêu?
+  answer: 59
+  answer_type: number
+  tolerance: 0
+  category: compare
+  layout: *id015
+  split: test
+  source: synthetic
+  verified: true
+- id: 15_khao_sat-q3
+  file: 15_khao_sat.xlsx
+  sheet: Sheet1
+  question: Đếm số phường thuộc quận Cầu Giấy có số phiếu rất hài lòng nhỏ hơn 100.
+  answer: 4
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id015
+  split: test
+  source: synthetic
+  verified: true
+- id: 15_khao_sat-q4
+  file: 15_khao_sat.xlsx
+  sheet: Sheet1
+  question: Phường Hàng Trống thuộc quận nào?
+  answer: Hoàn Kiếm
+  answer_type: text
+  tolerance: null
+  category: lookup
+  layout: *id015
+  split: test
+  source: synthetic
+  verified: true
+- id: 15_khao_sat-q5
+  file: 15_khao_sat.xlsx
+  sheet: Sheet1
+  question: Kể tên 3 phường có tỉ lệ hài lòng cao nhất.
+  answer:
+  - Phường Nghĩa Tân
+  - Phường Hàng Đào
+  - Phường Hàng Trống
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id015
+  split: test
+  source: synthetic
+  verified: true
+- id: 16_ngan_sach-q1
+  file: 16_ngan_sach.xlsx
+  sheet: Kinh phí
+  question: 'Tổng thực hiện chi đầu tư của Khối Nghiên cứu - Dịch vụ là bao nhiêu (đơn vị: triệu đồng)?'
+  answer: 9548
+  answer_type: number
+  tolerance: 0
+  category: aggregate
+  layout: &id016
+  - merged_rows
+  - noise
+  split: test
+  source: synthetic
+  verified: true
+- id: 16_ngan_sach-q2
+  file: 16_ngan_sach.xlsx
+  sheet: Kinh phí
+  question: Tổng số đơn vị trong Khối Nghiên cứu - Dịch vụ là bao nhiêu?
+  answer: 5
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id016
+  split: test
+  source: synthetic
+  verified: true
+- id: 16_ngan_sach-q3
+  file: 16_ngan_sach.xlsx
+  sheet: Kinh phí
+  question: Trong Khối Nghiên cứu - Dịch vụ, đơn vị nào có kế hoạch chi thường xuyên cao nhất?
+  answer: Trung tâm Ngoại ngữ
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id016
+  split: test
+  source: synthetic
+  verified: true
+- id: 16_ngan_sach-q4
+  file: 16_ngan_sach.xlsx
+  sheet: Kinh phí
+  question: 'Phòng Công tác sinh viên có thực hiện chi đầu tư bằng bao nhiêu (đơn vị: triệu đồng)?'
+  answer: 848
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id016
+  split: test
+  source: synthetic
+  verified: true
+- id: 16_ngan_sach-q5
+  file: 16_ngan_sach.xlsx
+  sheet: Kinh phí
+  question: Liệt kê các đơn vị thuộc Khối Đào tạo có thực hiện chi thường xuyên cao hơn 4.000 triệu đồng.
+  answer:
+  - Khoa Công nghệ thông tin
+  - Khoa Điện tử viễn thông
+  - Khoa Vật lý kỹ thuật
+  - Khoa Kinh tế
+  - Khoa Toán - Tin
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id016
+  split: test
+  source: synthetic
+  verified: true
+- id: 17_bang_diem-q1
+  file: 17_bang_diem.xlsx
+  sheet: Sheet1
+  question: Sinh viên Nguyễn Tuấn Phúc có ngày sinh là ngày nào?
+  answer: '2005-03-13'
+  answer_type: date
+  tolerance: null
+  category: lookup
+  layout: &id017
+  - merged_rows
+  - vn_formats
+  split: test
+  source: synthetic
+  verified: true
+- id: 17_bang_diem-q2
+  file: 17_bang_diem.xlsx
+  sheet: Sheet1
+  question: Tổng số sinh viên trong lớp K66CC là bao nhiêu?
+  answer: 8
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id017
+  split: test
+  source: synthetic
+  verified: true
+- id: 17_bang_diem-q3
+  file: 17_bang_diem.xlsx
+  sheet: Sheet1
+  question: Tính điểm giữa kỳ học kỳ 2 bình quân của các sinh viên ở lớp K67CC.
+  answer: 6.94
+  answer_type: number
+  tolerance: 0.01
+  category: aggregate
+  layout: *id017
+  split: test
+  source: synthetic
+  verified: true
+- id: 17_bang_diem-q4
+  file: 17_bang_diem.xlsx
+  sheet: Sheet1
+  question: Trong các sinh viên thuộc lớp K67CB, sinh viên nào có điểm cuối kỳ học kỳ 1 cao nhất?
+  answer: Phạm Gia Hạnh
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id017
+  split: test
+  source: synthetic
+  verified: true
+- id: 17_bang_diem-q5
+  file: 17_bang_diem.xlsx
+  sheet: Sheet1
+  question: Điểm giữa kỳ học kỳ 2 của sinh viên Phạm Gia Hạnh là bao nhiêu?
+  answer: 10
+  answer_type: number
+  tolerance: 0.01
+  category: lookup
+  layout: *id017
+  split: test
+  source: synthetic
+  verified: true
+- id: 17_bang_diem-q6
+  file: 17_bang_diem.xlsx
+  sheet: Sheet1
+  question: Liệt kê các sinh viên thuộc lớp K67CC có điểm cuối kỳ học kỳ 2 trên 7,8.
+  answer:
+  - Phạm Thùy Hoa
+  - Lê Tuấn Nhi
+  - Đặng Ngọc Vinh
+  - Lê Ngọc Đạt
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id017
+  split: test
+  source: synthetic
+  verified: true
+- id: 18_doanh_thu-q1
+  file: 18_doanh_thu.xlsx
+  sheet: Doanh thu
+  question: Trong khu vực Miền Bắc, chi nhánh nào có doanh thu tháng 3 thấp nhất?
+  answer: Chi nhánh Long Biên
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: &id018
+  - merged_rows
+  - offset
+  - multi_header
+  - totals
+  split: test
+  source: synthetic
+  verified: true
+- id: 18_doanh_thu-q2
+  file: 18_doanh_thu.xlsx
+  sheet: Doanh thu
+  question: Số chi nhánh thuộc khu vực Miền Nam có loại hình là Đại lý là bao nhiêu?
+  answer: 1
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id018
+  split: test
+  source: synthetic
+  verified: true
+- id: 18_doanh_thu-q3
+  file: 18_doanh_thu.xlsx
+  sheet: Doanh thu
+  question: 'Tổng doanh thu tháng 1 của khu vực Miền Bắc là bao nhiêu (đơn vị: triệu đồng)?'
+  answer: 5737
+  answer_type: number
+  tolerance: 0
+  category: aggregate
+  layout: *id018
+  split: test
+  source: synthetic
+  verified: true
+- id: 18_doanh_thu-q4
+  file: 18_doanh_thu.xlsx
+  sheet: Doanh thu
+  question: Kể tên 5 chi nhánh có doanh thu tháng 3 lớn nhất.
+  answer:
+  - Chi nhánh Hội An
+  - Chi nhánh Thanh Hóa
+  - Chi nhánh Huế
+  - Chi nhánh Đống Đa
+  - Chi nhánh Bắc Ninh
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id018
+  split: test
+  source: synthetic
+  verified: true
+- id: 19_bang_diem-q1
+  file: 19_bang_diem.xlsx
+  sheet: Sheet1
+  question: Điểm cuối kỳ học kỳ 2 trung bình của tất cả các sinh viên là bao nhiêu?
+  answer: 6.97
+  answer_type: number
+  tolerance: 0.01
+  category: aggregate
+  layout: &id019
+  - multi_header
+  split: test
+  source: synthetic
+  verified: true
+- id: 19_bang_diem-q2
+  file: 19_bang_diem.xlsx
+  sheet: Sheet1
+  question: Tổng số sinh viên trong lớp K67CD là bao nhiêu?
+  answer: 7
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id019
+  split: test
+  source: synthetic
+  verified: true
+- id: 19_bang_diem-q3
+  file: 19_bang_diem.xlsx
+  sheet: Sheet1
+  question: Sinh viên Huỳnh Ngọc Tuấn hay sinh viên Huỳnh Quang Anh có điểm giữa kỳ học kỳ 2 lớn hơn?
+  answer: Huỳnh Quang Anh
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id019
+  split: test
+  source: synthetic
+  verified: true
+- id: 19_bang_diem-q4
+  file: 19_bang_diem.xlsx
+  sheet: Sheet1
+  question: Cho biết xếp loại của sinh viên Nguyễn Hoài Trang.
+  answer: Giỏi
+  answer_type: text
+  tolerance: null
+  category: lookup
+  layout: *id019
+  split: test
+  source: synthetic
+  verified: true
+- id: 19_bang_diem-q5
+  file: 19_bang_diem.xlsx
+  sheet: Sheet1
+  question: Kể tên 5 sinh viên có điểm cuối kỳ học kỳ 2 nhỏ nhất.
+  answer:
+  - Nguyễn Quang Hạnh
+  - Phạm Thị Chi
+  - Nguyễn Bảo Trang
+  - Huỳnh Ngọc Tuấn
+  - Trần Thị Phương
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id019
+  split: test
+  source: synthetic
+  verified: true
+- id: 19_bang_diem-q6
+  file: 19_bang_diem.xlsx
+  sheet: Sheet1
+  question: Lớp K67CD có điểm tổng kết học kỳ 1 trung bình là bao nhiêu?
+  answer: 7.3
+  answer_type: number
+  tolerance: 0.01
+  category: aggregate
+  layout: *id019
+  split: test
+  source: synthetic
+  verified: true
+- id: 20_khao_sat-q1
+  file: 20_khao_sat.xlsx
+  sheet: Khảo sát
+  question: Có bao nhiêu phường thuộc quận Đống Đa có số phiếu rất hài lòng nhỏ hơn 200?
+  answer: 6
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: &id020
+  - multi_header
+  - totals
+  split: test
+  source: synthetic
+  verified: true
+- id: 20_khao_sat-q2
+  file: 20_khao_sat.xlsx
+  sheet: Khảo sát
+  question: Phường nào có số phiếu đánh giá bình thường thấp nhất?
+  answer: Phường Phan Chu Trinh
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id020
+  split: test
+  source: synthetic
+  verified: true
+- id: 20_khao_sat-q3
+  file: 20_khao_sat.xlsx
+  sheet: Khảo sát
+  question: Số phiếu thu về của Phường Hàng Bạc là bao nhiêu?
+  answer: 327
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id020
+  split: test
+  source: synthetic
+  verified: true
+- id: 20_khao_sat-q4
+  file: 20_khao_sat.xlsx
+  sheet: Khảo sát
+  question: Quận Hoàn Kiếm có tổng số phiếu không hài lòng là bao nhiêu?
+  answer: 103
+  answer_type: number
+  tolerance: 0
+  category: aggregate
+  layout: *id020
+  split: test
+  source: synthetic
+  verified: true
+- id: 20_khao_sat-q5
+  file: 20_khao_sat.xlsx
+  sheet: Khảo sát
+  question: Kể tên 4 phường có tỉ lệ hài lòng lớn nhất.
+  answer:
+  - Phường Phan Chu Trinh
+  - Phường Khâm Thiên
+  - Phường Kim Mã
+  - Phường Ô Chợ Dừa
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id020
+  split: test
+  source: synthetic
+  verified: true
+- id: 20_khao_sat-q6
+  file: 20_khao_sat.xlsx
+  sheet: Khảo sát
+  question: Số phường thuộc quận Hoàn Kiếm có số phiếu thu về vượt quá 330 là bao nhiêu?
+  answer: 3
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id020
+  split: test
+  source: synthetic
+  verified: true
+- id: 21_doanh_thu-q1
+  file: 21_doanh_thu.xlsx
+  sheet: Doanh thu
+  question: 'Tổng doanh thu 6 tháng của Chi nhánh Hạ Long là bao nhiêu (đơn vị: triệu đồng)?'
+  answer: 1085
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: &id021
+  - multi_header
+  - vn_formats
+  split: dev
+  source: synthetic
+  verified: true
+- id: 21_doanh_thu-q2
+  file: 21_doanh_thu.xlsx
+  sheet: Doanh thu
+  question: Cho biết chi nhánh có doanh thu tháng 5 cao nhất.
+  answer: Chi nhánh Quận 1
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id021
+  split: dev
+  source: synthetic
+  verified: true
+- id: 21_doanh_thu-q3
+  file: 21_doanh_thu.xlsx
+  sheet: Doanh thu
+  question: Những chi nhánh nào có doanh thu tháng 1 vượt quá 1.200 triệu đồng?
+  answer:
+  - Chi nhánh Hà Đông
+  - Chi nhánh Buôn Ma Thuột
+  - Chi nhánh Quận 1
+  - Chi nhánh Tân Bình
+  - Chi nhánh Cần Thơ
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id021
+  split: dev
+  source: synthetic
+  verified: true
+- id: 21_doanh_thu-q4
+  file: 21_doanh_thu.xlsx
+  sheet: Doanh thu
+  question: Đếm số chi nhánh có doanh thu tháng 4 thấp hơn 675 triệu đồng.
+  answer: 15
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id021
+  split: dev
+  source: synthetic
+  verified: true
+- id: 21_doanh_thu-q5
+  file: 21_doanh_thu.xlsx
+  sheet: Doanh thu
+  question: 'Cho biết doanh thu tháng 3 của Chi nhánh Đà Lạt (đơn vị: triệu đồng).'
+  answer: 851
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id021
+  split: dev
+  source: synthetic
+  verified: true
+- id: 22_ton_kho-q1
+  file: 22_ton_kho.xlsx
+  sheet: Nhập xuất tồn
+  question: Đơn giá trung bình của tất cả các vật tư là bao nhiêu?
+  answer: 234318
+  answer_type: number
+  tolerance: 1
+  category: aggregate
+  layout: &id022
+  - multi_header
+  - noise
+  split: test
+  source: synthetic
+  verified: true
+- id: 22_ton_kho-q2
+  file: 22_ton_kho.xlsx
+  sheet: Nhập xuất tồn
+  question: 'Nhóm vật tư nào có tổng giá trị tồn cuối kỳ lớn hơn: Vật tư xây dựng hay Dụng cụ cơ khí?'
+  answer: Vật tư xây dựng
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id022
+  split: test
+  source: synthetic
+  verified: true
+- id: 22_ton_kho-q3
+  file: 22_ton_kho.xlsx
+  sheet: Nhập xuất tồn
+  question: Những vật tư nào thuộc nhóm Vật tư xây dựng có giá trị tồn cuối kỳ cao hơn 200.000.000 đồng?
+  answer:
+  - Sơn nước Nippon 18 lít
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id022
+  split: test
+  source: synthetic
+  verified: true
+- id: 22_ton_kho-q4
+  file: 22_ton_kho.xlsx
+  sheet: Nhập xuất tồn
+  question: Nhóm Hóa chất có bao nhiêu vật tư?
+  answer: 3
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id022
+  split: test
+  source: synthetic
+  verified: true
+- id: 23_bang_luong-q1
+  file: 23_bang_luong.xlsx
+  sheet: Sheet1
+  question: Tiền đóng BHXH của nhân viên Bùi Quang Hùng cao hơn nhân viên Phạm Thùy Minh bao nhiêu?
+  answer: 157500
+  answer_type: number
+  tolerance: 0
+  category: compare
+  layout: &id023
+  - multi_header
+  - large
+  split: dev
+  source: synthetic
+  verified: true
+- id: 23_bang_luong-q2
+  file: 23_bang_luong.xlsx
+  sheet: Sheet1
+  question: Phòng Hành chính có tổng lương cơ bản là bao nhiêu?
+  answer: 3748800000
+  answer_type: number
+  tolerance: 0
+  category: aggregate
+  layout: *id023
+  split: dev
+  source: synthetic
+  verified: true
+- id: 23_bang_luong-q3
+  file: 23_bang_luong.xlsx
+  sheet: Sheet1
+  question: Số nhân viên có chức vụ là Phó phòng là bao nhiêu?
+  answer: 7
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id023
+  split: dev
+  source: synthetic
+  verified: true
+- id: 23_bang_luong-q4
+  file: 23_bang_luong.xlsx
+  sheet: Sheet1
+  question: Liệt kê các nhân viên thuộc phòng Kinh doanh có chức vụ là Trưởng phòng.
+  answer:
+  - Lê Minh Quyên
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id023
+  split: dev
+  source: synthetic
+  verified: true
+- id: 23_bang_luong-q5
+  file: 23_bang_luong.xlsx
+  sheet: Sheet1
+  question: Nhân viên Lê Ngọc My có tiền thưởng bằng bao nhiêu?
+  answer: 1600000
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id023
+  split: dev
+  source: synthetic
+  verified: true
+- id: 24_ngan_sach-q1
+  file: 24_ngan_sach.xlsx
+  sheet: Kinh phí
+  question: 'So sánh kế hoạch chi đầu tư trung bình của Khối Đào tạo và Khối Nghiên cứu - Dịch vụ: bên nào cao hơn?'
+  answer: Khối Đào tạo
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: &id024
+  - multi_table
+  split: dev
+  source: synthetic
+  verified: true
+- id: 24_ngan_sach-q2
+  file: 24_ngan_sach.xlsx
+  sheet: Kinh phí
+  question: 'Tính tổng thực hiện chi thường xuyên của toàn bộ đơn vị (đơn vị: triệu đồng).'
+  answer: 44655
+  answer_type: number
+  tolerance: 0
+  category: aggregate
+  layout: *id024
+  split: dev
+  source: synthetic
+  verified: true
+- id: 24_ngan_sach-q3
+  file: 24_ngan_sach.xlsx
+  sheet: Kinh phí
+  question: Có bao nhiêu đơn vị thuộc Khối Đào tạo có thực hiện chi thường xuyên cao hơn 5.000 triệu đồng?
+  answer: 1
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id024
+  split: dev
+  source: synthetic
+  verified: true
+- id: 24_ngan_sach-q4
+  file: 24_ngan_sach.xlsx
+  sheet: Kinh phí
+  question: Khoa Công nghệ thông tin thuộc khối nào?
+  answer: Khối Đào tạo
+  answer_type: text
+  tolerance: null
+  category: lookup
+  layout: *id024
+  split: dev
+  source: synthetic
+  verified: true
+- id: 24_ngan_sach-q5
+  file: 24_ngan_sach.xlsx
+  sheet: Kinh phí
+  question: Liệt kê 3 đơn vị thuộc Khối Đào tạo có tổng kinh phí kế hoạch lớn nhất.
+  answer:
+  - Khoa Cơ học kỹ thuật
+  - Khoa Kinh tế
+  - Khoa Ngoại ngữ
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id024
+  split: dev
+  source: synthetic
+  verified: true
+- id: 24_ngan_sach-q6
+  file: 24_ngan_sach.xlsx
+  sheet: Kinh phí
+  question: Giữa Khoa Công nghệ thông tin và Phòng Tổ chức cán bộ, đơn vị nào có tổng kinh phí thực hiện cao hơn?
+  answer: Phòng Tổ chức cán bộ
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id024
+  split: dev
+  source: synthetic
+  verified: true
+- id: 25_bang_diem-q1
+  file: 25_bang_diem.xlsx
+  sheet: Bảng điểm
+  question: Trung bình điểm tổng kết học kỳ 2 của các sinh viên thuộc lớp K66CA là bao nhiêu?
+  answer: 7.13
+  answer_type: number
+  tolerance: 0.01
+  category: aggregate
+  layout: &id025
+  - multi_table
+  split: test
+  source: synthetic
+  verified: true
+- id: 25_bang_diem-q2
+  file: 25_bang_diem.xlsx
+  sheet: Bảng điểm
+  question: Có bao nhiêu sinh viên thuộc lớp K66CA có điểm cuối kỳ học kỳ 1 trên 6?
+  answer: 7
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id025
+  split: test
+  source: synthetic
+  verified: true
+- id: 25_bang_diem-q3
+  file: 25_bang_diem.xlsx
+  sheet: Bảng điểm
+  question: Cho biết sinh viên thuộc lớp K67CC có điểm cuối kỳ học kỳ 2 cao nhất.
+  answer: Nguyễn Hữu Khoa
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id025
+  split: test
+  source: synthetic
+  verified: true
+- id: 25_bang_diem-q4
+  file: 25_bang_diem.xlsx
+  sheet: Bảng điểm
+  question: Cho biết điểm giữa kỳ học kỳ 1 của sinh viên Vũ Hữu Long.
+  answer: 6.9
+  answer_type: number
+  tolerance: 0.01
+  category: lookup
+  layout: *id025
+  split: test
+  source: synthetic
+  verified: true
+- id: 25_bang_diem-q5
+  file: 25_bang_diem.xlsx
+  sheet: Bảng điểm
+  question: Liệt kê các sinh viên có điểm tổng kết học kỳ 1 lớn hơn 8,5.
+  answer:
+  - Nguyễn Hữu Khoa
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id025
+  split: test
+  source: synthetic
+  verified: true
+- id: 26_bang_luong-q1
+  file: 26_bang_luong.xlsx
+  sheet: Bảng lương
+  question: Tính trung bình phụ cấp của toàn bộ nhân viên.
+  answer: 1780000
+  answer_type: number
+  tolerance: 1
+  category: aggregate
+  layout: &id026
+  - multi_table
+  - totals
+  split: test
+  source: synthetic
+  verified: true
+- id: 26_bang_luong-q2
+  file: 26_bang_luong.xlsx
+  sheet: Bảng lương
+  question: Nhân viên nào có phụ cấp thấp nhất?
+  answer: Trần Mạnh Long
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id026
+  split: test
+  source: synthetic
+  verified: true
+- id: 26_bang_luong-q3
+  file: 26_bang_luong.xlsx
+  sheet: Bảng lương
+  question: Tiền thưởng của nhân viên Lê Xuân Hạnh là bao nhiêu?
+  answer: 3600000
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id026
+  split: test
+  source: synthetic
+  verified: true
+- id: 26_bang_luong-q4
+  file: 26_bang_luong.xlsx
+  sheet: Bảng lương
+  question: Trong phòng Kinh doanh, có mấy nhân viên có lương thực lĩnh thấp hơn 15.000.000 đồng?
+  answer: 5
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id026
+  split: test
+  source: synthetic
+  verified: true
+- id: 26_bang_luong-q5
+  file: 26_bang_luong.xlsx
+  sheet: Bảng lương
+  question: Liệt kê các nhân viên có chức vụ là Chuyên viên.
+  answer:
+  - Lê Ngọc Đạt
+  - Lê Văn Hậu
+  - Nguyễn Thu Bình
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id026
+  split: test
+  source: synthetic
+  verified: true
+- id: 26_bang_luong-q6
+  file: 26_bang_luong.xlsx
+  sheet: Bảng lương
+  question: Phòng Kinh doanh có tổng tiền đóng BHXH là bao nhiêu?
+  answer: 10552500
+  answer_type: number
+  tolerance: 0
+  category: aggregate
+  layout: *id026
+  split: test
+  source: synthetic
+  verified: true
+- id: 27_doanh_thu-q1
+  file: 27_doanh_thu.xlsx
+  sheet: Doanh thu
+  question: Kể tên 4 chi nhánh thuộc khu vực Miền Nam có doanh thu tháng 5 lớn nhất.
+  answer:
+  - Chi nhánh Bình Thạnh
+  - Chi nhánh Biên Hòa
+  - Chi nhánh Thủ Dầu Một
+  - Chi nhánh Cần Thơ
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: &id027
+  - multi_table
+  - form
+  split: test
+  source: synthetic
+  verified: true
+- id: 27_doanh_thu-q2
+  file: 27_doanh_thu.xlsx
+  sheet: Doanh thu
+  question: Chi nhánh Hải Phòng thuộc loại hình nào?
+  answer: Đại lý
+  answer_type: text
+  tolerance: null
+  category: lookup
+  layout: *id027
+  split: test
+  source: synthetic
+  verified: true
+- id: 27_doanh_thu-q3
+  file: 27_doanh_thu.xlsx
+  sheet: Doanh thu
+  question: Chi nhánh nào có doanh thu tháng 3 cao nhất?
+  answer: Chi nhánh Thái Nguyên
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id027
+  split: test
+  source: synthetic
+  verified: true
+- id: 27_doanh_thu-q4
+  file: 27_doanh_thu.xlsx
+  sheet: Doanh thu
+  question: Có bao nhiêu chi nhánh thuộc khu vực Miền Trung có doanh thu tháng 6 nhỏ hơn 1.000 triệu đồng?
+  answer: 5
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id027
+  split: test
+  source: synthetic
+  verified: true
+- id: 28_ton_kho-q1
+  file: 28_ton_kho.xlsx
+  sheet: Sheet1
+  question: Tính tổng giá trị tồn cuối kỳ của toàn bộ vật tư.
+  answer: 414003500
+  answer_type: number
+  tolerance: 0
+  category: aggregate
+  layout: &id028
+  - multi_table
+  - noise
+  split: test
+  source: synthetic
+  verified: true
+- id: 28_ton_kho-q2
+  file: 28_ton_kho.xlsx
+  sheet: Sheet1
+  question: Trong nhóm Dụng cụ cơ khí, có mấy vật tư có số lượng tồn cuối kỳ cao hơn 250?
+  answer: 2
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id028
+  split: test
+  source: synthetic
+  verified: true
+- id: 28_ton_kho-q3
+  file: 28_ton_kho.xlsx
+  sheet: Sheet1
+  question: Giữa vật tư Bulong Thành Đạt M12 và vật tư Axit HCl Đức Giang 10%, vật tư nào có giá trị tồn cuối kỳ cao hơn?
+  answer: Bulong Thành Đạt M12
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id028
+  split: test
+  source: synthetic
+  verified: true
+- id: 28_ton_kho-q4
+  file: 28_ton_kho.xlsx
+  sheet: Sheet1
+  question: Cho biết đơn giá của vật tư Sổ ghi chép Klong 300 trang.
+  answer: 57000
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id028
+  split: test
+  source: synthetic
+  verified: true
+- id: 28_ton_kho-q5
+  file: 28_ton_kho.xlsx
+  sheet: Sheet1
+  question: Kể tên 3 vật tư thuộc nhóm Dụng cụ cơ khí có số lượng nhập trong kỳ cao nhất.
+  answer:
+  - Bulong Thành Đạt M12
+  - Đá cắt Hải Dương 355mm
+  - Đá cắt Bosch 100mm
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id028
+  split: test
+  source: synthetic
+  verified: true
+- id: 29_ngan_sach-q1
+  file: 29_ngan_sach.xlsx
+  sheet: Sheet1
+  question: 'Tính tổng kinh phí thực hiện của các đơn vị thuộc Khối Nghiên cứu - Dịch vụ (đơn vị: triệu đồng).'
+  answer: 42080
+  answer_type: number
+  tolerance: 0
+  category: aggregate
+  layout: &id029
+  - multi_table
+  - multi_header
+  split: dev
+  source: synthetic
+  verified: true
+- id: 29_ngan_sach-q2
+  file: 29_ngan_sach.xlsx
+  sheet: Sheet1
+  question: 'Cho biết thực hiện chi đầu tư của Viện Công nghệ thông tin (đơn vị: triệu đồng).'
+  answer: 262
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id029
+  split: dev
+  source: synthetic
+  verified: true
+- id: 29_ngan_sach-q3
+  file: 29_ngan_sach.xlsx
+  sheet: Sheet1
+  question: Những đơn vị nào có tổng kinh phí thực hiện trên 10.400 triệu đồng?
+  answer:
+  - Trung tâm Ngoại ngữ
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id029
+  split: dev
+  source: synthetic
+  verified: true
+- id: 29_ngan_sach-q4
+  file: 29_ngan_sach.xlsx
+  sheet: Sheet1
+  question: Có bao nhiêu đơn vị thuộc Khối Đào tạo có tỉ lệ thực hiện cao hơn 95%?
+  answer: 2
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id029
+  split: dev
+  source: synthetic
+  verified: true
+- id: 29_ngan_sach-q5
+  file: 29_ngan_sach.xlsx
+  sheet: Sheet1
+  question: Cho biết đơn vị thuộc Khối Đào tạo có thực hiện chi thường xuyên nhỏ nhất.
+  answer: Khoa Cơ học kỹ thuật
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id029
+  split: dev
+  source: synthetic
+  verified: true
+- id: 29_ngan_sach-q6
+  file: 29_ngan_sach.xlsx
+  sheet: Sheet1
+  question: 'Khối Nghiên cứu - Dịch vụ có tổng thực hiện chi đầu tư là bao nhiêu (đơn vị: triệu đồng)?'
+  answer: 12599
+  answer_type: number
+  tolerance: 0
+  category: aggregate
+  layout: *id029
+  split: dev
+  source: synthetic
+  verified: true
+- id: 30_khao_sat-q1
+  file: 30_khao_sat.xlsx
+  sheet: Khảo sát
+  question: Phường Phương Liệt có ngày khảo sát là ngày nào?
+  answer: '2025-09-08'
+  answer_type: date
+  tolerance: null
+  category: lookup
+  layout: &id030
+  - multi_table
+  - vn_formats
+  split: test
+  source: synthetic
+  verified: true
+- id: 30_khao_sat-q2
+  file: 30_khao_sat.xlsx
+  sheet: Khảo sát
+  question: Số phường thuộc quận Hoàn Kiếm có số phiếu hài lòng vượt quá 190 là bao nhiêu?
+  answer: 2
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id030
+  split: test
+  source: synthetic
+  verified: true
+- id: 30_khao_sat-q3
+  file: 30_khao_sat.xlsx
+  sheet: Khảo sát
+  question: Chênh lệch số phiếu đánh giá bình thường giữa Phường Phan Chu Trinh và Phường Nghĩa Đô là bao nhiêu?
+  answer: 149
+  answer_type: number
+  tolerance: 0
+  category: compare
+  layout: *id030
+  split: test
+  source: synthetic
+  verified: true
+- id: 30_khao_sat-q4
+  file: 30_khao_sat.xlsx
+  sheet: Khảo sát
+  question: Phường Lý Thái Tổ có số phiếu không hài lòng bằng bao nhiêu?
+  answer: 11
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id030
+  split: test
+  source: synthetic
+  verified: true
+- id: 30_khao_sat-q5
+  file: 30_khao_sat.xlsx
+  sheet: Khảo sát
+  question: Kể tên 4 phường có số phiếu đánh giá bình thường thấp nhất.
+  answer:
+  - Phường Nghĩa Đô
+  - Phường Hạ Đình
+  - Phường Lý Thái Tổ
+  - Phường Phương Liệt
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id030
+  split: test
+  source: synthetic
+  verified: true
+- id: 31_bang_diem-q1
+  file: 31_bang_diem.xlsx
+  sheet: Sheet1
+  question: Điểm tổng kết học kỳ 2 trung bình của tất cả các sinh viên là bao nhiêu?
+  answer: 6.9
+  answer_type: number
+  tolerance: 0.01
+  category: aggregate
+  layout: &id031
+  - form
+  split: dev
+  source: synthetic
+  verified: true
+- id: 31_bang_diem-q2
+  file: 31_bang_diem.xlsx
+  sheet: Sheet1
+  question: Kể tên các sinh viên thuộc lớp K67CB có điểm cuối kỳ học kỳ 2 lớn hơn 5.
+  answer:
+  - Nguyễn Xuân Phương
+  - Nguyễn Thùy Hòa
+  - Hồ Quang Thành
+  - Nguyễn Quang Trung
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id031
+  split: dev
+  source: synthetic
+  verified: true
+- id: 31_bang_diem-q3
+  file: 31_bang_diem.xlsx
+  sheet: Sheet1
+  question: Đếm số sinh viên có điểm tổng kết học kỳ 2 trên 7.
+  answer: 9
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id031
+  split: dev
+  source: synthetic
+  verified: true
+- id: 31_bang_diem-q4
+  file: 31_bang_diem.xlsx
+  sheet: Sheet1
+  question: 'Lớp nào có điểm giữa kỳ học kỳ 1 trung bình lớn hơn: K66CB hay K67CB?'
+  answer: K67CB
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id031
+  split: dev
+  source: synthetic
+  verified: true
+- id: 31_bang_diem-q5
+  file: 31_bang_diem.xlsx
+  sheet: Sheet1
+  question: Điểm cuối kỳ học kỳ 2 của sinh viên Lê Minh Huy là bao nhiêu?
+  answer: 6.8
+  answer_type: number
+  tolerance: 0.01
+  category: lookup
+  layout: *id031
+  split: dev
+  source: synthetic
+  verified: true
+- id: 32_bang_luong-q1
+  file: 32_bang_luong.xlsx
+  sheet: Bảng lương
+  question: Kể tên các nhân viên thuộc phòng Công nghệ thông tin có lương cơ bản nhỏ hơn 8.000.000 đồng.
+  answer:
+  - Nguyễn Anh Nga
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: &id032
+  - form
+  - vn_formats
+  split: test
+  source: synthetic
+  verified: true
+- id: 32_bang_luong-q2
+  file: 32_bang_luong.xlsx
+  sheet: Bảng lương
+  question: Phòng Công nghệ thông tin có lương thực lĩnh trung bình là bao nhiêu?
+  answer: 15468400
+  answer_type: number
+  tolerance: 1
+  category: aggregate
+  layout: *id032
+  split: test
+  source: synthetic
+  verified: true
+- id: 32_bang_luong-q3
+  file: 32_bang_luong.xlsx
+  sheet: Bảng lương
+  question: Có bao nhiêu nhân viên thuộc phòng Công nghệ thông tin có chức vụ là Phó phòng?
+  answer: 1
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id032
+  split: test
+  source: synthetic
+  verified: true
+- id: 32_bang_luong-q4
+  file: 32_bang_luong.xlsx
+  sheet: Bảng lương
+  question: Nhân viên Nguyễn Thu Trung hay nhân viên Vũ Văn Kiên có tiền thưởng lớn hơn?
+  answer: Vũ Văn Kiên
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id032
+  split: test
+  source: synthetic
+  verified: true
+- id: 33_doanh_thu-q1
+  file: 33_doanh_thu.xlsx
+  sheet: Doanh thu
+  question: 'Cộng doanh thu tháng 5 của tất cả chi nhánh lại thì được bao nhiêu (đơn vị: triệu đồng)?'
+  answer: 13201
+  answer_type: number
+  tolerance: 0
+  category: aggregate
+  layout: &id033
+  - form
+  - noise
+  split: test
+  source: synthetic
+  verified: true
+- id: 33_doanh_thu-q2
+  file: 33_doanh_thu.xlsx
+  sheet: Doanh thu
+  question: Chi nhánh nào có doanh thu tháng 6 lớn nhất?
+  answer: Chi nhánh Thanh Hóa
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id033
+  split: test
+  source: synthetic
+  verified: true
+- id: 33_doanh_thu-q3
+  file: 33_doanh_thu.xlsx
+  sheet: Doanh thu
+  question: 'Tra cứu giúp tôi doanh thu tháng 3 của Chi nhánh Hoàn Kiếm (đơn vị: triệu đồng).'
+  answer: 455
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id033
+  split: test
+  source: synthetic
+  verified: true
+- id: 33_doanh_thu-q4
+  file: 33_doanh_thu.xlsx
+  sheet: Doanh thu
+  question: Tổng số chi nhánh trong khu vực Miền Nam là bao nhiêu?
+  answer: 10
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id033
+  split: test
+  source: synthetic
+  verified: true
+- id: 33_doanh_thu-q5
+  file: 33_doanh_thu.xlsx
+  sheet: Doanh thu
+  question: Liệt kê các chi nhánh thuộc khu vực Miền Trung có loại hình là Siêu thị mini.
+  answer:
+  - Chi nhánh Đà Nẵng
+  - Chi nhánh Vinh
+  - Chi nhánh Thanh Hóa
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id033
+  split: test
+  source: synthetic
+  verified: true
+- id: 34_ton_kho-q1
+  file: 34_ton_kho.xlsx
+  sheet: Sheet1
+  question: Nhóm Dụng cụ cơ khí có đơn giá trung bình là bao nhiêu?
+  answer: 57143
+  answer_type: number
+  tolerance: 1
+  category: aggregate
+  layout: &id034
+  - form
+  - multi_header
+  split: test
+  source: synthetic
+  verified: true
+- id: 34_ton_kho-q2
+  file: 34_ton_kho.xlsx
+  sheet: Sheet1
+  question: Kể tên các vật tư thuộc nhóm Văn phòng phẩm có số lượng tồn đầu kỳ trên 200.
+  answer:
+  - Bút dạ quang Stabilo vàng
+  - File còng Kingjim 7cm
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id034
+  split: test
+  source: synthetic
+  verified: true
+- id: 34_ton_kho-q3
+  file: 34_ton_kho.xlsx
+  sheet: Sheet1
+  question: Trong các vật tư thuộc nhóm Văn phòng phẩm, vật tư nào có giá trị tồn cuối kỳ lớn nhất?
+  answer: Bút dạ quang Stabilo vàng
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id034
+  split: test
+  source: synthetic
+  verified: true
+- id: 34_ton_kho-q4
+  file: 34_ton_kho.xlsx
+  sheet: Sheet1
+  question: Cho biết số lượng xuất trong kỳ của vật tư Đá cắt Hải Dương 125mm.
+  answer: 115
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id034
+  split: test
+  source: synthetic
+  verified: true
+- id: 34_ton_kho-q5
+  file: 34_ton_kho.xlsx
+  sheet: Sheet1
+  question: Có bao nhiêu vật tư thuộc nhóm Văn phòng phẩm có đơn vị tính là quyển?
+  answer: 1
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id034
+  split: test
+  source: synthetic
+  verified: true
+- id: 34_ton_kho-q6
+  file: 34_ton_kho.xlsx
+  sheet: Sheet1
+  question: Tính tổng số lượng tồn cuối kỳ của các vật tư thuộc nhóm Dụng cụ cơ khí.
+  answer: 1254
+  answer_type: number
+  tolerance: 0
+  category: aggregate
+  layout: *id034
+  split: test
+  source: synthetic
+  verified: true
+- id: 35_khao_sat-q1
+  file: 35_khao_sat.xlsx
+  sheet: Khảo sát
+  question: Số phường có số phiếu hài lòng lớn hơn 120 là bao nhiêu?
+  answer: 15
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: &id035
+  - totals
+  split: test
+  source: synthetic
+  verified: true
+- id: 35_khao_sat-q2
+  file: 35_khao_sat.xlsx
+  sheet: Khảo sát
+  question: Tỉ lệ hài lòng của Phường Điện Biên là bao nhiêu?
+  answer: 84.9
+  answer_type: percent
+  tolerance: 0.01
+  category: lookup
+  layout: *id035
+  split: test
+  source: synthetic
+  verified: true
+- id: 35_khao_sat-q3
+  file: 35_khao_sat.xlsx
+  sheet: Khảo sát
+  question: Tính số phiếu thu về bình quân của các phường ở quận Đống Đa.
+  answer: 373.17
+  answer_type: number
+  tolerance: 0.01
+  category: aggregate
+  layout: *id035
+  split: test
+  source: synthetic
+  verified: true
+- id: 35_khao_sat-q4
+  file: 35_khao_sat.xlsx
+  sheet: Khảo sát
+  question: Kể tên 4 phường thuộc quận Đống Đa có số phiếu hài lòng cao nhất.
+  answer:
+  - Phường Láng Hạ
+  - Phường Cát Linh
+  - Phường Hàng Bột
+  - Phường Kim Liên
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id035
+  split: test
+  source: synthetic
+  verified: true
+- id: 35_khao_sat-q5
+  file: 35_khao_sat.xlsx
+  sheet: Khảo sát
+  question: 'So sánh tổng số phiếu đánh giá bình thường của quận Thanh Xuân và quận Ba Đình: bên nào cao hơn?'
+  answer: Thanh Xuân
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id035
+  split: test
+  source: synthetic
+  verified: true
+- id: 35_khao_sat-q6
+  file: 35_khao_sat.xlsx
+  sheet: Khảo sát
+  question: Số phường thuộc quận Hoàn Kiếm có số phiếu hài lòng cao hơn 140 là bao nhiêu?
+  answer: 1
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id035
+  split: test
+  source: synthetic
+  verified: true
+- id: 36_ngan_sach-q1
+  file: 36_ngan_sach.xlsx
+  sheet: Sheet1
+  question: Giữa Khối Quản lý và Khối Đào tạo, khối nào có tổng thực hiện chi thường xuyên lớn hơn?
+  answer: Khối Đào tạo
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: &id036
+  - totals
+  - vn_formats
+  split: test
+  source: synthetic
+  verified: true
+- id: 36_ngan_sach-q2
+  file: 36_ngan_sach.xlsx
+  sheet: Sheet1
+  question: 'Tính tổng kinh phí thực hiện bình quân của các đơn vị ở Khối Quản lý (đơn vị: triệu đồng).'
+  answer: 3787
+  answer_type: number
+  tolerance: 1
+  category: aggregate
+  layout: *id036
+  split: test
+  source: synthetic
+  verified: true
+- id: 36_ngan_sach-q3
+  file: 36_ngan_sach.xlsx
+  sheet: Sheet1
+  question: 'Viện Công nghệ thông tin có kế hoạch chi đầu tư bằng bao nhiêu (đơn vị: triệu đồng)?'
+  answer: 4100
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id036
+  split: test
+  source: synthetic
+  verified: true
+- id: 36_ngan_sach-q4
+  file: 36_ngan_sach.xlsx
+  sheet: Sheet1
+  question: Liệt kê 4 đơn vị có thực hiện chi đầu tư cao nhất.
+  answer:
+  - Phòng Tổ chức cán bộ
+  - Khoa Cơ học kỹ thuật
+  - Khoa Kinh tế
+  - Khoa Ngoại ngữ
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id036
+  split: test
+  source: synthetic
+  verified: true
+- id: 36_ngan_sach-q5
+  file: 36_ngan_sach.xlsx
+  sheet: Sheet1
+  question: Trong Khối Đào tạo, đơn vị nào có thực hiện chi đầu tư cao nhất?
+  answer: Khoa Cơ học kỹ thuật
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id036
+  split: test
+  source: synthetic
+  verified: true
+- id: 37_doanh_thu-q1
+  file: 37_doanh_thu.xlsx
+  sheet: Doanh thu
+  question: 'Cộng doanh thu tháng 3 của tất cả chi nhánh lại thì được bao nhiêu (đơn vị: triệu đồng)?'
+  answer: 8901
+  answer_type: number
+  tolerance: 0
+  category: aggregate
+  layout: &id037
+  - totals
+  - noise
+  split: test
+  source: synthetic
+  verified: true
+- id: 37_doanh_thu-q2
+  file: 37_doanh_thu.xlsx
+  sheet: Doanh thu
+  question: Đếm số chi nhánh có loại hình "Cửa hàng".
+  answer: 8
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id037
+  split: test
+  source: synthetic
+  verified: true
+- id: 37_doanh_thu-q3
+  file: 37_doanh_thu.xlsx
+  sheet: Doanh thu
+  question: Kể tên các chi nhánh có doanh thu tháng 5 thấp hơn 360 triệu đồng.
+  answer:
+  - Chi nhánh Cầu Giấy
+  - Chi nhánh Long Biên
+  - Chi nhánh Thanh Hóa
+  - Chi nhánh Gò Vấp
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id037
+  split: test
+  source: synthetic
+  verified: true
+- id: 37_doanh_thu-q4
+  file: 37_doanh_thu.xlsx
+  sheet: Doanh thu
+  question: 'Tra cứu giúp tôi doanh thu tháng 2 của Chi nhánh Long Xuyên (đơn vị: triệu đồng).'
+  answer: 350
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id037
+  split: test
+  source: synthetic
+  verified: true
+- id: 38_bang_luong-q1
+  file: 38_bang_luong.xlsx
+  sheet: Sheet1
+  question: Kể tên các nhân viên thuộc phòng Marketing có lương thực lĩnh nhỏ hơn 7.860.000 đồng.
+  answer:
+  - Phan Thị Tâm
+  - Hoàng Mạnh Mai
+  - Võ Thùy Hà
+  - Bùi Minh Hòa
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: &id038
+  - totals
+  - large
+  split: dev
+  source: synthetic
+  verified: true
+- id: 38_bang_luong-q2
+  file: 38_bang_luong.xlsx
+  sheet: Sheet1
+  question: 'So sánh tiền thưởng của nhân viên Hoàng Thị Tâm với nhân viên Lê Minh Lộc: nhân viên nào cao hơn?'
+  answer: Hoàng Thị Tâm
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id038
+  split: dev
+  source: synthetic
+  verified: true
+- id: 38_bang_luong-q3
+  file: 38_bang_luong.xlsx
+  sheet: Sheet1
+  question: Có bao nhiêu nhân viên thuộc phòng Kế toán có số ngày công dưới 23,5?
+  answer: 76
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id038
+  split: dev
+  source: synthetic
+  verified: true
+- id: 38_bang_luong-q4
+  file: 38_bang_luong.xlsx
+  sheet: Sheet1
+  question: Nhân viên Phạm Thanh Định thuộc chức vụ nào?
+  answer: Nhân viên
+  answer_type: text
+  tolerance: null
+  category: lookup
+  layout: *id038
+  split: dev
+  source: synthetic
+  verified: true
+- id: 38_bang_luong-q5
+  file: 38_bang_luong.xlsx
+  sheet: Sheet1
+  question: Bình quân mỗi nhân viên có số ngày công là bao nhiêu?
+  answer: 23.44
+  answer_type: number
+  tolerance: 0.01
+  category: aggregate
+  layout: *id038
+  split: dev
+  source: synthetic
+  verified: true
+- id: 39_ton_kho-q1
+  file: 39_ton_kho.xlsx
+  sheet: Sheet1
+  question: Trung bình đơn giá của các vật tư thuộc nhóm Văn phòng phẩm là bao nhiêu?
+  answer: 255600
+  answer_type: number
+  tolerance: 1
+  category: aggregate
+  layout: &id039
+  - vn_formats
+  split: dev
+  source: synthetic
+  verified: true
+- id: 39_ton_kho-q2
+  file: 39_ton_kho.xlsx
+  sheet: Sheet1
+  question: Kể tên 4 vật tư có số lượng tồn cuối kỳ cao nhất.
+  answer:
+  - Công tắc Schneider đơn
+  - Thép thanh Việt Nhật D12
+  - Natri hydroxit Vietchem dạng vảy
+  - Javen Vietchem 20 lít
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id039
+  split: dev
+  source: synthetic
+  verified: true
+- id: 39_ton_kho-q3
+  file: 39_ton_kho.xlsx
+  sheet: Sheet1
+  question: Vật tư Thép thanh Việt Nhật D12 hay vật tư Cồn Xilong 70 độ có số lượng xuất trong kỳ lớn hơn?
+  answer: Cồn Xilong 70 độ
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id039
+  split: dev
+  source: synthetic
+  verified: true
+- id: 39_ton_kho-q4
+  file: 39_ton_kho.xlsx
+  sheet: Sheet1
+  question: Số lượng tồn cuối kỳ của vật tư Kẹp giấy Plus vừa là bao nhiêu?
+  answer: 157
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id039
+  split: dev
+  source: synthetic
+  verified: true
+- id: 40_ngan_sach-q1
+  file: 40_ngan_sach.xlsx
+  sheet: Kinh phí
+  question: 'Trung bình tổng kinh phí kế hoạch của các đơn vị thuộc Khối Đào tạo là bao nhiêu (đơn vị: triệu đồng)?'
+  answer: 7975
+  answer_type: number
+  tolerance: 1
+  category: aggregate
+  layout: &id040
+  - vn_formats
+  - noise
+  split: test
+  source: synthetic
+  verified: true
+- id: 40_ngan_sach-q2
+  file: 40_ngan_sach.xlsx
+  sheet: Kinh phí
+  question: Đếm số đơn vị thuộc Khối Nghiên cứu - Dịch vụ có thực hiện chi thường xuyên vượt quá 3.000 triệu đồng.
+  answer: 1
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id040
+  split: test
+  source: synthetic
+  verified: true
+- id: 40_ngan_sach-q3
+  file: 40_ngan_sach.xlsx
+  sheet: Kinh phí
+  question: Khối Đào tạo có tỉ lệ thực hiện trung bình là bao nhiêu?
+  answer: 86.03
+  answer_type: percent
+  tolerance: 0.01
+  category: aggregate
+  layout: *id040
+  split: test
+  source: synthetic
+  verified: true
+- id: 40_ngan_sach-q4
+  file: 40_ngan_sach.xlsx
+  sheet: Kinh phí
+  question: Chênh lệch tỉ lệ thực hiện giữa Khoa Công nghệ thông tin và Viện Công nghệ thông tin là bao nhiêu?
+  answer: 17.7
+  answer_type: percent
+  tolerance: 0.01
+  category: compare
+  layout: *id040
+  split: test
+  source: synthetic
+  verified: true
+- id: 40_ngan_sach-q5
+  file: 40_ngan_sach.xlsx
+  sheet: Kinh phí
+  question: 'Khoa Toán - Tin có thực hiện chi đầu tư bằng bao nhiêu (đơn vị: triệu đồng)?'
+  answer: 3270
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id040
+  split: test
+  source: synthetic
+  verified: true
+- id: 40_ngan_sach-q6
+  file: 40_ngan_sach.xlsx
+  sheet: Kinh phí
+  question: 3 đơn vị nào có thực hiện chi thường xuyên lớn nhất?
+  answer:
+  - Khoa Ngoại ngữ
+  - Khoa Toán - Tin
+  - Khoa Công nghệ thông tin
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id040
+  split: test
+  source: synthetic
+  verified: true
+- id: 41_bang_diem-q1
+  file: 41_bang_diem.xlsx
+  sheet: Bảng điểm
+  question: Cho biết ngày sinh của sinh viên Lê Minh Nam.
+  answer: '2005-11-11'
+  answer_type: date
+  tolerance: null
+  category: lookup
+  layout: &id041
+  - vn_formats
+  - large
+  split: test
+  source: synthetic
+  verified: true
+- id: 41_bang_diem-q2
+  file: 41_bang_diem.xlsx
+  sheet: Bảng điểm
+  question: Đếm số sinh viên thuộc lớp K67CB.
+  answer: 135
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id041
+  split: test
+  source: synthetic
+  verified: true
+- id: 41_bang_diem-q3
+  file: 41_bang_diem.xlsx
+  sheet: Bảng điểm
+  question: Trong các sinh viên thuộc lớp K67CB, sinh viên nào có điểm cuối kỳ học kỳ 2 thấp nhất?
+  answer: Nguyễn Thùy Hiếu
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id041
+  split: test
+  source: synthetic
+  verified: true
+- id: 41_bang_diem-q4
+  file: 41_bang_diem.xlsx
+  sheet: Bảng điểm
+  question: Những sinh viên nào có điểm tổng kết học kỳ 2 cao hơn 9,9?
+  answer:
+  - Trần Kim Tuấn
+  - Nguyễn Đức Thắng
+  - Lê Gia My
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id041
+  split: test
+  source: synthetic
+  verified: true
+- id: 42_khao_sat-q1
+  file: 42_khao_sat.xlsx
+  sheet:
+  - Khảo sát
+  - Cán bộ phụ trách
+  question: Quận Cầu Giấy có tổng số phiếu thu về chênh lệch bao nhiêu so với chỉ tiêu số phiếu?
+  answer: 190
+  answer_type: number
+  tolerance: 0
+  category: cross_sheet
+  layout: &id042
+  - multi_sheet
+  split: dev
+  source: synthetic
+  verified: true
+- id: 42_khao_sat-q2
+  file: 42_khao_sat.xlsx
+  sheet:
+  - Khảo sát
+  - Cán bộ phụ trách
+  question: Chênh lệch giữa chỉ tiêu số phiếu của quận Cầu Giấy và tổng số phiếu thu về là bao nhiêu?
+  answer: 190
+  answer_type: number
+  tolerance: 0
+  category: cross_sheet
+  layout: *id042
+  split: dev
+  source: synthetic
+  verified: true
+- id: 42_khao_sat-q3
+  file: 42_khao_sat.xlsx
+  sheet:
+  - Khảo sát
+  - Cán bộ phụ trách
+  question: Ai là cán bộ phụ trách của quận có Phường Nhân Chính?
+  answer: Hoàng Mạnh Chi
+  answer_type: text
+  tolerance: null
+  category: cross_sheet
+  layout: *id042
+  split: dev
+  source: synthetic
+  verified: true
+- id: 42_khao_sat-q4
+  file: 42_khao_sat.xlsx
+  sheet: Khảo sát
+  question: Tra cứu giúp tôi tỉ lệ hài lòng của Phường Cửa Nam.
+  answer: 77.8
+  answer_type: percent
+  tolerance: 0.01
+  category: lookup
+  layout: *id042
+  split: dev
+  source: synthetic
+  verified: true
+- id: 42_khao_sat-q5
+  file: 42_khao_sat.xlsx
+  sheet: Khảo sát
+  question: Cho biết phường thuộc quận Thanh Xuân có số phiếu thu về lớn nhất.
+  answer: Phường Khương Trung
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id042
+  split: dev
+  source: synthetic
+  verified: true
+- id: 42_khao_sat-q6
+  file: 42_khao_sat.xlsx
+  sheet: Khảo sát
+  question: Có mấy phường có số phiếu đánh giá bình thường trên 73,5?
+  answer: 6
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id042
+  split: dev
+  source: synthetic
+  verified: true
+- id: 43_bang_diem-q1
+  file: 43_bang_diem.xlsx
+  sheet:
+  - Bảng điểm
+  - Thông tin lớp
+  question: Sinh viên Dương Kim Phong thuộc lớp do ai chủ nhiệm?
+  answer: Phạm Công Hùng
+  answer_type: text
+  tolerance: null
+  category: cross_sheet
+  layout: &id043
+  - multi_sheet
+  - large
+  split: test
+  source: synthetic
+  verified: true
+- id: 43_bang_diem-q2
+  file: 43_bang_diem.xlsx
+  sheet:
+  - Bảng điểm
+  - Thông tin lớp
+  question: Lớp mà Hoàng Thùy Phúc chủ nhiệm có mấy sinh viên?
+  answer: 65
+  answer_type: number
+  tolerance: 0
+  category: cross_sheet
+  layout: *id043
+  split: test
+  source: synthetic
+  verified: true
+- id: 43_bang_diem-q3
+  file: 43_bang_diem.xlsx
+  sheet:
+  - Bảng điểm
+  - Thông tin lớp
+  question: Tính điểm cuối kỳ học kỳ 2 bình quân của các sinh viên ở lớp do Hoàng Mạnh Đạt chủ nhiệm.
+  answer: 6.8
+  answer_type: number
+  tolerance: 0.01
+  category: cross_sheet
+  layout: *id043
+  split: test
+  source: synthetic
+  verified: true
+- id: 43_bang_diem-q4
+  file: 43_bang_diem.xlsx
+  sheet: Bảng điểm
+  question: Cho biết điểm tổng kết học kỳ 1 của sinh viên Nguyễn Thùy Trang.
+  answer: 8.24
+  answer_type: number
+  tolerance: 0.01
+  category: lookup
+  layout: *id043
+  split: test
+  source: synthetic
+  verified: true
+- id: 43_bang_diem-q5
+  file: 43_bang_diem.xlsx
+  sheet: Bảng điểm
+  question: Giữa lớp K67CA và lớp K66CB, lớp nào có điểm tổng kết học kỳ 1 trung bình lớn hơn?
+  answer: K66CB
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id043
+  split: test
+  source: synthetic
+  verified: true
+- id: 44_ngan_sach-q1
+  file: 44_ngan_sach.xlsx
+  sheet:
+  - Kinh phí
+  - Lãnh đạo phụ trách
+  question: Khoa Vật lý kỹ thuật thuộc khối do ai phụ trách?
+  answer: Lê Thùy Cường
+  answer_type: text
+  tolerance: null
+  category: cross_sheet
+  layout: &id044
+  - multi_sheet
+  - totals
+  split: dev
+  source: synthetic
+  verified: true
+- id: 44_ngan_sach-q2
+  file: 44_ngan_sach.xlsx
+  sheet:
+  - Kinh phí
+  - Lãnh đạo phụ trách
+  question: 'Khối mà Lý Phương Huy là phó hiệu trưởng phụ trách có thực hiện chi đầu tư trung bình là bao nhiêu (đơn vị: triệu đồng)?'
+  answer: 2072
+  answer_type: number
+  tolerance: 1
+  category: cross_sheet
+  layout: *id044
+  split: dev
+  source: synthetic
+  verified: true
+- id: 44_ngan_sach-q3
+  file: 44_ngan_sach.xlsx
+  sheet:
+  - Kinh phí
+  - Lãnh đạo phụ trách
+  question: Trung tâm Thông tin - Thư viện thuộc khối do ai phụ trách?
+  answer: Trần Đức Phong
+  answer_type: text
+  tolerance: null
+  category: cross_sheet
+  layout: *id044
+  split: dev
+  source: synthetic
+  verified: true
+- id: 44_ngan_sach-q4
+  file: 44_ngan_sach.xlsx
+  sheet: Kinh phí
+  question: Trong các đơn vị thuộc Khối Quản lý, đơn vị nào có thực hiện chi thường xuyên cao nhất?
+  answer: Phòng Thanh tra
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id044
+  split: dev
+  source: synthetic
+  verified: true
+- id: 44_ngan_sach-q5
+  file: 44_ngan_sach.xlsx
+  sheet: Kinh phí
+  question: 'Tra cứu giúp tôi kế hoạch chi đầu tư của Khoa Vật lý kỹ thuật (đơn vị: triệu đồng).'
+  answer: 1700
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id044
+  split: dev
+  source: synthetic
+  verified: true
+- id: 45_doanh_thu-q1
+  file: 45_doanh_thu.xlsx
+  sheet:
+  - Doanh thu
+  - Chỉ tiêu khu vực
+  question: 'Tính tổng doanh thu tháng 3 của khu vực mà Trần Phương Kiên là giám đốc khu vực (đơn vị: triệu đồng).'
+  answer: 5523
+  answer_type: number
+  tolerance: 0
+  category: cross_sheet
+  layout: &id045
+  - multi_sheet
+  - merged_rows
+  split: test
+  source: synthetic
+  verified: true
+- id: 45_doanh_thu-q2
+  file: 45_doanh_thu.xlsx
+  sheet:
+  - Doanh thu
+  - Chỉ tiêu khu vực
+  question: 'Tổng doanh thu tháng 2 của các chi nhánh thuộc khu vực do Trần Phương Kiên phụ trách là bao nhiêu (đơn vị: triệu đồng)?'
+  answer: 5355
+  answer_type: number
+  tolerance: 0
+  category: cross_sheet
+  layout: *id045
+  split: test
+  source: synthetic
+  verified: true
+- id: 45_doanh_thu-q3
+  file: 45_doanh_thu.xlsx
+  sheet:
+  - Doanh thu
+  - Chỉ tiêu khu vực
+  question: 'Tổng doanh thu tháng 6 của các chi nhánh thuộc khu vực do Lê Tuấn Thắng phụ trách là bao nhiêu (đơn vị: triệu đồng)?'
+  answer: 5142
+  answer_type: number
+  tolerance: 0
+  category: cross_sheet
+  layout: *id045
+  split: test
+  source: synthetic
+  verified: true
+- id: 45_doanh_thu-q4
+  file: 45_doanh_thu.xlsx
+  sheet: Doanh thu
+  question: Giữa Chi nhánh Thanh Hóa và Chi nhánh Quận 3, chi nhánh nào có tổng doanh thu 6 tháng cao hơn?
+  answer: Chi nhánh Quận 3
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id045
+  split: test
+  source: synthetic
+  verified: true
+- id: 45_doanh_thu-q5
+  file: 45_doanh_thu.xlsx
+  sheet: Doanh thu
+  question: 'Cho biết doanh thu tháng 6 của Chi nhánh Thanh Hóa (đơn vị: triệu đồng).'
+  answer: 952
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id045
+  split: test
+  source: synthetic
+  verified: true
+- id: 46_ton_kho-q1
+  file: 46_ton_kho.xlsx
+  sheet:
+  - Nhập xuất tồn
+  - Kho
+  question: Trung bình số lượng nhập trong kỳ của các vật tư thuộc nhóm vật tư do Hoàng Công Vân phụ trách là bao nhiêu?
+  answer: 68.43
+  answer_type: number
+  tolerance: 0.01
+  category: cross_sheet
+  layout: &id046
+  - multi_sheet
+  - multi_header
+  split: test
+  source: synthetic
+  verified: true
+- id: 46_ton_kho-q2
+  file: 46_ton_kho.xlsx
+  sheet:
+  - Nhập xuất tồn
+  - Kho
+  question: Chênh lệch giữa hạn mức tồn kho của nhóm Văn phòng phẩm và tổng giá trị tồn cuối kỳ thực tế là bao nhiêu?
+  answer: 396500
+  answer_type: number
+  tolerance: 0
+  category: cross_sheet
+  layout: *id046
+  split: test
+  source: synthetic
+  verified: true
+- id: 46_ton_kho-q3
+  file: 46_ton_kho.xlsx
+  sheet:
+  - Nhập xuất tồn
+  - Kho
+  question: Đếm số vật tư trong nhóm vật tư do Phạm Thị Thảo phụ trách.
+  answer: 12
+  answer_type: number
+  tolerance: 0
+  category: cross_sheet
+  layout: *id046
+  split: test
+  source: synthetic
+  verified: true
+- id: 46_ton_kho-q4
+  file: 46_ton_kho.xlsx
+  sheet: Nhập xuất tồn
+  question: Cho biết vật tư thuộc nhóm Văn phòng phẩm có giá trị tồn cuối kỳ thấp nhất.
+  answer: Kẹp giấy Deli nhỏ
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id046
+  split: test
+  source: synthetic
+  verified: true
+- id: 46_ton_kho-q5
+  file: 46_ton_kho.xlsx
+  sheet: Nhập xuất tồn
+  question: Tra cứu giúp tôi số lượng tồn đầu kỳ của vật tư Ống nhựa Bình Minh phi 34.
+  answer: 291
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id046
+  split: test
+  source: synthetic
+  verified: true
+- id: 47_khao_sat-q1
+  file: 47_khao_sat.xlsx
+  sheet:
+  - Khảo sát
+  - Cán bộ phụ trách
+  question: Phường Khương Trung thuộc quận do ai phụ trách?
+  answer: Bùi Hoài Trang
+  answer_type: text
+  tolerance: null
+  category: cross_sheet
+  layout: &id047
+  - multi_sheet
+  - form
+  split: test
+  source: synthetic
+  verified: true
+- id: 47_khao_sat-q2
+  file: 47_khao_sat.xlsx
+  sheet:
+  - Khảo sát
+  - Cán bộ phụ trách
+  question: Quận Ba Đình có tổng số phiếu thu về chênh lệch bao nhiêu so với chỉ tiêu số phiếu?
+  answer: 140
+  answer_type: number
+  tolerance: 0
+  category: cross_sheet
+  layout: *id047
+  split: test
+  source: synthetic
+  verified: true
+- id: 47_khao_sat-q3
+  file: 47_khao_sat.xlsx
+  sheet:
+  - Khảo sát
+  - Cán bộ phụ trách
+  question: Tính số phiếu thu về bình quân của các phường ở quận do Nguyễn Minh Ngân phụ trách.
+  answer: 329
+  answer_type: number
+  tolerance: 0.01
+  category: cross_sheet
+  layout: *id047
+  split: test
+  source: synthetic
+  verified: true
+- id: 47_khao_sat-q4
+  file: 47_khao_sat.xlsx
+  sheet: Khảo sát
+  question: 'Quận nào có số phiếu hài lòng trung bình lớn hơn: Thanh Xuân hay Ba Đình?'
+  answer: Thanh Xuân
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id047
+  split: test
+  source: synthetic
+  verified: true
+- id: 47_khao_sat-q5
+  file: 47_khao_sat.xlsx
+  sheet: Khảo sát
+  question: Cho biết tỉ lệ hài lòng của Phường Khương Đình.
+  answer: 85.1
+  answer_type: percent
+  tolerance: 0.01
+  category: lookup
+  layout: *id047
+  split: test
+  source: synthetic
+  verified: true
+- id: 48_bang_luong-q1
+  file: 48_bang_luong.xlsx
+  sheet:
+  - Bảng lương
+  - Phòng ban
+  question: Trung bình số ngày công của các nhân viên thuộc phòng do Trần Ngọc Lâm phụ trách là bao nhiêu?
+  answer: 23.29
+  answer_type: number
+  tolerance: 0.01
+  category: cross_sheet
+  layout: &id048
+  - multi_sheet
+  - multi_table
+  split: test
+  source: synthetic
+  verified: true
+- id: 48_bang_luong-q2
+  file: 48_bang_luong.xlsx
+  sheet:
+  - Bảng lương
+  - Phòng ban
+  question: Đếm số nhân viên trong phòng do Trần Ngọc Lâm phụ trách.
+  answer: 7
+  answer_type: number
+  tolerance: 0
+  category: cross_sheet
+  layout: *id048
+  split: test
+  source: synthetic
+  verified: true
+- id: 48_bang_luong-q3
+  file: 48_bang_luong.xlsx
+  sheet:
+  - Bảng lương
+  - Phòng ban
+  question: Chênh lệch giữa định biên của phòng Hành chính và số nhân viên hiện có là bao nhiêu?
+  answer: 5
+  answer_type: number
+  tolerance: 0
+  category: cross_sheet
+  layout: *id048
+  split: test
+  source: synthetic
+  verified: true
+- id: 48_bang_luong-q4
+  file: 48_bang_luong.xlsx
+  sheet: Bảng lương
+  question: Chênh lệch phụ cấp giữa nhân viên Trần Mạnh Phương và nhân viên Nguyễn Xuân Hùng là bao nhiêu?
+  answer: 1500000
+  answer_type: number
+  tolerance: 0
+  category: compare
+  layout: *id048
+  split: test
+  source: synthetic
+  verified: true
+- id: 48_bang_luong-q5
+  file: 48_bang_luong.xlsx
+  sheet: Bảng lương
+  question: Tra cứu giúp tôi tiền đóng BHXH của nhân viên Nguyễn Xuân Hùng.
+  answer: 913500
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id048
+  split: test
+  source: synthetic
+  verified: true
+- id: 48_bang_luong-q6
+  file: 48_bang_luong.xlsx
+  sheet: Bảng lương
+  question: Số nhân viên có lương cơ bản cao hơn 8.000.000 đồng là bao nhiêu?
+  answer: 10
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id048
+  split: test
+  source: synthetic
+  verified: true
+- id: 49_bang_diem-q1
+  file: 49_bang_diem.xlsx
+  sheet: Bảng điểm
+  question: Sinh viên Vũ Bảo Bình có ngày sinh là ngày nào?
+  answer: '2004-04-19'
+  answer_type: date
+  tolerance: null
+  category: lookup
+  layout: &id049
+  - multi_sheet
+  - vn_formats
+  - noise
+  split: test
+  source: synthetic
+  verified: true
+- id: 49_bang_diem-q2
+  file: 49_bang_diem.xlsx
+  sheet:
+  - Bảng điểm
+  - Thông tin lớp
+  question: Đếm số sinh viên trong lớp do Phạm Ngọc Phúc chủ nhiệm.
+  answer: 5
+  answer_type: number
+  tolerance: 0
+  category: cross_sheet
+  layout: *id049
+  split: test
+  source: synthetic
+  verified: true
+- id: 49_bang_diem-q3
+  file: 49_bang_diem.xlsx
+  sheet:
+  - Bảng điểm
+  - Thông tin lớp
+  question: Lớp mà Trần Hữu Minh chủ nhiệm có mấy sinh viên?
+  answer: 5
+  answer_type: number
+  tolerance: 0
+  category: cross_sheet
+  layout: *id049
+  split: test
+  source: synthetic
+  verified: true
+- id: 49_bang_diem-q4
+  file: 49_bang_diem.xlsx
+  sheet:
+  - Bảng điểm
+  - Thông tin lớp
+  question: Có bao nhiêu sinh viên thuộc lớp do Lý Minh Lâm chủ nhiệm?
+  answer: 5
+  answer_type: number
+  tolerance: 0
+  category: cross_sheet
+  layout: *id049
+  split: test
+  source: synthetic
+  verified: true
+- id: 49_bang_diem-q5
+  file: 49_bang_diem.xlsx
+  sheet: Bảng điểm
+  question: Điểm tổng kết học kỳ 1 của sinh viên Bùi Công Yến cao hơn sinh viên Lê Quang Việt bao nhiêu?
+  answer: 2.88
+  answer_type: number
+  tolerance: 0.01
+  category: compare
+  layout: *id049
+  split: test
+  source: synthetic
+  verified: true
+- id: 50_bang_luong-q1
+  file: 50_bang_luong.xlsx
+  sheet: Bảng lương
+  question: Tính lương cơ bản bình quân của các nhân viên ở phòng Công nghệ thông tin.
+  answer: 12242857
+  answer_type: number
+  tolerance: 1
+  category: aggregate
+  layout: &id050
+  - noise
+  split: test
+  source: synthetic
+  verified: true
+- id: 50_bang_luong-q2
+  file: 50_bang_luong.xlsx
+  sheet: Bảng lương
+  question: Những nhân viên nào thuộc phòng Kỹ thuật có chức vụ là Nhân viên?
+  answer:
+  - Nguyễn Thị Định
+  - Vũ Kim Anh
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id050
+  split: test
+  source: synthetic
+  verified: true
+- id: 50_bang_luong-q3
+  file: 50_bang_luong.xlsx
+  sheet: Bảng lương
+  question: Có mấy nhân viên có lương thực lĩnh cao hơn 14.000.000 đồng?
+  answer: 12
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id050
+  split: test
+  source: synthetic
+  verified: true
+- id: 50_bang_luong-q4
+  file: 50_bang_luong.xlsx
+  sheet: Bảng lương
+  question: Nhân viên Trần Đức Chi hơn nhân viên Nguyễn Đức Lan bao nhiêu về tiền thưởng?
+  answer: 1300000
+  answer_type: number
+  tolerance: 0
+  category: compare
+  layout: *id050
+  split: test
+  source: synthetic
+  verified: true
+- id: 50_bang_luong-q5
+  file: 50_bang_luong.xlsx
+  sheet: Bảng lương
+  question: Số ngày công của nhân viên Hoàng Thị Ngân là bao nhiêu?
+  answer: 26
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id050
+  split: test
+  source: synthetic
+  verified: true
+- id: 50_bang_luong-q6
+  file: 50_bang_luong.xlsx
+  sheet: Bảng lương
+  question: Tổng tiền đóng BHXH của tất cả các nhân viên là bao nhiêu?
+  answer: 27562500
+  answer_type: number
+  tolerance: 0
+  category: aggregate
+  layout: *id050
+  split: test
+  source: synthetic
+  verified: true
+- id: 51_bang_diem-q1
+  file: 51_bang_diem.xlsx
+  sheet: Sheet1
+  question: 5 sinh viên nào thuộc lớp K66CB có điểm giữa kỳ học kỳ 1 lớn nhất?
+  answer:
+  - Nguyễn Thanh Hòa
+  - Nguyễn Bảo Minh
+  - Vũ Hữu Hiếu
+  - Nguyễn Văn Tài
+  - Vũ Thu Chi
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: &id051
+  - noise
+  - large
+  split: dev
+  source: synthetic
+  verified: true
+- id: 51_bang_diem-q2
+  file: 51_bang_diem.xlsx
+  sheet: Sheet1
+  question: Bình quân mỗi sinh viên có điểm cuối kỳ học kỳ 1 là bao nhiêu?
+  answer: 6.95
+  answer_type: number
+  tolerance: 0.01
+  category: aggregate
+  layout: *id051
+  split: dev
+  source: synthetic
+  verified: true
+- id: 51_bang_diem-q3
+  file: 51_bang_diem.xlsx
+  sheet: Sheet1
+  question: Có bao nhiêu sinh viên thuộc lớp K67CA có xếp loại là Yếu?
+  answer: 6
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id051
+  split: dev
+  source: synthetic
+  verified: true
+- id: 51_bang_diem-q4
+  file: 51_bang_diem.xlsx
+  sheet: Sheet1
+  question: Tra cứu giúp tôi điểm tổng kết học kỳ 1 của sinh viên Vũ Bảo Linh.
+  answer: 8.6
+  answer_type: number
+  tolerance: 0.01
+  category: lookup
+  layout: *id051
+  split: dev
+  source: synthetic
+  verified: true
+- id: 51_bang_diem-q5
+  file: 51_bang_diem.xlsx
+  sheet: Sheet1
+  question: Chênh lệch điểm tổng kết học kỳ 2 giữa sinh viên Nguyễn Kim Dũng và sinh viên Ngô Gia Linh là bao nhiêu?
+  answer: 3.46
+  answer_type: number
+  tolerance: 0.01
+  category: compare
+  layout: *id051
+  split: dev
+  source: synthetic
+  verified: true
+- id: 52_bang_luong-q1
+  file: 52_bang_luong.xlsx
+  sheet: Sheet1
+  question: Kể tên 4 nhân viên có lương thực lĩnh thấp nhất.
+  answer:
+  - Nguyễn Thanh Phúc
+  - Hoàng Minh Hương
+  - Nguyễn Anh Tuấn
+  - Phạm Gia Dũng
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: &id052
+  - large
+  split: test
+  source: synthetic
+  verified: true
+- id: 52_bang_luong-q2
+  file: 52_bang_luong.xlsx
+  sheet: Sheet1
+  question: Số nhân viên thuộc phòng Marketing có chức vụ là Chuyên viên là bao nhiêu?
+  answer: 149
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id052
+  split: test
+  source: synthetic
+  verified: true
+- id: 52_bang_luong-q3
+  file: 52_bang_luong.xlsx
+  sheet: Sheet1
+  question: Bình quân mỗi nhân viên có lương thực lĩnh là bao nhiêu?
+  answer: 12789081
+  answer_type: number
+  tolerance: 1
+  category: aggregate
+  layout: *id052
+  split: test
+  source: synthetic
+  verified: true
+- id: 52_bang_luong-q4
+  file: 52_bang_luong.xlsx
+  sheet: Sheet1
+  question: Tiền đóng BHXH của nhân viên Nguyễn Gia Đạt là bao nhiêu?
+  answer: 672000
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id052
+  split: test
+  source: synthetic
+  verified: true
+- id: 52_bang_luong-q5
+  file: 52_bang_luong.xlsx
+  sheet: Sheet1
+  question: 'So sánh tổng tiền thưởng của phòng Kế toán và phòng Công nghệ thông tin: bên nào cao hơn?'
+  answer: Công nghệ thông tin
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id052
+  split: test
+  source: synthetic
+  verified: true
+- id: 52_bang_luong-q6
+  file: 52_bang_luong.xlsx
+  sheet: Sheet1
+  question: Liệt kê các nhân viên thuộc phòng Hành chính có chức vụ là Trưởng phòng.
+  answer:
+  - Vũ Hoài Phúc
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id052
+  split: test
+  source: synthetic
+  verified: true
+- id: 53_ngan_sach-q1
+  file: 53_ngan_sach.csv
+  sheet: null
+  question: Số đơn vị có tổng kinh phí kế hoạch vượt quá 8.500 triệu đồng là bao nhiêu?
+  answer: 7
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: &id053
+  - csv
+  split: dev
+  source: synthetic
+  verified: true
+- id: 53_ngan_sach-q2
+  file: 53_ngan_sach.csv
+  sheet: null
+  question: 'Cộng thực hiện chi đầu tư của tất cả đơn vị lại thì được bao nhiêu (đơn vị: triệu đồng)?'
+  answer: 30876
+  answer_type: number
+  tolerance: 0
+  category: aggregate
+  layout: *id053
+  split: dev
+  source: synthetic
+  verified: true
+- id: 53_ngan_sach-q3
+  file: 53_ngan_sach.csv
+  sheet: null
+  question: Kể tên các đơn vị có tổng kinh phí kế hoạch vượt quá 12.600 triệu đồng.
+  answer:
+  - Phòng Kế hoạch - Tài chính
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id053
+  split: dev
+  source: synthetic
+  verified: true
+- id: 53_ngan_sach-q4
+  file: 53_ngan_sach.csv
+  sheet: null
+  question: Khối Nghiên cứu - Dịch vụ có bao nhiêu đơn vị?
+  answer: 5
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id053
+  split: dev
+  source: synthetic
+  verified: true
+- id: 54_khao_sat-q1
+  file: 54_khao_sat.csv
+  sheet: null
+  question: Có bao nhiêu phường thuộc quận Hoàn Kiếm có tỉ lệ hài lòng trên 80%?
+  answer: 1
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: &id054
+  - csv
+  - vn_formats
+  split: test
+  source: synthetic
+  verified: true
+- id: 54_khao_sat-q2
+  file: 54_khao_sat.csv
+  sheet: null
+  question: Liệt kê 5 phường có số phiếu đánh giá bình thường cao nhất.
+  answer:
+  - Phường Yên Hòa
+  - Phường Mai Dịch
+  - Phường Ô Chợ Dừa
+  - Phường Hàng Bông
+  - Phường Thanh Xuân Trung
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id054
+  split: test
+  source: synthetic
+  verified: true
+- id: 54_khao_sat-q3
+  file: 54_khao_sat.csv
+  sheet: null
+  question: Tính số phiếu hài lòng bình quân của các phường ở quận Cầu Giấy.
+  answer: 104.4
+  answer_type: number
+  tolerance: 0.01
+  category: aggregate
+  layout: *id054
+  split: test
+  source: synthetic
+  verified: true
+- id: 54_khao_sat-q4
+  file: 54_khao_sat.csv
+  sheet: null
+  question: Tổng số phường trong quận Cầu Giấy là bao nhiêu?
+  answer: 5
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id054
+  split: test
+  source: synthetic
+  verified: true
+- id: 54_khao_sat-q5
+  file: 54_khao_sat.csv
+  sheet: null
+  question: Chênh lệch tỉ lệ hài lòng giữa Phường Cửa Nam và Phường Yên Hòa là bao nhiêu?
+  answer: 13.2
+  answer_type: percent
+  tolerance: 0.01
+  category: compare
+  layout: *id054
+  split: test
+  source: synthetic
+  verified: true
+- id: 55_doanh_thu-q1
+  file: 55_doanh_thu.csv
+  sheet: null
+  question: 5 chi nhánh nào thuộc khu vực Miền Nam có doanh thu tháng 3 thấp nhất?
+  answer:
+  - Chi nhánh Quận 1
+  - Chi nhánh Biên Hòa
+  - Chi nhánh Tân Bình
+  - Chi nhánh Quận 3
+  - Chi nhánh Cần Thơ
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: &id055
+  - csv
+  - vn_formats
+  split: test
+  source: synthetic
+  verified: true
+- id: 55_doanh_thu-q2
+  file: 55_doanh_thu.csv
+  sheet: null
+  question: 'Tổng doanh thu 6 tháng của khu vực Miền Nam là bao nhiêu (đơn vị: triệu đồng)?'
+  answer: 53451
+  answer_type: number
+  tolerance: 0
+  category: aggregate
+  layout: *id055
+  split: test
+  source: synthetic
+  verified: true
+- id: 55_doanh_thu-q3
+  file: 55_doanh_thu.csv
+  sheet: null
+  question: Liệt kê các chi nhánh thuộc khu vực Miền Trung có loại hình là Siêu thị mini.
+  answer:
+  - Chi nhánh Đà Nẵng
+  - Chi nhánh Nha Trang
+  - Chi nhánh Đồng Hới
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id055
+  split: test
+  source: synthetic
+  verified: true
+- id: 55_doanh_thu-q4
+  file: 55_doanh_thu.csv
+  sheet: null
+  question: Khu vực Miền Bắc có bao nhiêu chi nhánh?
+  answer: 8
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id055
+  split: test
+  source: synthetic
+  verified: true
+- id: 55_doanh_thu-q5
+  file: 55_doanh_thu.csv
+  sheet: null
+  question: 'Doanh thu tháng 6 của Chi nhánh Thủ Đức là bao nhiêu (đơn vị: triệu đồng)?'
+  answer: 852
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id055
+  split: test
+  source: synthetic
+  verified: true
+- id: 56_bang_luong-q1
+  file: 56_bang_luong.csv
+  sheet: null
+  question: Nhân viên Nguyễn Văn Giang có ngày vào làm là ngày nào?
+  answer: '2016-03-26'
+  answer_type: date
+  tolerance: null
+  category: lookup
+  layout: &id056
+  - csv
+  - large
+  split: dev
+  source: synthetic
+  verified: true
+- id: 56_bang_luong-q2
+  file: 56_bang_luong.csv
+  sheet: null
+  question: Cộng lương thực lĩnh của tất cả nhân viên lại thì được bao nhiêu?
+  answer: 19722255500
+  answer_type: number
+  tolerance: 0
+  category: aggregate
+  layout: *id056
+  split: dev
+  source: synthetic
+  verified: true
+- id: 56_bang_luong-q3
+  file: 56_bang_luong.csv
+  sheet: null
+  question: Những nhân viên nào thuộc phòng Kỹ thuật có lương thực lĩnh dưới 8.200.000 đồng?
+  answer:
+  - Đỗ Văn Duy
+  - Phan Ngọc An
+  - Nguyễn Công Linh
+  - Nguyễn Thanh Chi
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id056
+  split: dev
+  source: synthetic
+  verified: true
+- id: 56_bang_luong-q4
+  file: 56_bang_luong.csv
+  sheet: null
+  question: Đếm số nhân viên thuộc phòng Kỹ thuật có phụ cấp dưới 1.450.000 đồng.
+  answer: 42
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id056
+  split: dev
+  source: synthetic
+  verified: true
+- id: 57_ton_kho-q1
+  file: 57_ton_kho.csv
+  sheet: null
+  question: Có mấy vật tư có giá trị tồn cuối kỳ nhỏ hơn 7.500.000 đồng?
+  answer: 13
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: &id057
+  - csv
+  - noise
+  split: test
+  source: synthetic
+  verified: true
+- id: 57_ton_kho-q2
+  file: 57_ton_kho.csv
+  sheet: null
+  question: Giá trị tồn cuối kỳ trung bình của tất cả các vật tư là bao nhiêu?
+  answer: 9995205
+  answer_type: number
+  tolerance: 1
+  category: aggregate
+  layout: *id057
+  split: test
+  source: synthetic
+  verified: true
+- id: 57_ton_kho-q3
+  file: 57_ton_kho.csv
+  sheet: null
+  question: 5 vật tư nào có đơn giá cao nhất?
+  answer:
+  - Quạt trần Vinawind 5 cánh
+  - Thép thanh Hòa Phát D14
+  - Gạch ốp Viglacera 80x80
+  - Mũi khoan Bosch 6mm
+  - Javen Vietchem 5 lít
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id057
+  split: test
+  source: synthetic
+  verified: true
+- id: 57_ton_kho-q4
+  file: 57_ton_kho.csv
+  sheet: null
+  question: Có bao nhiêu vật tư thuộc nhóm Dụng cụ cơ khí có đơn vị tính là cái?
+  answer: 2
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id057
+  split: test
+  source: synthetic
+  verified: true
+- id: 57_ton_kho-q5
+  file: 57_ton_kho.csv
+  sheet: null
+  question: Cho biết vật tư thuộc nhóm Thiết bị điện có số lượng xuất trong kỳ nhỏ nhất.
+  answer: Ổ cắm Schneider 6 lỗ
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id057
+  split: test
+  source: synthetic
+  verified: true
+- id: 57_ton_kho-q6
+  file: 57_ton_kho.csv
+  sheet: null
+  question: Vật tư Bóng đèn LED Philips 12W có số lượng tồn cuối kỳ bằng bao nhiêu?
+  answer: 41
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id057
+  split: test
+  source: synthetic
+  verified: true
+- id: 58_ton_kho-q1
+  file: 58_ton_kho.csv
+  sheet: null
+  question: Tra cứu giúp tôi giá trị tồn cuối kỳ của vật tư Bulong Thành Đạt M20.
+  answer: 8700000
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: &id058
+  - csv
+  - totals
+  - vn_formats
+  split: test
+  source: synthetic
+  verified: true
+- id: 58_ton_kho-q2
+  file: 58_ton_kho.csv
+  sheet: null
+  question: Tính tổng số lượng nhập trong kỳ của toàn bộ vật tư.
+  answer: 2581
+  answer_type: number
+  tolerance: 0
+  category: aggregate
+  layout: *id058
+  split: test
+  source: synthetic
+  verified: true
+- id: 58_ton_kho-q3
+  file: 58_ton_kho.csv
+  sheet: null
+  question: Liệt kê các vật tư thuộc nhóm Dụng cụ cơ khí có số lượng tồn đầu kỳ cao hơn 280.
+  answer:
+  - Cờ lê Total 19
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id058
+  split: test
+  source: synthetic
+  verified: true
+- id: 58_ton_kho-q4
+  file: 58_ton_kho.csv
+  sheet: null
+  question: Có bao nhiêu vật tư có đơn vị tính là kg?
+  answer: 6
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id058
+  split: test
+  source: synthetic
+  verified: true
+- id: 58_ton_kho-q5
+  file: 58_ton_kho.csv
+  sheet: null
+  question: Trong nhóm Dụng cụ cơ khí, vật tư nào có giá trị tồn cuối kỳ thấp nhất?
+  answer: Cờ lê Stanley 19
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id058
+  split: test
+  source: synthetic
+  verified: true
+- id: 58_ton_kho-q6
+  file: 58_ton_kho.csv
+  sheet: null
+  question: Tra cứu giúp tôi giá trị tồn cuối kỳ của vật tư Bóng đèn LED Điện Quang 12W.
+  answer: 1415500
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id058
+  split: test
+  source: synthetic
+  verified: true
+- id: 59_ngan_sach-q1
+  file: 59_ngan_sach.csv
+  sheet: null
+  question: 'Trung tâm Ngoại ngữ hơn Khoa Toán - Tin bao nhiêu về kế hoạch chi đầu tư (đơn vị: triệu đồng)?'
+  answer: 3000
+  answer_type: number
+  tolerance: 0
+  category: compare
+  layout: &id059
+  - csv
+  - offset
+  - form
+  split: test
+  source: synthetic
+  verified: true
+- id: 59_ngan_sach-q2
+  file: 59_ngan_sach.csv
+  sheet: null
+  question: 'Khối Nghiên cứu - Dịch vụ có tổng kinh phí kế hoạch trung bình là bao nhiêu (đơn vị: triệu đồng)?'
+  answer: 7440
+  answer_type: number
+  tolerance: 1
+  category: aggregate
+  layout: *id059
+  split: test
+  source: synthetic
+  verified: true
+- id: 59_ngan_sach-q3
+  file: 59_ngan_sach.csv
+  sheet: null
+  question: Liệt kê các đơn vị có tổng kinh phí thực hiện vượt quá 9.000 triệu đồng.
+  answer:
+  - Khoa Điện tử viễn thông
+  - Phòng Đào tạo
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id059
+  split: test
+  source: synthetic
+  verified: true
+- id: 59_ngan_sach-q4
+  file: 59_ngan_sach.csv
+  sheet: null
+  question: Đếm số đơn vị có thực hiện chi đầu tư vượt quá 1.950 triệu đồng.
+  answer: 6
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id059
+  split: test
+  source: synthetic
+  verified: true
+- id: 59_ngan_sach-q5
+  file: 59_ngan_sach.csv
+  sheet: null
+  question: Cho biết đơn vị có thực hiện chi đầu tư lớn nhất.
+  answer: Khoa Điện tử viễn thông
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id059
+  split: test
+  source: synthetic
+  verified: true
+- id: 59_ngan_sach-q6
+  file: 59_ngan_sach.csv
+  sheet: null
+  question: 'Tổng kinh phí thực hiện của Khoa Vật lý kỹ thuật là bao nhiêu (đơn vị: triệu đồng)?'
+  answer: 6526
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id059
+  split: test
+  source: synthetic
+  verified: true
+- id: 60_bang_diem-q1
+  file: 60_bang_diem.csv
+  sheet: null
+  question: Cho biết ngày sinh của sinh viên Trần Tuấn Châu.
+  answer: '2004-08-08'
+  answer_type: date
+  tolerance: null
+  category: lookup
+  layout: &id060
+  - csv
+  - vn_formats
+  - noise
+  - large
+  split: dev
+  source: synthetic
+  verified: true
+- id: 60_bang_diem-q2
+  file: 60_bang_diem.csv
+  sheet: null
+  question: Tính điểm giữa kỳ học kỳ 2 bình quân của các sinh viên ở lớp K66CB.
+  answer: 6.86
+  answer_type: number
+  tolerance: 0.01
+  category: aggregate
+  layout: *id060
+  split: dev
+  source: synthetic
+  verified: true
+- id: 60_bang_diem-q3
+  file: 60_bang_diem.csv
+  sheet: null
+  question: Kể tên các sinh viên thuộc lớp K66CD có điểm cuối kỳ học kỳ 2 nhỏ hơn 3,5.
+  answer:
+  - Nguyễn Mạnh Long
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id060
+  split: dev
+  source: synthetic
+  verified: true
+- id: 60_bang_diem-q4
+  file: 60_bang_diem.csv
+  sheet: null
+  question: Đếm số sinh viên có điểm giữa kỳ học kỳ 1 dưới 5,95.
+  answer: 217
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id060
+  split: dev
+  source: synthetic
+  verified: true
+- id: 60_bang_diem-q5
+  file: 60_bang_diem.csv
+  sheet: null
+  question: 'So sánh điểm tổng kết học kỳ 2 trung bình của lớp K67CC và lớp K66CB: bên nào lớn hơn?'
+  answer: K66CB
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id060
+  split: dev
+  source: synthetic
+  verified: true
+- id: 61_doanh_thu-q1
+  file: 61_doanh_thu.xlsx
+  sheet: Sheet1
+  question: 'Tính tổng doanh thu tháng 4 của các chi nhánh thuộc khu vực Miền Nam (đơn vị: triệu đồng).'
+  answer: 2116
+  answer_type: number
+  tolerance: 0
+  category: aggregate
+  layout: &id061
+  - side_note
+  split: dev
+  source: synthetic
+  verified: true
+- id: 61_doanh_thu-q2
+  file: 61_doanh_thu.xlsx
+  sheet: Sheet1
+  question: Kể tên 3 chi nhánh có doanh thu tháng 1 cao nhất.
+  answer:
+  - Chi nhánh Buôn Ma Thuột
+  - Chi nhánh Thái Nguyên
+  - Chi nhánh Hội An
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id061
+  split: dev
+  source: synthetic
+  verified: true
+- id: 61_doanh_thu-q3
+  file: 61_doanh_thu.xlsx
+  sheet: Sheet1
+  question: Tổng số chi nhánh trong khu vực Miền Nam là bao nhiêu?
+  answer: 4
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id061
+  split: dev
+  source: synthetic
+  verified: true
+- id: 61_doanh_thu-q4
+  file: 61_doanh_thu.xlsx
+  sheet: Sheet1
+  question: 'So sánh doanh thu tháng 3 của Chi nhánh Cầu Giấy với Chi nhánh Buôn Ma Thuột: chi nhánh nào cao hơn?'
+  answer: Chi nhánh Buôn Ma Thuột
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id061
+  split: dev
+  source: synthetic
+  verified: true
+- id: 61_doanh_thu-q5
+  file: 61_doanh_thu.xlsx
+  sheet: Sheet1
+  question: 'Chi nhánh Vinh có doanh thu tháng 4 bằng bao nhiêu (đơn vị: triệu đồng)?'
+  answer: 648
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id061
+  split: dev
+  source: synthetic
+  verified: true
+- id: 61_doanh_thu-q6
+  file: 61_doanh_thu.xlsx
+  sheet: Sheet1
+  question: 'Khu vực Miền Trung có tổng doanh thu tháng 1 là bao nhiêu (đơn vị: triệu đồng)?'
+  answer: 3795
+  answer_type: number
+  tolerance: 0
+  category: aggregate
+  layout: *id061
+  split: dev
+  source: synthetic
+  verified: true
+- id: 62_khao_sat-q1
+  file: 62_khao_sat.xlsx
+  sheet: Khảo sát
+  question: Cộng số phiếu phát ra của tất cả phường lại thì được bao nhiêu?
+  answer: 7410
+  answer_type: number
+  tolerance: 0
+  category: aggregate
+  layout: &id062
+  - side_note
+  - offset
+  split: test
+  source: synthetic
+  verified: true
+- id: 62_khao_sat-q2
+  file: 62_khao_sat.xlsx
+  sheet: Khảo sát
+  question: Liệt kê 4 phường có số phiếu phát ra nhỏ nhất.
+  answer:
+  - Phường Trung Liệt
+  - Phường Liễu Giai
+  - Phường Ngọc Hà
+  - Phường Điện Biên
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id062
+  split: test
+  source: synthetic
+  verified: true
+- id: 62_khao_sat-q3
+  file: 62_khao_sat.xlsx
+  sheet: Khảo sát
+  question: Có bao nhiêu phường có số phiếu đánh giá bình thường cao hơn 30?
+  answer: 13
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id062
+  split: test
+  source: synthetic
+  verified: true
+- id: 62_khao_sat-q4
+  file: 62_khao_sat.xlsx
+  sheet: Khảo sát
+  question: 'So sánh số phiếu hài lòng của Phường Ngọc Hà với Phường Nghĩa Đô: phường nào cao hơn?'
+  answer: Phường Nghĩa Đô
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id062
+  split: test
+  source: synthetic
+  verified: true
+- id: 62_khao_sat-q5
+  file: 62_khao_sat.xlsx
+  sheet: Khảo sát
+  question: Số phiếu rất hài lòng của Phường Khương Đình là bao nhiêu?
+  answer: 55
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id062
+  split: test
+  source: synthetic
+  verified: true
+- id: 62_khao_sat-q6
+  file: 62_khao_sat.xlsx
+  sheet: Khảo sát
+  question: Cộng số phiếu hài lòng của tất cả phường lại thì được bao nhiêu?
+  answer: 2579
+  answer_type: number
+  tolerance: 0
+  category: aggregate
+  layout: *id062
+  split: test
+  source: synthetic
+  verified: true
+- id: 63_doanh_thu-q1
+  file: 63_doanh_thu.xlsx
+  sheet: Doanh thu
+  question: Kể tên các chi nhánh có doanh thu tháng 3 dưới 200 triệu đồng.
+  answer:
+  - Chi nhánh Nha Trang
+  - Chi nhánh Quận 3
+  - Chi nhánh Gò Vấp
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: &id063
+  - merged_data
+  split: test
+  source: synthetic
+  verified: true
+- id: 63_doanh_thu-q2
+  file: 63_doanh_thu.xlsx
+  sheet: Doanh thu
+  question: 'Tính tổng doanh thu tháng 2 của các chi nhánh thuộc khu vực Miền Trung (đơn vị: triệu đồng).'
+  answer: 4969
+  answer_type: number
+  tolerance: 0
+  category: aggregate
+  layout: *id063
+  split: test
+  source: synthetic
+  verified: true
+- id: 63_doanh_thu-q3
+  file: 63_doanh_thu.xlsx
+  sheet: Doanh thu
+  question: Khu vực Miền Bắc có bao nhiêu chi nhánh?
+  answer: 8
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id063
+  split: test
+  source: synthetic
+  verified: true
+- id: 63_doanh_thu-q4
+  file: 63_doanh_thu.xlsx
+  sheet: Doanh thu
+  question: 'Doanh thu tháng 5 của Chi nhánh Thủ Dầu Một cao hơn Chi nhánh Đà Nẵng bao nhiêu (đơn vị: triệu đồng)?'
+  answer: 792
+  answer_type: number
+  tolerance: 0
+  category: compare
+  layout: *id063
+  split: test
+  source: synthetic
+  verified: true
+- id: 63_doanh_thu-q5
+  file: 63_doanh_thu.xlsx
+  sheet: Doanh thu
+  question: 'Tra cứu giúp tôi doanh thu tháng 3 của Chi nhánh Vũng Tàu (đơn vị: triệu đồng).'
+  answer: 545
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id063
+  split: test
+  source: synthetic
+  verified: true
+- id: 64_ngan_sach-q1
+  file: 64_ngan_sach.xlsx
+  sheet: Kinh phí
+  question: Kể tên các đơn vị có kế hoạch chi đầu tư vượt quá 4.500 triệu đồng.
+  answer:
+  - Trung tâm Ngoại ngữ
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: &id064
+  - merged_data
+  - totals
+  split: dev
+  source: synthetic
+  verified: true
+- id: 64_ngan_sach-q2
+  file: 64_ngan_sach.xlsx
+  sheet: Kinh phí
+  question: 'Tổng kinh phí kế hoạch của Khối Đào tạo là bao nhiêu (đơn vị: triệu đồng)?'
+  answer: 62300
+  answer_type: number
+  tolerance: 0
+  category: aggregate
+  layout: *id064
+  split: dev
+  source: synthetic
+  verified: true
+- id: 64_ngan_sach-q3
+  file: 64_ngan_sach.xlsx
+  sheet: Kinh phí
+  question: Đếm số đơn vị thuộc Khối Đào tạo có thực hiện chi đầu tư lớn hơn 1.400 triệu đồng.
+  answer: 5
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id064
+  split: dev
+  source: synthetic
+  verified: true
+- id: 64_ngan_sach-q4
+  file: 64_ngan_sach.xlsx
+  sheet: Kinh phí
+  question: 'Kế hoạch chi thường xuyên của Phòng Đào tạo cao hơn Phòng Công tác sinh viên bao nhiêu (đơn vị: triệu đồng)?'
+  answer: 4300
+  answer_type: number
+  tolerance: 0
+  category: compare
+  layout: *id064
+  split: dev
+  source: synthetic
+  verified: true
+- id: 64_ngan_sach-q5
+  file: 64_ngan_sach.xlsx
+  sheet: Kinh phí
+  question: Khoa Cơ học kỹ thuật có tỉ lệ thực hiện bằng bao nhiêu?
+  answer: 82.6
+  answer_type: percent
+  tolerance: 0.01
+  category: lookup
+  layout: *id064
+  split: dev
+  source: synthetic
+  verified: true
+- id: 64_ngan_sach-q6
+  file: 64_ngan_sach.xlsx
+  sheet: Kinh phí
+  question: Những đơn vị nào có tổng kinh phí thực hiện lớn hơn 7.600 triệu đồng?
+  answer:
+  - Khoa Cơ học kỹ thuật
+  - Khoa Kinh tế
+  - Khoa Toán - Tin
+  - Phòng Đào tạo
+  - Phòng Hành chính - Quản trị
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id064
+  split: dev
+  source: synthetic
+  verified: true
+- id: 65_khao_sat-q1
+  file: 65_khao_sat.xls
+  sheet: Khảo sát
+  question: Quận Đống Đa có số phiếu không hài lòng trung bình là bao nhiêu?
+  answer: 32.25
+  answer_type: number
+  tolerance: 0.01
+  category: aggregate
+  layout: &id065
+  - xls
+  split: test
+  source: synthetic
+  verified: true
+- id: 65_khao_sat-q2
+  file: 65_khao_sat.xls
+  sheet: Khảo sát
+  question: Liệt kê 4 phường có số phiếu hài lòng lớn nhất.
+  answer:
+  - Phường Kim Mã
+  - Phường Thanh Xuân Trung
+  - Phường Cát Linh
+  - Phường Kim Liên
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id065
+  split: test
+  source: synthetic
+  verified: true
+- id: 65_khao_sat-q3
+  file: 65_khao_sat.xls
+  sheet: Khảo sát
+  question: Quận Đống Đa có bao nhiêu phường?
+  answer: 4
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id065
+  split: test
+  source: synthetic
+  verified: true
+- id: 65_khao_sat-q4
+  file: 65_khao_sat.xls
+  sheet: Khảo sát
+  question: Trong các phường thuộc quận Thanh Xuân, phường nào có số phiếu thu về lớn nhất?
+  answer: Phường Khương Đình
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id065
+  split: test
+  source: synthetic
+  verified: true
+- id: 65_khao_sat-q5
+  file: 65_khao_sat.xls
+  sheet: Khảo sát
+  question: Phường Thanh Xuân Bắc có tỉ lệ hài lòng bằng bao nhiêu?
+  answer: 78.8
+  answer_type: percent
+  tolerance: 0.01
+  category: lookup
+  layout: *id065
+  split: test
+  source: synthetic
+  verified: true
+- id: 66_ton_kho-q1
+  file: 66_ton_kho.xls
+  sheet: Sheet1
+  question: Cộng số lượng nhập trong kỳ của tất cả vật tư lại thì được bao nhiêu?
+  answer: 3545
+  answer_type: number
+  tolerance: 0
+  category: aggregate
+  layout: &id066
+  - xls
+  - merged_rows
+  - totals
+  split: dev
+  source: synthetic
+  verified: true
+- id: 66_ton_kho-q2
+  file: 66_ton_kho.xls
+  sheet: Sheet1
+  question: Liệt kê 4 vật tư thuộc nhóm Văn phòng phẩm có đơn giá nhỏ nhất.
+  answer:
+  - Sổ ghi chép Hồng Hà 200 trang
+  - File còng Kingjim 5cm
+  - Giấy in A4 Paper One 80gsm
+  - Bút dạ quang Stabilo hồng
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id066
+  split: dev
+  source: synthetic
+  verified: true
+- id: 66_ton_kho-q3
+  file: 66_ton_kho.xls
+  sheet: Sheet1
+  question: Đếm số vật tư có số lượng nhập trong kỳ vượt quá 134.
+  answer: 15
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id066
+  split: dev
+  source: synthetic
+  verified: true
+- id: 66_ton_kho-q4
+  file: 66_ton_kho.xls
+  sheet: Sheet1
+  question: Trong các vật tư thuộc nhóm Hóa chất, vật tư nào có số lượng tồn đầu kỳ thấp nhất?
+  answer: Axit HCl Merck 32%
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id066
+  split: dev
+  source: synthetic
+  verified: true
+- id: 67_bang_diem-q1
+  file: 67_bang_diem.xlsx
+  sheet: Bảng điểm
+  question: Những sinh viên nào có điểm cuối kỳ học kỳ 2 trên 8,35?
+  answer:
+  - Hoàng Công Thư
+  - Đặng Minh Lộc
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: &id067
+  - hidden_conflict
+  split: test
+  source: synthetic
+  verified: true
+- id: 67_bang_diem-q2
+  file: 67_bang_diem.xlsx
+  sheet: Bảng điểm
+  question: Trung bình điểm cuối kỳ học kỳ 1 của các sinh viên thuộc lớp K67CA là bao nhiêu?
+  answer: 6.88
+  answer_type: number
+  tolerance: 0.01
+  category: aggregate
+  layout: *id067
+  split: test
+  source: synthetic
+  verified: true
+- id: 67_bang_diem-q3
+  file: 67_bang_diem.xlsx
+  sheet: Bảng điểm
+  question: Đếm số sinh viên có điểm cuối kỳ học kỳ 1 nhỏ hơn 5,82.
+  answer: 4
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id067
+  split: test
+  source: synthetic
+  verified: true
+- id: 67_bang_diem-q4
+  file: 67_bang_diem.xlsx
+  sheet: Bảng điểm
+  question: Sinh viên Lê Kim Hòa hay sinh viên Phạm Văn Thắng có điểm giữa kỳ học kỳ 1 lớn hơn?
+  answer: Lê Kim Hòa
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id067
+  split: test
+  source: synthetic
+  verified: true
+- id: 67_bang_diem-q5
+  file: 67_bang_diem.xlsx
+  sheet: Bảng điểm
+  question: Cho biết điểm cuối kỳ học kỳ 2 của sinh viên Lê Kim Hòa.
+  answer: 8.3
+  answer_type: number
+  tolerance: 0.01
+  category: lookup
+  layout: *id067
+  split: test
+  source: synthetic
+  verified: true
+- id: 68_ton_kho-q1
+  file: 68_ton_kho.xlsx
+  sheet: Sheet1
+  question: Tính số lượng tồn cuối kỳ bình quân của các vật tư ở nhóm Vật tư xây dựng.
+  answer: 192.6
+  answer_type: number
+  tolerance: 0.01
+  category: aggregate
+  layout: &id068
+  - hidden_conflict
+  - totals
+  split: dev
+  source: synthetic
+  verified: true
+- id: 68_ton_kho-q2
+  file: 68_ton_kho.xlsx
+  sheet: Sheet1
+  question: Kể tên các vật tư có đơn vị tính là kg.
+  answer:
+  - Thép cuộn Pomina phi 6
+  - Bulong Thành Đạt M20
+  - Que hàn Nam Triệu 2.5mm
+  answer_type: list
+  tolerance: null
+  category: filter
+  layout: *id068
+  split: dev
+  source: synthetic
+  verified: true
+- id: 68_ton_kho-q3
+  file: 68_ton_kho.xlsx
+  sheet: Sheet1
+  question: Có bao nhiêu vật tư có đơn vị tính là mét?
+  answer: 4
+  answer_type: number
+  tolerance: 0
+  category: count
+  layout: *id068
+  split: dev
+  source: synthetic
+  verified: true
+- id: 68_ton_kho-q4
+  file: 68_ton_kho.xlsx
+  sheet: Sheet1
+  question: Tra cứu giúp tôi số lượng tồn đầu kỳ của vật tư Sơn nước Kova 18 lít.
+  answer: 116
+  answer_type: number
+  tolerance: 0
+  category: lookup
+  layout: *id068
+  split: dev
+  source: synthetic
+  verified: true
+- id: 68_ton_kho-q5
+  file: 68_ton_kho.xlsx
+  sheet: Sheet1
+  question: Cho biết vật tư thuộc nhóm Vật tư xây dựng có số lượng xuất trong kỳ nhỏ nhất.
+  answer: Ống nhựa Bình Minh phi 34
+  answer_type: text
+  tolerance: null
+  category: compare
+  layout: *id068
+  split: dev
+  source: synthetic
+  verified: true
+- id: 68_ton_kho-q6
+  file: 68_ton_kho.xlsx
+  sheet: Sheet1
+  question: Tính đơn giá bình quân của các vật tư ở nhóm Vật tư xây dựng.
+  answer: 545800
+  answer_type: number
+  tolerance: 1
+  category: aggregate
+  layout: *id068
+  split: dev
+  source: synthetic
+  verified: true
