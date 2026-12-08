@@ -130,12 +130,24 @@ def sheet_grid(
     sheet_ref: str | int | None,
     max_rows: int = DEFAULT_GRID_ROWS,
     max_cols: int = DEFAULT_GRID_COLS,
+    start_row: int = 1,
 ) -> dict[str, Any]:
-    """Lưới ô của sheet (chỉ ô có dữ liệu trong max_rows x max_cols đầu), ô gộp, vùng bảng."""
+    """Lưới ô của sheet: ô có dữ liệu ở dòng start_row..start_row+max_rows-1 và cột <= max_cols,
+    ô gộp giao với cửa sổ đó (giữ tọa độ gốc, có thể thò ra ngoài cửa sổ) kèm ô góc của chúng
+    (kể cả khi nằm phía trên cửa sổ), vùng bảng của cả sheet."""
     sheet = find_sheet(workbook, sheet_ref)
+    end_row = start_row + max_rows - 1
+    merged_ranges = [
+        m
+        for m in sheet.merged_ranges
+        if m[0] <= end_row and m[2] >= start_row and m[1] <= max_cols
+    ]
+    # Ô góc của ô gộp bắt đầu phía trên cửa sổ vẫn được gửi để hiện giá trị
+    anchors = {(m[0], m[1]) for m in merged_ranges if m[0] < start_row}
     cells = []
     for (r, c), cell in sheet.cells.items():
-        if r > max_rows or c > max_cols:
+        inside = start_row <= r <= end_row and c <= max_cols
+        if not inside and (r, c) not in anchors:
             continue
         item: dict[str, Any] = {
             "row": r,
@@ -158,8 +170,7 @@ def sheet_grid(
             "max_row": m[2],
             "max_col": m[3],
         }
-        for m in sheet.merged_ranges
-        if m[0] <= max_rows and m[1] <= max_cols
+        for m in merged_ranges
     ]
     regions = [
         {
@@ -178,9 +189,10 @@ def sheet_grid(
         "sheets": [{"name": s.name, "hidden": s.hidden} for s in workbook.sheets],
         "n_rows": sheet.n_rows,
         "n_cols": sheet.n_cols,
+        "start_row": start_row,
         "max_rows": max_rows,
         "max_cols": max_cols,
-        "truncated": sheet.n_rows > max_rows or sheet.n_cols > max_cols,
+        "truncated": start_row > 1 or sheet.n_rows > end_row or sheet.n_cols > max_cols,
         "cells": cells,
         "merged": merged,
         "regions": regions,

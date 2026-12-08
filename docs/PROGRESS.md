@@ -1,6 +1,6 @@
 # Tiến độ ExcelMind
 
-Cập nhật lần cuối: 2026-12-07
+Cập nhật lần cuối: 2026-12-08
 
 ## Các phân đoạn
 - [x] P0 Khởi tạo dự án
@@ -16,13 +16,14 @@ Cập nhật lần cuối: 2026-12-07
 - [x] P7d Phương pháp chính ExcelMind + truy vấn (ngữ cảnh gọn) + đối chứng CSV thô + truy vấn
 - [x] P8 Máy chủ JSON-RPC
 - [x] P9 Khung VS Code Extension
-- [ ] P10 Theo dõi file và cập nhật từng phần
-- [ ] P11a Webview xem trước
-- [ ] P11b Khung chat
-- [ ] P12 Hoàn thiện và đóng gói
+- [x] P10 Theo dõi file và cập nhật từng phần
+- [x] P11a Webview xem trước
+- [x] P11b Khung chat
+- [x] P12 Hoàn thiện và đóng gói
 
 ## Đang làm
-- (trống) — P9 xong 2026-12-07. Phân đoạn tiếp theo theo kế hoạch: P10 (theo dõi file và cập nhật từng phần).
+- (trống) — P12 xong 2026-12-08: hết các phân đoạn giai đoạn 1. Việc còn lại: người dùng chạy
+  docs/MANUAL_TEST.md và báo lỗi; chèn ảnh chụp màn hình vào README.md / extension/README.md.
 
 ## Kết quả đánh giá P7d (PHƯƠNG PHÁP CHÍNH: ExcelMind + truy vấn; split test)
 Cùng model gemini/gemini-3.5-flash-lite, temperature 0, cùng system prompt, 240 câu test synthetic.
@@ -214,6 +215,36 @@ model (đa số baseline cũng sai hoặc chỉ một baseline đúng).
 | 2026-12-07 | P9 | Tự khởi động lại tối đa 3 lần liên tiếp (chờ 0,5 s × n), đếm lại sau 60 s chạy ổn; quá thì trạng thái lỗi + thông báo có nút "Khởi động lại". Tắt: shutdown 2 s -> exit -> chờ thoát 2 s -> kill | Tránh vòng lặp khởi động vô hạn khi lõi hỏng; tổng ≤ 4 s, trong giới hạn thời gian deactivate của VS Code |
 | 2026-12-07 | P9 | API key: SecretStorage theo nhà cung cấp (`excelmind.apiKey.<provider>`), bảng nhà cung cấp -> biến môi trường ở MỘT chỗ (`apiKeys.ts`); khi spawn chỉ truyền key của nhà cung cấp theo cài đặt `model` (trống = gemini); chưa lưu key thì không đặt biến để máy chủ vẫn đọc `.env`. Nhật ký chỉ ghi tên nhà cung cấp, không ghi env/key | Đúng yêu cầu bảo mật; người đang dùng `.env` (như máy phát triển) không bị đè bằng biến rỗng |
 | 2026-12-07 | P9 | Kích hoạt `onStartupFinished` nhưng máy chủ chỉ chạy khi cần lần đầu; thêm lệnh `excelmind.showOutput`, `excelmind.restartServer`; convert hỗ trợ chọn nhiều file (nhiều file thì không mở preview) | Thanh trạng thái hiện ngay từ đầu mà không tốn tài nguyên Python |
+| 2026-12-08 | P10 | Gói mới `incremental/`: hash sha256 từng sheet trên (tên, ẩn, ô đã sắp: kiểu + giá trị dạng chữ + công thức + định dạng số, ô gộp); trạng thái trên đĩa `.excel2md/<tên file gốc>.cache.json` đặt cạnh file .md (phiên bản, tùy chọn, hash, bản chụp ô địa chỉ -> chữ, số dòng dữ liệu từng bảng không tính dòng tổng), ghi file tạm rồi `os.replace` | Hash không phụ thuộc thứ tự lưu ô; tên file theo file GỐC (có đuôi) để a.xlsx và a.csv không đè nhau; Document không lưu xuống đĩa theo yêu cầu |
+| 2026-12-08 | P10 (P5, P8) | Sửa P5 (đã báo, người dùng đồng ý): `build_document(wb, options, reuse=None)` nhận SheetDoc dùng lại. Sửa P8: `DocumentCache` tính hash khi đọc, file đổi thì giữ Document cũ (không giữ Workbook) để dùng lại sheet cùng hash; thêm `load()` trả `CacheResult` (document, cached, workbook, hashes, rebuilt) | Cập nhật từng phần cho MỌI method (cả `ask`), không chỉ convert; cảnh báo của Document vẫn tính lại đầy đủ |
+| 2026-12-08 | P10 | MỌI lần `convert` ghi file trạng thái (làm mốc); chỉ `incremental` mới so sánh, ghi nhật ký, gửi `document/changed`. Mốc khác phiên bản excel2md hoặc khác tùy chọn: `baseline` = version/options, xử lý lại toàn bộ, `has_changes` = true, không so từng sheet. Nhật ký chỉ thêm mục khi có thay đổi hoặc lần đầu | Người dùng chuyển tay rồi mới bật theo dõi vẫn có mốc; số dòng giữa hai phiên bản có thể lệch do heuristic đổi, so sẽ báo sai |
+| 2026-12-08 | P10 | Bảng giữa hai lần ghép theo THỨ TỰ trên sheet; `cells_changed` chỉ đếm ô có giá trị dạng chữ khác (gồm ô mới/xóa trắng); đổi chỉ định dạng/công thức thì ghi "đổi định dạng hoặc công thức". Dòng tóm tắt dạng "Sheet Doanh thu, thêm 3 dòng, 9 ô đổi giá trị" | Đơn giản, đủ cho thông báo; dùng chung cho nhật ký, thông báo VS Code và chat |
+| 2026-12-08 | P10 (TS) | `WatchManager`: mỗi thư mục một watcher `RelativePattern(Uri thư mục, "*")` (lọc theo danh sách), bỏ qua sự kiện xóa; debounce 1,5 s theo file; thử lại 3 lần (1/2/4 s) chỉ với -32002 (khóa/ghi dở) và -32001 (đang đổi tên); đang đồng bộ thì đánh dấu chạy lại một lần sau khi xong; danh sách `{path, lastSync}` trong workspaceState, khôi phục chỉ đồng bộ file có mtime > lastSync (không khởi động Python nếu không cần). Tách `buildConvertParams` khỏi convert.ts (sửa P9, đã báo) | Một watcher/thư mục khi theo dõi nhiều file cùng chỗ; không bỏ sót lần lưu trong lúc đang xử lý; mở VS Code không tốn tài nguyên khi file không đổi |
+| 2026-12-08 | P11a | Webview là gói npm riêng `extension/webview/` (React 19 + Vite 8 + TS 7), MỘT cấu hình Vite nhiều đầu vào (preview, chat) ra tên file cố định `dist/<trang>.js|.css` + `dist/chunks/`; extension tự sinh HTML (không dùng HTML của Vite) với CSP `default-src 'none'`, script `'nonce-…'` + `webview.cspSource`, style/font chỉ `cspSource` | Sinh HTML ở extension mới gắn được nonce mới mỗi lần và URI webview; chunk React dùng chung được import tương đối nên script-src phải có cspSource (nonce không truyền sang module import) — vẫn chỉ là file của chính extension |
+| 2026-12-08 | P11a | Kiểu message (`src/preview/messages.ts`) và kiểu RPC (`protocol.ts`) đặt ở extension, webview import type-only (tsconfig webview include 2 file đó) | Một nguồn duy nhất cho giao thức hai phía, không cần gói dùng chung |
+| 2026-12-08 | P11a (P8) | Sửa P8 (đã báo, người dùng đồng ý): `get_sheet_grid` thêm `start_row` (mặc định 1, tương thích ngược), trả `start_row`; `merged` là ô gộp GIAO với cửa sổ (trước: góc nằm trong giới hạn); ô góc của ô gộp bắt đầu phía trên cửa sổ luôn có trong `cells`; `truncated` tính cả `start_row` > 1 | Tải đoạn chứa dòng cần reveal; ô gộp cắt ngang ranh giới đoạn vẫn hiện đúng giá trị |
+| 2026-12-08 | P11a (P9) | Sửa P9 (đã báo, người dùng đồng ý): `PythonServer.onNotification(method, handler)`; mỗi kết nối mới đăng ký một handler `*` chuyển tiếp tới danh sách handler, nên handler sống qua các lần khởi động lại | Panel (và chat P11b) nghe `document/changed` mà không phải đăng ký lại |
+| 2026-12-08 | P11a | Lưới tải theo đoạn 500 dòng × 50 cột, render đủ ô (kể cả ô trống) bằng `<table>` có colspan/rowspan, không ảo hóa; reveal: dòng trong đoạn đang hiện thì chỉ cuộn + tô sáng, ngoài đoạn thì tải đoạn bắt đầu tại `max(1, row − 100)`; webview bỏ phản hồi cũ theo id request; sheet không còn (-32602) thì quay về sheet đầu kèm thông báo | Đúng giới hạn 500 dòng của yêu cầu; dòng cần xem có ngữ cảnh phía trên; đổi sheet/đoạn nhanh không bị phản hồi chậm ghi đè |
+| 2026-12-08 | P11a | So file bằng `fileKey` = realpath native + pathKey | Máy chủ gửi `document/changed` với `Path.resolve()` (Windows mở rộng tên 8.3 như `LUONGV~1`); so chuỗi đường dẫn thì không làm mới (phát hiện nhờ test) |
+| 2026-12-08 | P11a | Lệnh Xem trước tạo .md rồi `markdown.showPreviewToSide`: file đang theo dõi thì đồng bộ qua `WatchManager.sync()` (convert incremental), file khác gọi `convert` thường (cài đặt hiện tại, cache máy chủ); `reveal` mở panel cho file khác thì KHÔNG mở Markdown | Convert thường ghi đè mốc so sánh nên thay đổi chưa kịp đồng bộ (sửa khi VS Code tắt, hoặc trong 1,5 s debounce) bị mất khỏi nhật ký/thông báo; `sync()` đã xử lý chạy chồng. Đã kiểm chứng test hồi quy fail với cách cũ. Dẫn nguồn từ chat chỉ cần lưới |
+| 2026-12-08 | P11a | Test webview bằng `node --test` (Node 26 chạy .ts trực tiếp, import có đuôi `.ts`); file test bị loại khỏi `tsc` của webview (không cài @types/node) | Không thêm thư viện test; logic lưới tách khỏi React nên test thuần được |
+| 2026-12-08 | P11b (P6) | Sửa P6 (được phép theo mô tả phân đoạn): `ask(..., history=None)` và `build_messages(context, question, history)`; lượt trước thành cặp user/assistant CHỈ phần chữ, dữ liệu chỉ gửi kèm câu hỏi cuối; tối đa 10 lượt, câu trả lời cũ cắt 4000 ký tự; có history thì system prompt thêm `HISTORY_NOTE` (số liệu phải lấy lại từ dữ liệu/công cụ). Không history: messages giống hệt trước (có test) | Không gửi lại ngữ cảnh mỗi lượt (tốn token); chặn AI chép số cũ khi dữ liệu đã cập nhật |
+| 2026-12-08 | P11b (P6, P8) | Sửa P6/P8 (đã báo, người dùng đồng ý): `AIError.kind` ("auth" cho AuthenticationError/PermissionDeniedError hoặc lỗi nhắc "API key not valid"/"missing api key" — Gemini báo key sai bằng 400); máy chủ trả -32003 kèm `data.kind`; method mới `ai_status` (model, `has_key` true/false/null theo `litellm.validate_environment`, tên biến thiếu, không trả key) | Giao diện nhận lỗi xác thực bằng mã thay vì so chữ; extension không đọc được `.env` của máy chủ nên phải hỏi máy chủ |
+| 2026-12-08 | P11b | `has_key` = false CHỈ khi thiếu biến `*_API_KEY`; thiếu cấu hình khác (OLLAMA_API_BASE, VERTEXAI_PROJECT) hoặc lỗi = null; extension chỉ hiện dải "Đặt API key" khi false VÀ nhà cung cấp có trong `PROVIDER_KEY_ENV`, và không gọi `ai_status` nếu SecretStorage đã có key. Lỗi auth khi hỏi luôn hiện nút | Coi ai_status là gợi ý không chặn (rủi ro báo nhầm với Vertex/Azure — người dùng duyệt); lỗi auth thật là nguồn quyết định |
+| 2026-12-08 | P11b | `ChatSession` tách khỏi view, nhận interface `RpcClient` (request + onNotification) để test bằng client giả; chỉ một ask mỗi lúc; id request lấy từ notification ĐẦU TIÊN sau khi gửi (vscode-jsonrpc không lộ id), notification id khác bị bỏ | Không phải sửa `PythonServer` (P9); chat là nơi duy nhất gọi ask |
+| 2026-12-08 | P11b | Dừng: hủy CancellationToken (`$/cancelRequest`) VÀ báo webview "Đã dừng" ngay, kết quả/notification muộn bị bỏ | Không phụ thuộc máy chủ phản hồi (máy chủ treo/chết vẫn dừng được); lượt tiếp theo hỏi được ngay |
+| 2026-12-08 | P11b | Hội thoại lưu ở webview bằng getState/setState (không `retainContextWhenHidden`); extension xếp hàng message khi view ẩn/chưa `ready`, sau `ready` gửi `active` để webview đánh dấu lượt "pending" không còn chạy là "Bị gián đoạn" | Đúng yêu cầu, tiết kiệm bộ nhớ khi ẩn; lượt đang chạy khi ẩn vẫn nhận đủ kết quả lúc hiện lại |
+| 2026-12-08 | P11b | History = 3 lượt ĐÃ TRẢ LỜI xong gần nhất của CÙNG file (bỏ lượt lỗi/dừng, lượt của file khác) | Đổi file giữa chừng không làm AI hiểu nhầm ngữ cảnh |
+| 2026-12-08 | P11b | Liên kết nguồn: plugin markdown-it (core rule sau `text_join`) tách "(Sheet X, [các] dòng 5, 7-9 và 12; Sheet Y, dòng 3)" thành `<a class="src-link" data-sheet data-row>` (khoảng 5-9 mở dòng 5); bỏ qua chữ trong code/liên kết; nội dung ngoặc không đúng dạng thì giữ nguyên. Nguồn trong "Cách tính" lấy từ `source_rows` hoặc cột "Dòng" của `rows`, sheet từ trường `table` ("Sheet X / vùng …") | Thuộc tính do renderer markdown-it thoát nên an toàn với `html: false`; không phải hậu xử lý HTML |
+| 2026-12-08 | P11b (P9) | Sửa đăng ký lệnh ở `extension.ts` (P9, đã báo): convert 1 file / Xem trước / Đặt API key gọi thêm `chat.noteFile` / `chat.checkApiKey`. File mặc định: tab Excel đang mở (theo dõi `tabGroups.onDidChangeTabs`) hoặc file vừa chuyển/xem trước; không đổi file khi đang chạy ask | Đúng yêu cầu "mặc định là file đang mở hoặc vừa chuyển đổi" mà không sửa logic convert/preview |
+| 2026-12-08 | P11b bổ sung | Hội thoại lưu bền ở `workspaceState` (`excelmind.chatHistory`, ≤ 50 lượt): webview gửi `persist` (chờ 0,5 s), extension gửi `restore` khi `ready`, webview chỉ khôi phục khi state của nó trống; Xóa hội thoại xóa luôn bản lưu. Extension chỉ lưu/đọc mảng, không phân tích nội dung (webview kiểm tra bằng `restoreState`) | `getState` của WebviewView không chắc còn sau tải lại cửa sổ/mở lại VS Code; mỗi workspace một hội thoại. Dữ liệu trích trong câu trả lời nằm trong bộ nhớ VS Code trên máy (không vào git) — người dùng duyệt |
+| 2026-12-08 | P11b bổ sung | Liên kết nguồn nhận thêm: "Sheet X: dòng 5", tên sheet có ngoặc một tầng ("Lương (T11)"), nguồn nằm trong ngoặc khác, in đậm/nghiêng trong ngoặc nguồn (`prepareSourceMarkup` bỏ `*`, `__` trước khi render; "_" đơn giữ vì có trong tên sheet; ngoặc có code giữ nguyên). KHÔNG nhận "dòng 5" đứng riêng | Mở rộng vừa đủ các biến thể hay gặp; nới rộng hơn dễ biến nhầm số thường thành liên kết |
+| 2026-12-08 | P12 | Cài đặt cho người dùng: wheel lõi + `uv tool install` (lệnh `excel2md.exe` trên PATH) và `.vsix` đóng gói `--no-dependencies`; extension tìm `excel2md serve` trên PATH ngay SAU `core/.venv` (trước `uv run`, `py`) | Máy người dùng không cần mã nguồn/Python hệ thống; uv tự tải Python 3.12; venv của repo vẫn được ưu tiên khi phát triển. vscode-jsonrpc đã được esbuild gộp nên gói không cần node_modules. Đã thử cài sạch (uv tool dir + VS Code user-data/extensions tạm, workspace không có core/): ping 0.1.0, convert chạy, lệnh là `…\bin\excel2md.exe serve` |
+| 2026-12-08 | P12 | `excelmind.model` mặc định `gemini/gemini-3.5-flash-lite` (trước: trống) | Máy mới không có `.env` thì câu hỏi đầu báo "Chưa chọn model AI"; đồng thời lệnh Đặt API key luôn biết nhà cung cấp. Trên máy phát triển, giá trị này ghi đè `EXCEL2MD_MODEL` cũ (gemini-2.5-flash, đã bị khóa) của `core/.env` |
+| 2026-12-08 | P12 (P8) | `convert` không ghi đè file `.md` đã có mà không do excel2md tạo (dòng đầu `---` và front matter có `source:`); trả -32005 kèm `data.path` (sửa P8, người dùng đồng ý) | An toàn dữ liệu: `bao_cao.md` tự viết cạnh `bao_cao.xlsx` từng bị ghi đè không hỏi. Không ảnh hưởng kết quả đánh giá. CLI `excel2md convert` (P5) chưa áp luật này |
+| 2026-12-08 | P12 (P10) | `save_state` tạo `.excel2md/.gitignore` (`*`) nếu chưa có; không ghi đè file người dùng đã sửa | File trạng thái chép giá trị ô; repo của người dùng không có .gitignore của ExcelMind vẫn không lỡ commit |
+| 2026-12-08 | P12 (P10) | `WatchManager.restore()` bỏ file theo dõi đã bị xóa (chỉ khi `ENOENT`, lỗi khác như ổ mạng chưa nối thì giữ) và lưu lại danh sách | Thanh trạng thái đếm đúng khi demo; không mất file trên ổ mạng tạm ngắt |
+| 2026-12-08 | P12 | `npm run lint` = `eslint src webview/src` (cùng cấu hình, không tắt luật); `vscode:prepublish` = `build:prod` (esbuild `--production`); thêm `repository`, `bugs`, `keywords`, LICENSE MIT (extension/ và gốc repo), `extension/README.md` (link tài liệu dạng URL GitHub tuyệt đối vì vsce đổi link tương đối) | Đủ điều kiện `vsce package` không cảnh báo; webview đã sạch lint ngay khi mở rộng |
 | 2026-12-07 | P9 | Thêm `.vscode/launch.json` + `tasks.json` ở thư mục gốc repo (ngoài `extension/.vscode`) với problem matcher viết sẵn (không cần extension esbuild-problem-matchers) | Người dùng mở thư mục gốc repo vẫn bấm F5 được |
 
 ## Lỗi và hạn chế còn tồn
@@ -289,7 +320,7 @@ model (đa số baseline cũng sai hoặc chỉ một baseline đúng).
 - P8: hủy không cắt ngang lời gọi model đang chờ (HTTP); request đã hủy vẫn có thể tốn hết lượt gọi
   đó. `elapsed` của ask không gồm thời gian chờ nạp litellm (câu đầu tiên sau khởi động có thể chờ
   thêm ~10 giây).
-- P8: `history` của ask nhận nhưng CHƯA dùng (mỗi câu hỏi độc lập); để P11b.
+- P8: `history` của ask nhận nhưng CHƯA dùng (mỗi câu hỏi độc lập); để P11b. (ĐÃ XỬ LÝ ở P11b.)
 - P8: không giới hạn số request chạy song song (mỗi request một luồng); cache chỉ giữ 16 file, không
   tự xóa khi file bị xóa (chỉ đọc lại khi mtime/kích thước đổi). File bị ghi đè mà giữ nguyên
   mtime + kích thước thì dùng bản cũ.
@@ -312,7 +343,87 @@ model (đa số baseline cũng sai hoặc chỉ một baseline đúng).
 - P9: kiểm tra phiên bản so khớp chính xác `EXPECTED_SERVER_VERSION` (`protocol.ts`), phải sửa tay
   khi tăng phiên bản lõi. Tiến trình `uv run` bị kill thì dựa vào uv dừng tiến trình Python con.
 - P9: chưa thử bấm tay F5/menu chuột phải trong VS Code thật (chỉ test tự động); chưa có icon, README
-  riêng cho extension, chưa đóng gói .vsix (P12).
+  riêng cho extension, chưa đóng gói .vsix (P12). (ĐÃ XỬ LÝ ở P12: README, .vsix; thử tay theo MANUAL_TEST.md.)
+
+- P10: CHƯA thử bằng tay với Excel thật (lưu trong Excel, file trên ổ mạng/OneDrive); test tích hợp mô
+  phỏng "lưu" bằng ghi đè file (`fs.copyFile`). Watcher của VS Code có thể không bắn sự kiện trên ổ mạng,
+  WSL, hoặc thư mục bị `files.watcherExclude` loại.
+- P10: bảng ghép theo thứ tự trên sheet: chèn bảng mới phía trên làm tóm tắt số dòng lệch bảng (báo
+  "Bảng 1 thêm…, Bảng 2 bảng mới…"). Đổi tên sheet = xóa + thêm sheet. Đổi phiên bản/tùy chọn thì chỉ
+  báo "xử lý lại toàn bộ", không chi tiết.
+- P10: file trạng thái chứa BẢN CHÉP toàn bộ giá trị ô dạng chữ (đã có `.excel2md/` trong .gitignore,
+  nhưng vẫn là bản sao dữ liệu trên đĩa); file lớn (vài chục nghìn ô) tạo file JSON vài MB. Hash tính
+  lại cho mọi sheet mỗi lần đọc (O(số ô), nhỏ so với xử lý).
+- P10: Document cũ chỉ ở bộ nhớ máy chủ: khởi động lại máy chủ hoặc file bị đẩy khỏi LRU (16 file) thì
+  lần sau xử lý lại toàn bộ (tóm tắt thay đổi vẫn đúng nhờ file trạng thái).
+- P10: khôi phục so mtime với lastSync: file bị thay bằng bản có mtime cũ hơn (chép giữ mtime) khi VS Code
+  tắt thì không tự đồng bộ (lần lưu tiếp theo vẫn bắt được). File theo dõi bị xóa vẫn nằm trong danh sách.
+- P10: chưa có cài đặt cho thời gian debounce/số lần thử lại; không có danh sách "file đang theo dõi" để
+  xem/tắt hàng loạt (chỉ lệnh bật/tắt từng file). Notification `document/changed` chưa có ai nghe (P11b).
+
+- P11a: CHƯA xem bằng mắt giao diện trong VS Code thật (màu ở theme sáng/tối/tương phản cao, dropdown,
+  cuộn); test tự động chỉ xác nhận webview vẽ xong (message `rendered`), đúng đoạn và đúng dòng tô sáng.
+- P11a: không ảo hóa: đoạn 500 × 50 = tới 25.000 ô `<td>`, đổi đoạn/sheet mất vài trăm ms với file rộng.
+  Ô dài hơn 40 ký tự bị cắt "…" (tooltip hiện địa chỉ + toàn văn + công thức).
+- P11a: chỉ làm mới tự động khi có `document/changed` (file đang được theo dõi, hoặc ai đó gọi convert
+  incremental); file không theo dõi mà đổi thì phải bấm "Làm mới". Markdown Preview tự cập nhật khi .md đổi.
+- P11a: file KHÔNG theo dõi thì Xem trước gọi `convert` thường (ghi mốc mới) — đúng thiết kế P10 (mọi convert
+  ghi mốc). File đang theo dõi đã sửa: đi qua `sync()` incremental nên không mất thay đổi.
+- P11a: dòng bị ô gộp dọc từ dòng trên phủ: ô gộp không được tô sáng cùng dòng. Chỉ một panel xem trước tại
+  một thời điểm (mở file khác thì thay nội dung). Chữ hiển thị là gần đúng (hạn chế P8).
+- P11a: chưa đóng gói thử .vsix: `.vscodeignore` đã loại `webview/src`, `webview/node_modules` và giữ
+  `webview/dist` (ĐÃ KIỂM ở P12 bằng `vsce ls`). Clone mới phải `npm install` ở CẢ `extension/` và `extension/webview/`.
+- P11a: markdown-it đã cài theo yêu cầu nhưng chưa dùng (dành cho P11b). (ĐÃ DÙNG ở P11b.)
+
+- P11b: CHƯA thử bằng mắt trong VS Code thật và CHƯA hỏi model thật qua khung chat (test chỉ xác nhận khung chat
+  nạp xong + logic với client RPC giả; lõi test bằng LiteLLM giả). Cần thử tay: icon Activity Bar ở theme
+  sáng/tối, dropdown file, liên kết nguồn mở đúng dòng, Dừng giữa chừng, ẩn/hiện khi đang trả lời.
+- P11b: nhận diện request bằng notification đầu tiên: nếu nơi khác cũng gọi `ask` cùng lúc (hiện không có) thì
+  tiến trình có thể bị gán nhầm. Chế độ tools=true mà AI trả lời không gọi công cụ thì không có notification
+  nào (không sao: kết quả về qua response).
+- P11b: liên kết nguồn nhận "(Sheet X, dòng Y)", "(Sheet X: dòng Y)", tên sheet có ngoặc một tầng, in
+  đậm/nghiêng trong ngoặc (bổ sung cùng ngày). VẪN không nhận: nguồn không có ngoặc hoặc không có chữ "Sheet"
+  ("dòng 5 của sheet X"), tên sheet chứa ";" hoặc ngoặc lồng hai tầng. Sheet nêu sai tên -> panel xem trước báo
+  sheet không có và quay về sheet đầu. Mục "Cách tính" luôn có dòng nguồn bấm được (không phụ thuộc cách AI viết).
+- P11b: history chỉ gồm phần chữ (không kèm truy vấn/kết quả công cụ của lượt trước) nên câu hỏi nối tiếp
+  ("còn phòng B?") phải truy vấn lại; câu trả lời cũ dài bị cắt 4000 ký tự. Ngữ cảnh gọn của lượt mới chọn dòng
+  mẫu theo câu hỏi cuối (không xét history).
+- P11b: `ai_status` chỉ kiểm có biến môi trường, không kiểm key đúng/sai (key sai lộ ra ở lần hỏi đầu). Model
+  không có tiền tố ("gemini-3.5-flash-lite") LiteLLM hiểu là Vertex -> has_key null, không hiện nút.
+  Mở khung chat lần đầu sẽ khởi động máy chủ (gọi ai_status) nếu SecretStorage chưa có key.
+- P11b: hội thoại lưu ở state webview (ẩn/hiện) và `workspaceState` (tải lại cửa sổ/mở lại VS Code, bổ sung cùng
+  ngày), giữ 50 lượt cuối. Test tự động chỉ kiểm lưu/đọc/giới hạn ở extension và `trimItems`; CHƯA thử tay vòng
+  đầy đủ "hỏi → Reload Window → hội thoại hiện lại". Mỗi workspace một hội thoại (mở VS Code không có thư mục thì
+  workspaceState vẫn dùng chung cho cửa sổ trống). Không có xuất hội thoại ra file. Đổi cấu trúc ChatItem ở bản
+  sau: `restoreState` chỉ lọc mục sai `kind`, mục thiếu trường có thể hiển thị lỗi (nên tăng phiên bản khi đổi).
+- P11b (chưa làm, chỉ ghi lại): nhận diện request ask bằng notification đầu tiên. Nếu sau này có nơi khác gọi
+  ask song song với chat thì sửa: extension gửi kèm mã tự đặt, máy chủ trả lại mã đó trong ask/progress, ask/chunk.
+- P11b: câu hỏi mới khi đang trả lời bị chặn (nút Gửi đổi thành Dừng); không xếp hàng câu hỏi.
+
+- P12: docs/MANUAL_TEST.md CHƯA được chạy (chờ người dùng): giao diện ở theme sáng/tối/tương phản cao, chat
+  với model thật, liên kết nguồn, Dừng, Reload Window vẫn chỉ được test tự động hoặc chưa test.
+- P12: thử cài sạch làm trên CHÍNH máy phát triển (uv tool dir và VS Code user-data/extensions tạm,
+  PATH chỉ thêm thư mục bin tạm), chưa thử trên máy Windows mới thật; chưa thử trên VS Code < 1.149
+  (engines cho phép từ 1.105). Gói .vsix của lần thử cài có thêm `.gitkeep` (code giống hệt bản cuối).
+- P12: bản cài bằng uv tool chạy máy chủ với cwd = thư mục workspace đầu tiên nên `find_dotenv` có thể
+  nạp một `.env` không liên quan nằm trong workspace hoặc thư mục cha (không ghi đè biến có sẵn; model đã
+  do extension đặt). Không mở thư mục thì cwd là thư mục cha của extension.
+- P12: cần đóng HẾT cửa sổ VS Code sau khi `uv tool install` để VS Code nhận PATH mới (đã ghi trong
+  INSTALL.md); chưa có nút "chọn file excel2md" tự động.
+- P12: chống ghi đè `.md` chỉ ở máy chủ (extension); CLI `excel2md convert` (P5) vẫn ghi đè không hỏi.
+  `.md` do excel2md tạo cho file khác cùng tên (a.xlsx và a.csv) vẫn bị ghi đè lẫn nhau khi cùng thư mục.
+- P12: .vsix chưa ký, chưa có icon PNG cho Marketplace (chỉ icon SVG của Activity Bar), `private: true`;
+  chưa phát hành lên Marketplace/Open VSX (không cần cho giai đoạn 1).
+- P12: README.md và extension/README.md còn chỗ trống `<!-- Ảnh chụp … -->` chờ người dùng chèn ảnh.
+
+## Hướng phát triển (lỗi/hạn chế ảnh hưởng kết quả đánh giá: không sửa ở P12)
+- query_table truy vấn gộp nhiều bảng cùng cấu trúc (`tables: "all"`) và nhiều sheet (2/240 câu test sai).
+- Rút gọn TOOLS_PROMPT/mô tả công cụ để giảm token cố định ở file nhỏ; streaming lượt trả lời cuối.
+- Bổ sung 20–40 câu hỏi trên file thật (`source: real`) và đo thêm model mạnh hơn/Ollama.
+- P2–P4: hai bảng sát nhau, bảng xoay ngang, tiêu đề nhiều tầng không gộp trong CSV, dòng tổng phụ,
+  công thức thiếu cache (bộ tính SUM/+−×÷ đơn giản), số đơn vị "triệu/tỷ", ngày dạng chữ.
+- Giai đoạn 2: AI sửa Excel, tự động phân tích, file rất lớn bằng truy vấn, tích hợp extension nhóm khác,
+  code-server.
 
 ## File thật bị xử lý sai (để phân tích lỗi trong báo cáo)
 | File | Phân đoạn | Hiện tượng | Nguyên nhân | Đã sửa? |
@@ -390,7 +501,78 @@ model (đa số baseline cũng sai hoặc chỉ một baseline đúng).
   60 s), lấy API bằng `vscode.extensions.getExtension("excelmind.excelmind").activate()`; KHÔNG đổi
   cài đặt workspace trong test (sẽ ghi `.vscode/settings.json` của repo), dùng thư mục tạm.
 
+- P10 (theo dõi file): `api.watch` (WatchManager) có `onDidSync` (mỗi lần đồng bộ, kèm ConvertResult)
+  và `onDidChange`; webview xem trước (P11a) nên nghe `onDidSync` để tải lại. Chat (P11b) nghe
+  notification `document/changed` {path, changes}: cần thêm `onNotification` vào `PythonServer` (đăng
+  ký lại sau mỗi lần khởi động lại); `changes.summary` có sẵn câu tiếng Việt để báo trong chat.
+  Dùng lõi: `from excel2md.incremental import diff_states, build_state, load_state`; cache:
+  `state.cache.load(path, options)` trả `CacheResult` (có `rebuilt`). Test lõi: `tests/test_incremental.py`
+  (chép fixture sang tmp_path, sửa bằng openpyxl, đẩy mtime bằng `os.utime`).
+- P10: `fs.copyFile` trên Windows giữ mtime của file gốc — test dựa vào mtime phải `utimes` lại.
+
+- P11a (webview): cài thư viện webview trong `extension/webview/` (`npm install` ở đó, hoặc
+  `npm --prefix webview install`); build riêng `npm run build:webview`, watch `npm --prefix webview run watch`,
+  test riêng `npm run test:webview`. Trang mới (chat P11b): thêm đầu vào vào `rolldownOptions.input` của
+  `webview/vite.config.ts`, tạo `webview/src/chat/main.tsx` (đã có giữ chỗ), sinh HTML bằng
+  `buildWebviewHtml(webview, webviewDistUri(extensionUri), "chat", tiêu đề)`; web component mới phải import
+  `@vscode-elements/elements/dist/<tên>/index.js` và khai báo JSX ở `webview/src/shared/elements.d.ts`;
+  sự kiện của web component nghe bằng `addEventListener` qua ref (vd. "change" của vscode-single-select).
+- P11b (chat): dẫn nguồn "(Sheet X, dòng Y)" -> gọi `api.preview.reveal(file, sheet, row)` (mở panel nếu
+  chưa mở, không mở Markdown). Nghe `document/changed` bằng `server.onNotification("document/changed", h)`
+  (trả Disposable); so file bằng `fileKey()` của previewPanel.ts (đường dẫn máy chủ trả là realpath).
+  Thêm kiểu message chat vào file riêng cạnh `src/preview/messages.ts` (chỉ kiểu + hằng, không import vscode).
+- P11b (chat) ĐÃ XONG. Cho P12: (1) thử tay toàn bộ khung chat với model thật (F5, đặt key qua nút trong chat);
+  (2) `.vscodeignore` chưa loại `media/` (cần giữ, là icon) — kiểm tra `vsce ls` có `media/excelmind.svg`,
+  `webview/dist/chat.*`; (3) README extension nên có ảnh khung chat + giải thích liên kết nguồn; (4) cân nhắc
+  lệnh "Hỏi về file này" ở menu chuột phải (gọi `api.chat.noteFile` + `workbench.view.extension.excelmind`).
+  Mở khung chat bằng lệnh: `workbench.view.extension.excelmind`; test chờ `api.chat.onDidReady`. Thêm message chat:
+  sửa `src/chat/messages.ts` (hai phía dùng chung), áp ở `webview/src/chat/chatModel.ts` (`applyMessage`).
+  Kiểm tra key: `api.chat.checkApiKey()`.
+- Test webview thật: chờ `api.preview.onDidRender`; Markdown Preview mở bất đồng bộ (lần đầu phải chờ
+  extension markdown kích hoạt) nên test phải chờ tab xuất hiện.
+
+- P12 (đóng gói) ĐÃ XONG. Tạo lại bản cài: `cd core; uv build` (wheel ở `core/dist/`), `cd extension;
+  npm run package` (`excelmind-0.1.0.vsix`, tự build production), kiểm tra `npx vsce ls --no-dependencies`.
+  Đổi phiên bản thì sửa CẢ `core/pyproject.toml`, `extension/package.json`, `EXPECTED_SERVER_VERSION`
+  (`extension/src/python/protocol.ts`). Sau `npm run package`, `dist/extension.js` là bản minify: chạy
+  `npm run build` lại trước khi debug F5. Thử cài sạch mà không đụng máy: đặt `UV_TOOL_DIR`,
+  `UV_TOOL_BIN_DIR` sang thư mục tạm rồi `uv tool install <wheel>`; VS Code tạm bằng `--user-data-dir`
+  + `--extensions-dir` (script mẫu đã dùng: @vscode/test-electron `runTests` với extension giả làm
+  extensionDevelopmentPath và `--install-extension` qua CLI của bản VS Code trong `.vscode-test/`).
+- Kết quả kiểm tra tay từ docs/MANUAL_TEST.md: ghi lỗi vào "Lỗi và hạn chế còn tồn" theo mã mục (A3, D5…).
+  Demo: docs/DEMO.md (file 18_doanh_thu, 38_bang_luong; chép ra thư mục ngoài repo trước khi demo).
+
 ## Nhật ký (mới nhất ở trên)
+- 2026-12-08 — Xong P12: extension tìm `excel2md serve` trên PATH (bản `uv tool install` wheel), model mặc định
+  gemini-3.5-flash-lite, thông báo lỗi khởi động chỉ cách cài; an toàn dữ liệu: không ghi đè `.md` của người
+  dùng, `.excel2md/.gitignore`, bỏ file theo dõi đã xóa; đóng gói `excelmind-0.1.0.vsix` (vsce, prepublish
+  production, README, LICENSE MIT, repository) và wheel `excel2md-0.1.0`; thử cài sạch (ping 0.1.0 không cần
+  core/); docs INSTALL, MANUAL_TEST, DEMO, README tiếng Việt; lint mở rộng sang webview/src. Lõi 409 qua, 1 skip
+  (2 test mới); eval 37 qua; ruff (core + eval) sạch; extension 41 test qua (4 mới), webview 21 qua; lint, build sạch.
+- 2026-12-08 — P11b bổ sung: hội thoại lưu bền qua `workspaceState` (persist/restore, ≤ 50 lượt, Xóa hội thoại xóa
+  luôn); liên kết nguồn nhận thêm "Sheet X: dòng Y", tên sheet có ngoặc, nguồn trong ngoặc khác, in đậm/nghiêng
+  (`prepareSourceMarkup`). Webview 21 test qua (3 mới); extension 37 qua (1 mới); lõi 407 qua, 1 skip; eval 37;
+  ruff, build, lint sạch.
+- 2026-12-08 — Xong P11b: khung chat WebviewView `excelmind.chat` trong Activity Bar "ExcelMind" (chọn file, các
+  bước truy vấn theo ask/progress hoặc streaming ask/chunk, markdown-it tắt HTML, liên kết nguồn -> xem trước +
+  reveal, "Cách tính", token/lượt truy vấn/thời gian, Dừng, Xóa hội thoại, ghi chú dữ liệu cập nhật, nút Đặt API
+  key, getState/setState); lõi: `ask(history=)`, `AIError.kind`, `data.kind = "auth"`, method `ai_status`. Lõi 407
+  qua, 1 skip (5 test mới); eval 37 qua; ruff sạch; extension 36 test qua (9 mới), webview 18 test qua (13 mới);
+  build + lint sạch.
+- 2026-12-08 — Xong P11a: `extension/webview/` (React + Vite + TS, một cấu hình hai đầu vào preview/chat), lệnh
+  Xem trước (panel lưới ô gốc bên trái: colspan/rowspan, tô vùng bảng/mô tả, dropdown sheet, đoạn 500 dòng, báo
+  cắt; Markdown Preview bên phải), CSP + nonce, `preview.reveal(file, sheet, row)`, tự làm mới theo
+  `document/changed`; lõi: `get_sheet_grid start_row`; `PythonServer.onNotification`. Lõi 402 qua, 1 skip (1 test
+  mới); eval 37 qua; ruff sạch; extension 25 test qua (5 mới), webview 5 test qua; build + lint sạch.
+  Bổ sung cùng ngày: Xem trước file đang theo dõi đồng bộ qua `WatchManager.sync()` (không ghi đè mốc so sánh
+  của P10); test reveal sang sheet khác (cả sheet ẩn, multi_sheet.xlsx) và test hồi quy theo dõi + xem trước
+  (đã thử: fail với cách cũ). Extension 27 test qua; lõi 402 qua, 1 skip; eval 37; ruff, lint sạch.
+- 2026-12-08 — Xong P10: gói `incremental/` (hash từng sheet, file trạng thái `.excel2md/<file>.cache.json`,
+  tóm tắt thay đổi, nhật ký `<tên>.changelog.md`), `DocumentCache` chỉ xử lý lại sheet đổi (mọi method),
+  `convert {incremental}` + notification `document/changed`, `build_document(reuse=)`; extension: lệnh
+  Bật/tắt theo dõi (menu chuột phải), `WatchManager` (watcher theo thư mục, debounce 1,5 s, bỏ `~$*`, thử lại
+  1/2/4 s, workspaceState), thanh trạng thái số file + giờ đồng bộ, thông báo thay đổi. Lõi 401 qua, 1 skip
+  (19 test mới); eval 37 qua; ruff sạch; extension 20 test qua (10 mới), build + lint sạch.
 - 2026-12-07 — Xong P9: khung extension TypeScript (esbuild, test-cli, F5), `PythonServer` (tìm lệnh
   chạy, ping + kiểm tra phiên bản, tự khởi động lại ≤3 lần, shutdown/exit/kill, stderr vào Output),
   lệnh Chuyển sang Markdown (tiến trình, preview bên cạnh, cảnh báo vào Output), Đặt API key

@@ -21,7 +21,14 @@ DEFAULT_TOKEN_BUDGET = 30_000
 
 
 class AIError(Exception):
-    """Lỗi hỏi đáp AI, thông báo tiếng Việt cho người dùng."""
+    """Lỗi hỏi đáp AI, thông báo tiếng Việt cho người dùng.
+
+    kind: loại lỗi cho giao diện, hiện có "auth" (API key sai/thiếu/không có quyền); None = khác.
+    """
+
+    def __init__(self, message: str, kind: str | None = None) -> None:
+        super().__init__(message)
+        self.kind = kind
 
 
 @dataclass(frozen=True)

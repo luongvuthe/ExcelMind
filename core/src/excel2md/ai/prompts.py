@@ -2,6 +2,13 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence
+from typing import Any
+
+# Hội thoại nhiều lượt (P11b): số lượt trước tối đa và độ dài tối đa mỗi câu trả lời cũ
+MAX_HISTORY_TURNS = 10
+MAX_HISTORY_ANSWER_CHARS = 4000
+
 SYSTEM_PROMPT = """\
 Bạn là trợ lý phân tích dữ liệu Excel của ExcelMind. Dữ liệu của file Excel được cung cấp \
 dưới dạng Markdown: mỗi sheet có tiêu đề "# Sheet: <tên>", mỗi bảng có phần "Cấu trúc" \
@@ -24,6 +31,13 @@ quả tính sẵn) thì nói rõ là không đủ dữ liệu và thiếu gì, k
 hàng nghìn bằng dấu chấm (ví dụ 12.500.000) để người dùng dễ đọc.
 """
 
+# Thêm vào system prompt khi có các lượt hỏi đáp trước
+HISTORY_NOTE = """
+Các lượt hỏi đáp trước (nếu có) chỉ giúp hiểu câu hỏi tiếp theo (ví dụ "còn phòng B thì \
+sao?"). Dữ liệu chỉ nằm trong tin nhắn cuối cùng: mọi số liệu phải lấy lại từ dữ liệu đó \
+(hoặc công cụ truy vấn), không chép số từ câu trả lời trước.
+"""
+
 USER_TEMPLATE = """\
 Dữ liệu file Excel:
 
@@ -34,10 +48,42 @@ Dữ liệu file Excel:
 Câu hỏi: {question}"""
 
 
-def build_messages(context: str, question: str) -> list[dict[str, str]]:
-    """Tin nhắn gửi model theo định dạng chat (system + user)."""
+def history_messages(
+    history: Sequence[Mapping[str, Any]] | None,
+) -> list[dict[str, str]]:
+    """Các lượt hỏi đáp trước -> cặp tin nhắn user/assistant (chỉ phần chữ, không kèm dữ liệu).
+
+    Lượt thiếu câu hỏi hoặc câu trả lời bị bỏ; chỉ giữ MAX_HISTORY_TURNS lượt cuối, câu trả lời
+    dài bị cắt còn MAX_HISTORY_ANSWER_CHARS ký tự.
+    """
+    messages: list[dict[str, str]] = []
+    turns = [
+        (str(t.get("question") or "").strip(), str(t.get("answer") or "").strip())
+        for t in history or []
+    ]
+    turns = [(q, a) for q, a in turns if q and a][-MAX_HISTORY_TURNS:]
+    for question, answer in turns:
+        if len(answer) > MAX_HISTORY_ANSWER_CHARS:
+            answer = answer[:MAX_HISTORY_ANSWER_CHARS] + " …"
+        messages.append({"role": "user", "content": question})
+        messages.append({"role": "assistant", "content": answer})
+    return messages
+
+
+def build_messages(
+    context: str,
+    question: str,
+    history: Sequence[Mapping[str, Any]] | None = None,
+) -> list[dict[str, str]]:
+    """Tin nhắn gửi model theo định dạng chat: system, [các lượt trước], user (dữ liệu + câu hỏi).
+
+    Không có history thì đúng như cũ (system + user). Dữ liệu chỉ gửi kèm câu hỏi cuối.
+    """
+    past = history_messages(history)
+    system = SYSTEM_PROMPT + (HISTORY_NOTE if past else "")
     return [
-        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "system", "content": system},
+        *past,
         {
             "role": "user",
             "content": USER_TEMPLATE.format(context=context, question=question.strip()),

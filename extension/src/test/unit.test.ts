@@ -2,7 +2,7 @@
 import * as assert from "node:assert";
 import * as path from "node:path";
 import { apiKeyEnvVar, providerOf, secretKeyFor } from "../python/apiKeys";
-import { findServerCommands, SERVE_ARGS, venvPython } from "../python/serverCommand";
+import { CLI_SERVE_ARGS, findServerCommands, SERVE_ARGS, venvPython } from "../python/serverCommand";
 
 suite("apiKeys", () => {
   test("providerOf theo cú pháp LiteLLM", () => {
@@ -72,6 +72,34 @@ suite("serverCommand", () => {
       list.map((c) => c.command),
       ["C:\\bin\\python3.exe"],
     );
+  });
+
+  test("excel2md trên PATH: sau core/.venv, trước uv và py", () => {
+    const list = find({
+      files: [path.join(core, "pyproject.toml"), venv],
+      onPath: ["uv", "excel2md", "python"],
+    });
+    assert.deepStrictEqual(
+      list.map((c) => c.command),
+      [venv, "C:\\bin\\excel2md.exe", "C:\\bin\\uv.exe", "C:\\bin\\python.exe"],
+    );
+    assert.deepStrictEqual(list[1].args, [...CLI_SERVE_ARGS]);
+    assert.strictEqual(list[1].cwd, core);
+  });
+
+  test("không có core/: excel2md trên PATH được thử đầu tiên, cwd là workspace", () => {
+    const list = find({ files: [], onPath: ["excel2md", "python"] });
+    assert.deepStrictEqual(
+      list.map((c) => c.command),
+      ["C:\\bin\\excel2md.exe", "C:\\bin\\python.exe"],
+    );
+    assert.deepStrictEqual(list[0].args, ["serve"]);
+    assert.strictEqual(list[0].cwd, root);
+  });
+
+  test("pythonPath trong cài đặt vẫn bỏ qua excel2md trên PATH", () => {
+    const list = find({ pythonPath: "E:\\py\\python.exe", files: [], onPath: ["excel2md"] });
+    assert.deepStrictEqual(list.map((c) => c.command), ["E:\\py\\python.exe"]);
   });
 
   test("venv trên Linux/macOS", () => {

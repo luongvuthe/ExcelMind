@@ -36,6 +36,7 @@ from excel2md.ai.context import (
     normalize,
     table_score,
 )
+from excel2md.ai.prompts import MAX_HISTORY_ANSWER_CHARS, MAX_HISTORY_TURNS
 from excel2md.ai.qa import to_ai_error
 from excel2md.cli import app
 from excel2md.export import render_markdown
@@ -395,6 +396,84 @@ def test_ask_errors(fake_litellm: FakeLiteLLM) -> None:
     with pytest.raises(AIError, match="API key") as info:
         ask(doc, "Tổng lương?", MODEL)
     assert "sk-bi-mat" not in str(info.value)
+
+
+def test_build_messages_history() -> None:
+    """P11b: các lượt trước thành cặp user/assistant (chỉ chữ); không history thì như cũ."""
+    plain = build_messages("DATA", "Câu 3?")
+    assert build_messages("DATA", "Câu 3?", []) == plain
+    assert build_messages("DATA", "Câu 3?", None) == plain
+    assert [m["role"] for m in plain] == ["system", "user"]
+
+    history = [
+        {"question": "Câu 1?", "answer": "Đáp 1"},
+        {"question": "  ", "answer": "bỏ vì thiếu câu hỏi"},
+        {"question": "Câu 2?", "answer": "x" * (MAX_HISTORY_ANSWER_CHARS + 50)},
+    ]
+    msgs = build_messages("DATA", "Câu 3?", history)
+    assert [m["role"] for m in msgs] == [
+        "system",
+        "user",
+        "assistant",
+        "user",
+        "assistant",
+        "user",
+    ]
+    assert (
+        msgs[0]["content"].startswith(SYSTEM_PROMPT)
+        and msgs[0]["content"] != SYSTEM_PROMPT
+    )
+    assert msgs[1]["content"] == "Câu 1?" and msgs[2]["content"] == "Đáp 1"
+    assert msgs[4]["content"].endswith(" …")
+    assert len(msgs[4]["content"]) == MAX_HISTORY_ANSWER_CHARS + 2
+    # dữ liệu chỉ đi kèm câu hỏi cuối
+    assert "DATA" in msgs[-1]["content"] and "Câu 3?" in msgs[-1]["content"]
+    assert all("DATA" not in m["content"] for m in msgs[1:-1])
+
+    many = [
+        {"question": f"Q{i}", "answer": f"A{i}"} for i in range(MAX_HISTORY_TURNS + 5)
+    ]
+    kept = build_messages("D", "Q?", many)[1:-1]
+    assert len(kept) == 2 * MAX_HISTORY_TURNS
+    assert kept[-1]["content"] == f"A{MAX_HISTORY_TURNS + 4}"
+
+
+def test_ask_with_history(fake_litellm: FakeLiteLLM) -> None:
+    doc = convert(FIXTURES / "totals.xlsx")
+    history = [{"question": "Tổng lương?", "answer": "55.000.000"}]
+    ask(doc, "Còn trung bình?", MODEL, history=history)
+    msgs = fake_litellm.calls[0]["messages"]
+    assert [m["role"] for m in msgs] == ["system", "user", "assistant", "user"]
+    assert msgs[1]["content"] == "Tổng lương?" and msgs[2]["content"] == "55.000.000"
+    assert "Còn trung bình?" in msgs[3]["content"]
+
+    stream = ask(doc, "Còn trung bình?", MODEL, stream=True, history=history)
+    list(stream)
+    assert [m["role"] for m in fake_litellm.calls[1]["messages"]] == [
+        "system",
+        "user",
+        "assistant",
+        "user",
+    ]
+
+
+def test_to_ai_error_auth_kind() -> None:
+    assert to_ai_error(AuthenticationError("sk-1")).kind == "auth"
+
+    class PermissionDeniedError(Exception):
+        pass
+
+    err = to_ai_error(PermissionDeniedError("x"))
+    assert err.kind == "auth" and "quyền" in str(err)
+
+    class BadRequestError(Exception):
+        pass
+
+    gemini = to_ai_error(BadRequestError("400 API key not valid. key=AIza-secret"))
+    assert gemini.kind == "auth" and "AIza" not in str(gemini)
+    other = to_ai_error(BadRequestError("bad model"))
+    assert other.kind is None and "không hợp lệ" in str(other)
+    assert to_ai_error(RuntimeError("x")).kind is None
 
 
 def test_to_ai_error_uses_parent_class() -> None:

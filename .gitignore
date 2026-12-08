@@ -17,6 +17,7 @@ htmlcov/
 node_modules/
 out/
 *.vsix
+core/dist/
 .vscode-test/
 npm-debug.log*
 *.tsbuildinfo

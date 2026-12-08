@@ -84,12 +84,8 @@ export async function convertCommand(
   return outcomes;
 }
 
-async function convertOne(
-  server: PythonServer,
-  output: vscode.OutputChannel,
-  source: string,
-): Promise<ConvertOutcome | "cancelled" | undefined> {
-  const name = path.basename(source);
+/** Tham số convert theo cài đặt hiện tại (tạo thư mục outputDir nếu cần). */
+export async function buildConvertParams(source: string): Promise<ConvertParams> {
   const config = vscode.workspace.getConfiguration("excelmind");
   const params: ConvertParams = {
     path: source,
@@ -99,13 +95,22 @@ async function convertOne(
       include_hidden: config.get<boolean>("includeHidden", false),
     },
   };
+  const outDir = resolveOutputDir(config.get<string>("outputDir", ""), source);
+  if (outDir) {
+    await fs.mkdir(outDir, { recursive: true });
+    params.out = outDir;
+  }
+  return params;
+}
 
+async function convertOne(
+  server: PythonServer,
+  output: vscode.OutputChannel,
+  source: string,
+): Promise<ConvertOutcome | "cancelled" | undefined> {
+  const name = path.basename(source);
   try {
-    const outDir = resolveOutputDir(config.get<string>("outputDir", ""), source);
-    if (outDir) {
-      await fs.mkdir(outDir, { recursive: true });
-      params.out = outDir;
-    }
+    const params = await buildConvertParams(source);
     const result = await vscode.window.withProgress(
       { location: vscode.ProgressLocation.Notification, title: "ExcelMind", cancellable: true },
       async (progress, token) => {

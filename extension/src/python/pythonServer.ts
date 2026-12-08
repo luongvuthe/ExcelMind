@@ -55,6 +55,8 @@ export class PythonServer implements vscode.Disposable {
   private startedAt = 0;
   private versionWarned = false;
   private readonly stateEmitter = new vscode.EventEmitter<ServerState>();
+  /** Handler notification theo method; giữ qua các lần khởi động lại (P11a). */
+  private readonly notificationHandlers = new Map<string, Set<(params: unknown) => void>>();
 
   readonly onDidChangeState = this.stateEmitter.event;
   info: ServerInfo | undefined;
@@ -75,6 +77,31 @@ export class PythonServer implements vscode.Disposable {
   async request<R>(method: string, params?: object, token?: vscode.CancellationToken): Promise<R> {
     const conn = await this.ensureStarted();
     return token ? conn.sendRequest<R>(method, params, token) : conn.sendRequest<R>(method, params);
+  }
+
+  /**
+   * Nghe notification máy chủ gửi (ví dụ `document/changed`). Handler được giữ khi máy chủ khởi động
+   * lại (kết nối mới); không tự khởi động máy chủ.
+   */
+  onNotification<P>(method: string, handler: (params: P) => void): vscode.Disposable {
+    let set = this.notificationHandlers.get(method);
+    if (!set) {
+      set = new Set();
+      this.notificationHandlers.set(method, set);
+    }
+    const h = handler as (params: unknown) => void;
+    set.add(h);
+    return new vscode.Disposable(() => set.delete(h));
+  }
+
+  private dispatchNotification(method: string, params: unknown): void {
+    for (const handler of this.notificationHandlers.get(method) ?? []) {
+      try {
+        handler(params);
+      } catch (e) {
+        this.log(`Lỗi xử lý notification ${method}: ${errorMessage(e)}`);
+      }
+    }
   }
 
   /** Kết nối tới máy chủ, khởi động nếu cần. Nhiều lời gọi cùng lúc dùng chung một lần khởi động. */
@@ -183,7 +210,7 @@ export class PythonServer implements vscode.Disposable {
     this.setState("error");
     this.log(
       candidates.length === 0
-        ? "Không tìm thấy Python (excelmind.pythonPath, core/.venv, uv, py, python, python3)."
+        ? "Không tìm thấy Python (excelmind.pythonPath, core/.venv, excel2md, uv, py, python, python3)."
         : `Đã thử ${candidates.length} cách, đều lỗi:\n${failures.join("\n")}`,
     );
     void this.showStartError(candidates.length === 0, Boolean(pythonPath.trim()));
@@ -224,6 +251,7 @@ export class PythonServer implements vscode.Disposable {
       new StreamMessageWriter(child.stdin!),
     );
     connection.onError(([err]) => this.log(`Lỗi kết nối JSON-RPC: ${err.message}`));
+    connection.onNotification((method, params) => this.dispatchNotification(method, params));
     connection.listen();
 
     let ping: PingResult;
@@ -288,7 +316,7 @@ export class PythonServer implements vscode.Disposable {
     this.versionWarned = true;
     const msg =
       `Phiên bản lõi excel2md (${version}) khác phiên bản extension cần (${this.opts.expectedVersion}). ` +
-      "Một số chức năng có thể lỗi; hãy cập nhật lõi (cd core; uv sync).";
+      "Một số chức năng có thể lỗi; hãy cập nhật lõi (uv tool install --force <file .whl> hoặc cd core; uv sync).";
     this.log(msg);
     void vscode.window.showWarningMessage(msg);
   }
@@ -343,8 +371,8 @@ export class PythonServer implements vscode.Disposable {
       : "Không khởi động được lõi ExcelMind (excel2md).";
     const hint = usesSetting
       ? " Kiểm tra cài đặt excelmind.pythonPath: Python đó phải cài excel2md."
-      : " Cài lõi: mở terminal ở thư mục dự án, chạy \"cd core; uv sync\", " +
-        "hoặc đặt excelmind.pythonPath tới Python đã cài excel2md.";
+      : " Cài lõi bằng lệnh \"uv tool install <file excel2md-….whl>\" rồi mở lại VS Code " +
+        "(xem docs/INSTALL.md), hoặc đặt excelmind.pythonPath tới Python đã cài excel2md.";
     const choice = await vscode.window.showErrorMessage(head + hint, "Mở nhật ký", "Mở cài đặt");
     if (choice === "Mở nhật ký") {
       this.opts.output.show();

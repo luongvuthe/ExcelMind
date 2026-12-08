@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import logging
 import time
-from collections.abc import Iterator
+from collections.abc import Iterator, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -49,6 +49,17 @@ _ERROR_MESSAGES = {
     "BadRequestError": "Yêu cầu gửi tới model không hợp lệ (kiểm tra tên model và API key).",
 }
 
+# Lỗi xác thực: AIError.kind = "auth"
+AUTH_ERROR_KIND = "auth"
+_AUTH_ERRORS = {"AuthenticationError", "PermissionDeniedError"}
+# Gemini báo key sai bằng lỗi 400 (BadRequestError) kèm các chữ này; thiếu key cũng có thể là ValueError
+_AUTH_MARKERS = (
+    "api key not valid",
+    "api_key_invalid",
+    "missing api key",
+    "api key is missing",
+)
+
 
 @dataclass
 class Answer:
@@ -65,8 +76,29 @@ class Answer:
     tool_calls: list[dict[str, Any]] = field(default_factory=list)
 
 
+def _is_auth_error(exc: Exception) -> bool:
+    """Lỗi do API key: theo tên lớp, hoặc nội dung lỗi nhắc tới API key (Gemini trả 400)."""
+    names = {cls.__name__ for cls in type(exc).__mro__}
+    if names & _AUTH_ERRORS:
+        return True
+    text = str(exc).lower()
+    return any(marker in text for marker in _AUTH_MARKERS)
+
+
 def to_ai_error(exc: Exception) -> AIError:
-    """Đổi lỗi của LiteLLM thành AIError tiếng Việt (theo tên lớp, kể cả lớp cha)."""
+    """Đổi lỗi của LiteLLM thành AIError tiếng Việt (theo tên lớp, kể cả lớp cha).
+
+    Lỗi do API key có kind="auth" (giao diện hiện nút Đặt API key); nội dung lỗi gốc không
+    được đưa ra ngoài vì có thể chứa key.
+    """
+    if _is_auth_error(exc):
+        names = {cls.__name__ for cls in type(exc).__mro__}
+        key = (
+            "PermissionDeniedError"
+            if "PermissionDeniedError" in names
+            else "AuthenticationError"
+        )
+        return AIError(_ERROR_MESSAGES[key], kind=AUTH_ERROR_KIND)
     for cls in type(exc).__mro__:
         message = _ERROR_MESSAGES.get(cls.__name__)
         if message:
@@ -208,6 +240,7 @@ def ask(
     count_tokens: TokenCounter | None = None,
     tools: bool = False,
     on_tool_call: ToolCallback | None = None,
+    history: Sequence[Mapping[str, Any]] | None = None,
 ) -> Answer | AnswerStream:
     """Hỏi model về Document.
 
@@ -217,6 +250,8 @@ def ask(
     đã làm sạch) với ngữ cảnh gọn (build_tool_context: Cấu trúc + dòng mẫu, không cần
     token_budget/max_rows); luôn trả Answer (không streaming), Answer.tool_calls ghi các lần gọi.
     on_tool_call (chỉ khi tools=True): gọi sau mỗi lần chạy query_table với {"args", "result"}.
+    history: các lượt hỏi đáp trước [{"question", "answer"}] (chỉ phần chữ), đưa vào messages
+    giữa system và câu hỏi cuối; None/rỗng thì messages giống hệt khi không có hội thoại.
     Lỗi gọi model được đổi thành AIError với thông báo tiếng Việt.
     """
     if not question.strip():
@@ -226,7 +261,7 @@ def ask(
     if tools:
         # Có công cụ: ngữ cảnh gọn (Cấu trúc + dòng mẫu), dữ liệu đọc qua query_table
         context = build_tool_context(document, question, count_tokens)
-        messages = build_messages(context.text, question)
+        messages = build_messages(context.text, question, history)
         return _ask_with_tools(
             import_litellm(), document, messages, model, context, on_tool_call
         )
@@ -241,7 +276,7 @@ def ask(
             context.partial_tables,
             context.omitted_tables,
         )
-    messages = build_messages(context.text, question)
+    messages = build_messages(context.text, question, history)
     litellm = import_litellm()
     kwargs: dict[str, Any] = {
         "model": model,

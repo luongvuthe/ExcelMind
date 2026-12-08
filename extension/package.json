@@ -6,6 +6,20 @@
   "publisher": "excelmind",
   "license": "MIT",
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/luongvuthe/ExcelMind.git",
+    "directory": "extension"
+  },
+  "bugs": {
+    "url": "https://github.com/luongvuthe/ExcelMind/issues"
+  },
+  "keywords": [
+    "excel",
+    "markdown",
+    "ai",
+    "vietnamese"
+  ],
   "engines": {
     "vscode": "^1.105.0"
   },
@@ -25,6 +39,16 @@
         "category": "ExcelMind"
       },
       {
+        "command": "excelmind.preview",
+        "title": "Xem trước",
+        "category": "ExcelMind"
+      },
+      {
+        "command": "excelmind.toggleWatch",
+        "title": "Bật/tắt theo dõi file này",
+        "category": "ExcelMind"
+      },
+      {
         "command": "excelmind.setApiKey",
         "title": "Đặt API key",
         "category": "ExcelMind"
@@ -40,12 +64,41 @@
         "category": "ExcelMind"
       }
     ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "excelmind",
+          "title": "ExcelMind",
+          "icon": "media/excelmind.svg"
+        }
+      ]
+    },
+    "views": {
+      "excelmind": [
+        {
+          "type": "webview",
+          "id": "excelmind.chat",
+          "name": "Hỏi đáp",
+          "contextualTitle": "ExcelMind"
+        }
+      ]
+    },
     "menus": {
       "explorer/context": [
         {
           "command": "excelmind.convertToMarkdown",
           "when": "resourceExtname =~ /^\\.(xlsx|xls|csv)$/i",
           "group": "navigation@90"
+        },
+        {
+          "command": "excelmind.preview",
+          "when": "resourceExtname =~ /^\\.(xlsx|xls|csv)$/i && resourceScheme == file",
+          "group": "navigation@89"
+        },
+        {
+          "command": "excelmind.toggleWatch",
+          "when": "resourceExtname =~ /^\\.(xlsx|xls|csv)$/i && resourceScheme == file",
+          "group": "navigation@91"
         }
       ],
       "editor/title/context": [
@@ -53,6 +106,16 @@
           "command": "excelmind.convertToMarkdown",
           "when": "resourceExtname =~ /^\\.(xlsx|xls|csv)$/i",
           "group": "navigation@90"
+        },
+        {
+          "command": "excelmind.preview",
+          "when": "resourceExtname =~ /^\\.(xlsx|xls|csv)$/i && resourceScheme == file",
+          "group": "navigation@89"
+        },
+        {
+          "command": "excelmind.toggleWatch",
+          "when": "resourceExtname =~ /^\\.(xlsx|xls|csv)$/i && resourceScheme == file",
+          "group": "navigation@91"
         }
       ]
     },
@@ -63,7 +126,7 @@
           "type": "string",
           "default": "",
           "scope": "machine-overridable",
-          "markdownDescription": "Đường dẫn Python có cài `excel2md` (ví dụ `D:\\ExcelMind\\core\\.venv\\Scripts\\python.exe`). Để trống thì tự tìm: `core/.venv` trong workspace → `uv run` → `py`/`python`/`python3`."
+          "markdownDescription": "Đường dẫn Python có cài `excel2md` (ví dụ `D:\\ExcelMind\\core\\.venv\\Scripts\\python.exe`). Để trống thì tự tìm: `core/.venv` trong workspace → lệnh `excel2md` trên PATH (cài bằng `uv tool install`) → `uv run` → `py`/`python`/`python3`."
         },
         "excelmind.outputDir": {
           "type": "string",
@@ -88,8 +151,8 @@
         },
         "excelmind.model": {
           "type": "string",
-          "default": "",
-          "markdownDescription": "Model AI theo cú pháp LiteLLM, ví dụ `gemini/gemini-3.5-flash-lite` hoặc `ollama/qwen3`. Để trống thì máy chủ lấy `EXCEL2MD_MODEL` từ file `.env`."
+          "default": "gemini/gemini-3.5-flash-lite",
+          "markdownDescription": "Model AI theo cú pháp LiteLLM, luôn có tiền tố nhà cung cấp: `gemini/gemini-3.5-flash-lite` (mặc định) hoặc `ollama/qwen3`. Để trống thì máy chủ lấy `EXCEL2MD_MODEL` từ file `.env`."
         },
         "excelmind.useTools": {
           "type": "boolean",
@@ -100,12 +163,17 @@
     }
   },
   "scripts": {
-    "build": "npm run check-types && node esbuild.js",
+    "build": "npm run check-types && node esbuild.js && npm run build:webview",
+    "build:prod": "npm run check-types && node esbuild.js --production && npm run build:webview",
+    "vscode:prepublish": "npm run build:prod",
+    "package": "vsce package --no-dependencies",
+    "build:webview": "npm --prefix webview run build",
+    "test:webview": "npm --prefix webview test",
     "watch": "node esbuild.js --watch",
     "check-types": "tsc --noEmit",
     "compile-tests": "tsc -p tsconfig.test.json",
-    "lint": "eslint src",
-    "pretest": "npm run build && npm run compile-tests",
+    "lint": "eslint src webview/src",
+    "pretest": "npm run build && npm run compile-tests && npm run test:webview",
     "test": "vscode-test"
   },
   "dependencies": {
@@ -117,6 +185,7 @@
     "@types/vscode": "~1.105.0",
     "@vscode/test-cli": "^0.0.15",
     "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.28.2",
     "eslint": "^10.16.0",
     "mocha": "^12.0.3",

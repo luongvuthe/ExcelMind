@@ -6,6 +6,7 @@ cli.py và server/ chỉ gọi convert(), không chứa logic xử lý.
 from __future__ import annotations
 
 import logging
+from collections.abc import Mapping
 from pathlib import Path
 
 from excel2md.detect import RegionKind, detect_regions
@@ -21,9 +22,18 @@ def convert(path: str | Path, options: ConvertOptions | None = None) -> Document
     return build_document(read_workbook(path), options)
 
 
-def build_document(wb: Workbook, options: ConvertOptions | None = None) -> Document:
-    """Xử lý một Workbook đã đọc thành Document; mọi cảnh báo gom vào Document.warnings."""
+def build_document(
+    wb: Workbook,
+    options: ConvertOptions | None = None,
+    reuse: Mapping[str, SheetDoc] | None = None,
+) -> Document:
+    """Xử lý một Workbook đã đọc thành Document; mọi cảnh báo gom vào Document.warnings.
+
+    reuse: tên sheet -> SheetDoc đã xử lý (cùng tùy chọn) của sheet KHÔNG đổi; sheet có trong
+    đây được dùng lại thay vì xử lý lại (cập nhật từng phần, P10).
+    """
     options = options or ConvertOptions()
+    reuse = reuse or {}
     doc = Document(source=wb.path, warnings=list(wb.warnings))
     for sheet in wb.sheets:
         if sheet.hidden and not options.include_hidden:
@@ -32,7 +42,7 @@ def build_document(wb: Workbook, options: ConvertOptions | None = None) -> Docum
             )
             continue
         try:
-            sheet_doc = process_sheet(sheet, options)
+            sheet_doc = reuse.get(sheet.name) or process_sheet(sheet, options)
         except Exception as e:
             # Một sheet lỗi không làm hỏng cả file; chi tiết ghi vào log
             logger.debug("Lỗi khi xử lý sheet %s", sheet.name, exc_info=True)

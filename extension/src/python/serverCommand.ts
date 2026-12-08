@@ -5,6 +5,10 @@ import * as path from "node:path";
 /** Đối số chạy máy chủ JSON-RPC sau tên Python. */
 export const SERVE_ARGS: readonly string[] = ["-m", "excel2md", "serve"];
 
+/** Lệnh excel2md cài sẵn (uv tool install <wheel>) và đối số chạy máy chủ của nó. */
+export const CLI_NAME = "excel2md";
+export const CLI_SERVE_ARGS: readonly string[] = ["serve"];
+
 /** Thời gian chờ ping đầu tiên (ms). uv run có thể phải đồng bộ môi trường nên chờ lâu hơn. */
 export const START_TIMEOUT_MS = 30_000;
 export const UV_START_TIMEOUT_MS = 180_000;
@@ -54,8 +58,8 @@ export function venvPython(coreDir: string, platform: NodeJS.Platform): string {
 }
 
 /**
- * Danh sách lệnh thử lần lượt: excelmind.pythonPath -> core/.venv -> "uv run --project core"
- * -> py, python, python3 trên PATH.
+ * Danh sách lệnh thử lần lượt: excelmind.pythonPath -> core/.venv -> excel2md trên PATH
+ * -> "uv run --project core" -> py, python, python3 trên PATH.
  */
 export function findServerCommands(o: FindOptions): ServerCommand[] {
   const cores = findCoreDirs(o.roots, o.exists);
@@ -79,6 +83,17 @@ export function findServerCommands(o: FindOptions): ServerCommand[] {
     if (o.exists(py)) {
       list.push({ label: `core/.venv (${py})`, command: py, args: [...SERVE_ARGS], cwd: core, timeoutMs: START_TIMEOUT_MS });
     }
+  }
+  // Bản cài bằng wheel (máy người dùng không có mã nguồn core/).
+  const cli = o.which(CLI_NAME);
+  if (cli) {
+    list.push({
+      label: `${CLI_NAME} trên PATH (${cli})`,
+      command: cli,
+      args: [...CLI_SERVE_ARGS],
+      cwd: defaultCwd,
+      timeoutMs: START_TIMEOUT_MS,
+    });
   }
   const uv = o.which("uv");
   if (uv) {

@@ -64,7 +64,8 @@ def error_from_exception(exc: BaseException) -> RpcError:
     if isinstance(exc, ReaderError):
         return RpcError(FILE_UNREADABLE, str(exc))
     if isinstance(exc, AIError):
-        return RpcError(AI_ERROR, str(exc))
+        data = {"kind": exc.kind} if exc.kind else None
+        return RpcError(AI_ERROR, str(exc), data)
     return RpcError(INTERNAL_ERROR, f"Lỗi nội bộ máy chủ ({type(exc).__name__}).")
 
 

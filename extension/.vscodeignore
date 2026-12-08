@@ -9,3 +9,8 @@ tsconfig*.json
 esbuild.js
 eslint.config.mjs
 .vscode-test.mjs
+webview/src/**
+webview/node_modules/**
+webview/*.json
+webview/*.ts
+**/.gitkeep

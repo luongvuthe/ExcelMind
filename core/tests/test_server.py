@@ -29,6 +29,7 @@ from excel2md.server.protocol import (
     AI_ERROR,
     FILE_NOT_FOUND,
     FILE_UNREADABLE,
+    FILE_WRITE_ERROR,
     INTERNAL_ERROR,
     INVALID_PARAMS,
     INVALID_REQUEST,
@@ -269,6 +270,28 @@ def test_convert_errors(client: Client, tmp_path: Path) -> None:
     assert opt["error"]["code"] == INVALID_PARAMS
 
 
+def test_convert_does_not_overwrite_user_markdown(client: Client, tmp_path: Path) -> None:
+    src = tmp_path / "totals.xlsx"
+    src.write_bytes((FIXTURES / "totals.xlsx").read_bytes())
+    mine = tmp_path / "totals.md"
+    mine.write_text("# Ghi chép của tôi\n", encoding="utf-8")
+    resp = client.request("convert", {"path": str(src)})
+    assert resp["error"]["code"] == FILE_WRITE_ERROR
+    assert "không ghi đè" in resp["error"]["message"]
+    assert mine.read_text(encoding="utf-8") == "# Ghi chép của tôi\n"
+
+    # Front matter không có 'source:' cũng không phải của excel2md
+    mine.write_text("---\ntitle: x\n---\nsource: y\n", encoding="utf-8")
+    resp = client.request("convert", {"path": str(src)})
+    assert resp["error"]["code"] == FILE_WRITE_ERROR
+
+    # File do excel2md tạo thì ghi đè bình thường
+    mine.unlink()
+    first = client.request("convert", {"path": str(src)})["result"]
+    second = client.request("convert", {"path": str(src)})["result"]
+    assert first["markdown_path"] == second["markdown_path"]
+
+
 def test_protocol_errors_do_not_crash(client: Client) -> None:
     assert client.request("khong_co")["error"]["code"] == METHOD_NOT_FOUND
     client.server.handle_bytes(b"{khong phai json")
@@ -386,6 +409,11 @@ def test_ask_errors(client: Client, fake_litellm: FakeLiteLLM) -> None:
     ]
     assert error["code"] == AI_ERROR
     assert "API key" in error["message"] and "sk-secret" not in error["message"]
+    assert error["data"] == {"kind": "auth"}
+    fake_litellm.error = RuntimeError("x")
+    other = client.request("ask", {"path": path, "question": "Hỏi?", "model": MODEL})
+    assert other["error"]["code"] == AI_ERROR and "data" not in other["error"]
+    fake_litellm.error = None
 
     empty = client.request("ask", {"path": path, "question": " ", "model": MODEL})
     assert empty["error"]["code"] == INVALID_PARAMS
@@ -396,6 +424,57 @@ def test_ask_errors(client: Client, fake_litellm: FakeLiteLLM) -> None:
         == FILE_NOT_FOUND
     )
     assert "result" in client.request("ping")
+
+
+def test_ask_passes_history(client: Client, fake_litellm: FakeLiteLLM) -> None:
+    path = str(FIXTURES / "totals.xlsx")
+    history = [{"question": "Tổng lương?", "answer": "55.000.000"}]
+    params = {"path": path, "question": "Còn TB?", "model": MODEL, "tools": False}
+    assert "result" in client.request("ask", params | {"history": history})
+    roles = [m["role"] for m in fake_litellm.calls[-1]["messages"]]
+    assert roles == ["system", "user", "assistant", "user"]
+
+    for bad in (["x"], [{"question": "a"}], [{"question": 1, "answer": "b"}], "x"):
+        error = client.request("ask", params | {"history": bad})["error"]
+        assert error["code"] == INVALID_PARAMS
+
+
+def test_ai_status(
+    client: Client, fake_litellm: FakeLiteLLM, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    replies: dict[str, Any] = {}
+    fake_litellm.validate_environment = lambda model: replies[model]  # type: ignore[attr-defined]
+    replies["gemini/a"] = {"keys_in_environment": True, "missing_keys": []}
+    replies["gemini/b"] = {
+        "keys_in_environment": False,
+        "missing_keys": ["GEMINI_API_KEY"],
+    }
+    replies["ollama/c"] = {
+        "keys_in_environment": False,
+        "missing_keys": ["OLLAMA_API_BASE"],
+    }
+
+    def status(model: str) -> dict[str, Any]:
+        return client.request("ai_status", {"model": model})["result"]
+
+    assert status("gemini/a") == {
+        "model": "gemini/a",
+        "has_key": True,
+        "missing_keys": [],
+    }
+    assert status("gemini/b")["has_key"] is False
+    assert status("gemini/b")["missing_keys"] == ["GEMINI_API_KEY"]
+    assert status("ollama/c")["has_key"] is None
+    # lỗi khi kiểm tra: không biết
+    assert status("gemini/khong-co")["has_key"] is None
+    # chưa chọn model
+    monkeypatch.delenv(MODEL_ENV, raising=False)
+    none = client.request("ai_status")["result"]
+    assert (
+        none["model"] is None
+        and none["has_key"] is None
+        and MODEL_ENV in none["message"]
+    )
 
 
 def test_cancel_running_ask_with_tools(
@@ -507,6 +586,27 @@ def test_get_sheet_grid(client: Client) -> None:
     assert small["truncated"] is True
     assert all(c["row"] <= 2 and c["col"] <= 3 for c in small["cells"])
     assert all(m["min_col"] <= 3 for m in small["merged"])
+
+
+def test_get_sheet_grid_start_row(client: Client) -> None:
+    path = str(FIXTURES / "merged_rows.xlsx")
+    # Cửa sổ dòng 3-6: ô gộp A2:A4 (bắt đầu phía trên) và A5:A6 giao với cửa sổ
+    grid = client.request(
+        "get_sheet_grid", {"path": path, "start_row": 3, "max_rows": 4}
+    )["result"]
+    assert grid["start_row"] == 3 and grid["truncated"] is True
+    # Dòng 3-6, cộng ô góc A2 của ô gộp A2:A4 (nằm phía trên cửa sổ)
+    assert {c["row"] for c in grid["cells"]} == {2, 3, 4, 5, 6}
+    assert [c["ref"] for c in grid["cells"] if c["row"] == 2] == ["A2"]
+    assert [m["ref"] for m in grid["merged"]] == ["A2:A4", "A5:A6"]
+    # Mặc định start_row = 1
+    full = client.request("get_sheet_grid", {"path": path})["result"]
+    assert full["start_row"] == 1 and full["truncated"] is False
+    # Cửa sổ nằm sau dòng cuối: không có ô, vẫn trả thông tin sheet
+    empty = client.request("get_sheet_grid", {"path": path, "start_row": 50})["result"]
+    assert empty["cells"] == [] and empty["merged"] == [] and empty["n_rows"] == 10
+    error = client.request("get_sheet_grid", {"path": path, "start_row": 0})["error"]
+    assert error["code"] == INVALID_PARAMS
 
 
 def test_get_sheet_grid_errors_and_hidden_sheets(client: Client) -> None:

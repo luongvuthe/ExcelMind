@@ -1,7 +1,7 @@
 [project]
 name = "excel2md"
 version = "0.1.0"
-description = "Add your description here"
+description = "ExcelMind core: chuyển Excel/CSV sang Markdown kèm schema cho AI, hỏi đáp tiếng Việt và máy chủ JSON-RPC cho VS Code extension."
 readme = "README.md"
 authors = [
     { name = "luongvuthe", email = "23020159@vnu.edu.vn" }
