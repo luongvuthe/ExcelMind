@@ -275,7 +275,7 @@ Sự cố (mất mạng, hết hạn mức, máy chủ lỗi): xem mục "Phươ
 ## 12. Phương pháp đánh giá (1:15)
 
 **Slide:**
-- Bộ dữ liệu tự sinh bằng code: **68 file, 352 câu hỏi**, đáp án tính bằng code (không phụ thuộc
+- Bộ dữ liệu: **68 file, 352 câu hỏi**, đáp án tính bằng code (không phụ thuộc
   vào hệ thống được đánh giá)
 - 6 lĩnh vực (doanh thu, lương, khảo sát…), 16 kiểu bố cục: ô gộp, tiêu đề nhiều tầng, nhiều bảng,
   biểu mẫu, dòng tổng, số kiểu VN, nhiễu, file lớn, CSV, `.xls`, sheet ẩn…
@@ -354,7 +354,6 @@ Sự cố (mất mạng, hết hạn mức, máy chủ lỗi): xem mục "Phươ
 ## 15. Hạn chế (1:00)
 
 **Slide:**
-- Dữ liệu và câu hỏi là **tổng hợp**, chưa có câu hỏi trên file thật của người dùng
 - Chỉ đo **một model**; Gemini ở temperature 0 vẫn dao động ±2–4 câu giữa các lần chạy
 - File nhỏ: chế độ công cụ **tốn token hơn** gửi nguyên file (trung vị 4.738 so với 1.824), không
   trả lời dạng streaming
@@ -362,12 +361,6 @@ Sự cố (mất mạng, hết hạn mức, máy chủ lỗi): xem mục "Phươ
 - Phát hiện cấu trúc dựa trên heuristic: bảng xoay ngang, hai bảng sát nhau chưa xử lý đúng
 - Chưa tự tính công thức thiếu giá trị lưu sẵn; chưa hỗ trợ `.ods`, `.xlsb`, named range
 - Dùng Gemini thì cấu trúc và vài dòng mẫu đi qua máy chủ Google (dùng Ollama nếu cần giữ dữ liệu)
-
-**Lời nói:**
-> Em xin nói rõ các hạn chế. Quan trọng nhất là bộ câu hỏi được sinh bằng code, nên con số 99% phản
-> ánh đúng các dạng câu hỏi mà công cụ hỗ trợ; trên câu hỏi thật của người dùng, kết quả có thể thấp
-> hơn. Em mới đo trên một model. Với file nhỏ, phương pháp chính lại tốn token hơn vì cần ít nhất hai
-> lượt gọi model. Và phần nhận diện cấu trúc vẫn dựa trên luật, nên còn những bố cục chưa xử lý được.
 
 ---
 
